@@ -22,7 +22,9 @@
     <li><%= t(".collect.provided.medications") %></li>
     <li><%= t(".collect.provided.photos") %></li>
     <li><%= t(".collect.provided.feedback") %></li>
-    <li><%= t(".collect.provided.help_chat") %></li>
+    <% if HelpChat.available? %>
+      <li><%= t(".collect.provided.help_chat") %></li>
+    <% end %>
     <li><%= t(".collect.provided.preferences") %></li>
   </ul>
 
@@ -70,7 +72,9 @@
   <h2><%= t(".storage.heading") %></h2>
   <ul>
     <li><%= t(".storage.location") %></li>
-    <li><%= t(".storage.help_chat") %></li>
+    <% if HelpChat.available? %>
+      <li><%= t(".storage.help_chat") %></li>
+    <% end %>
     <li><%= t(".storage.transit") %></li>
     <li><%= t(".storage.photos") %></li>
     <li><%= t(".storage.encryption") %></li>
@@ -81,7 +85,7 @@
   <h2 id="deletion"><%= t(".retention.heading") %></h2>
   <p><%= t(".retention.until_deleted") %></p>
   <p><%= t(".retention.account_deletion_html", instructions: link_to(t(".retention.instructions"), delete_account_path)) %></p>
-  <p><%= t(".retention.what_is_deleted") %> <%= t(".retention.backups") %> <%= t(".retention.error_reports") %> <%= t(".retention.help_chat") %></p>
+  <p><%= t(".retention.what_is_deleted") %> <%= t(".retention.backups") %> <%= t(".retention.error_reports") %> <%= t(".retention.help_chat") if HelpChat.available? %></p>
   <p><%= t(".retention.cant_sign_in") %></p>
 
   <h2><%= t(".rights.heading") %></h2>

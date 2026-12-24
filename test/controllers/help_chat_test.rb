@@ -47,4 +47,13 @@ class HelpChatIntegrationTest < ActionDispatch::IntegrationTest
       end
     end
   end
+
+  test "the privacy policy mentions the chat only while there is one" do
+    get privacy_policy_url
+    assert_no_match(/help chat/i, response.body)
+
+    with_help_chat { get privacy_policy_url }
+    assert_match(/What you write in the help chat/, response.body)
+    assert_match(/The help chat runs on our own server/, response.body)
+  end
 end
