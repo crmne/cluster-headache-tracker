@@ -19,6 +19,11 @@ production:
     queue: default
     schedule: every 12 hours
 
+  refresh_github_stars:
+    class: RefreshGithubStarsJob
+    queue: default
+    schedule: every hour at minute 42
+
   replace_identifying_usernames:
     class: ReplaceIdentifyingUsernamesJob
     queue: default

@@ -6,7 +6,7 @@ class HomeController < ApplicationController
   def index
     @users_count = User.count
     @logs_count = HeadacheLog.count
-    @github_stars = fetch_github_stars
+    @github_stars = GithubStars.count
     @sample_headache_logs = HeadacheLog.sample_logs
     @sample_charts = @sample_headache_logs.charts
   end
@@ -55,14 +55,5 @@ class HomeController < ApplicationController
   # so the URL alone decides the language, never the visitor's headers.
   def requested_locale
     params_locale || I18n.default_locale
-  end
-
-  def fetch_github_stars
-    Rails.cache.fetch("github_stars", expires_in: 1.hour) do
-      response = Net::HTTP.get(URI("https://api.github.com/repos/crmne/cluster-headache-tracker"))
-      JSON.parse(response)["stargazers_count"] || 0
-    rescue StandardError
-      0
-    end
   end
 end
