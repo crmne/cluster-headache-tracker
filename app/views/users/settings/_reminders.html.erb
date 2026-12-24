@@ -1,5 +1,5 @@
 <div data-controller="reminders" data-reminders-key-value="<%= PushSubscription.public_key %>" data-reminders-url-value="<%= settings_push_subscription_path %>"
-     data-reminders-active-value="<%= current_user.reminders.any? %>">
+     data-reminders-active-value="<%= current_user.reminders.any? %>" data-reminders-known-value="<%= current_user.push_subscriptions.pluck(:endpoint_digest).to_json %>">
   <%= render "users/settings/section", id: "reminders", heading: t("reminders.heading") do %>
     <div data-reminders-target="unsupported" hidden class="px-4 py-3 text-base-content/70"><%= t("reminders.unsupported") %></div>
     <div data-reminders-target="blocked" hidden class="px-4 py-3" role="alert"><%= t("reminders.blocked") %></div>

@@ -5,11 +5,11 @@ import { Controller } from "@hotwired/stimulus"
 // added to the Home Screen.
 export default class extends Controller {
   static targets = [ "unsupported", "blocked", "connecting", "failed", "elsewhere", "choices" ]
-  static values = { key: String, url: String, active: Boolean, patience: { type: Number, default: 60_000 } }
+  static values = { key: String, url: String, active: Boolean, known: Array, patience: { type: Number, default: 60_000 } }
 
   async connect() {
     if (this.#supported) {
-      this.elsewhereTarget.hidden = !this.activeValue || Boolean(await this.#subscription())
+      this.elsewhereTarget.hidden = !this.activeValue || Boolean(await this.#knownSubscription())
     } else {
       this.unsupportedTarget.hidden = false
       this.choicesTarget.hidden = !this.activeValue
@@ -60,7 +60,7 @@ export default class extends Controller {
   }
 
   async #save() {
-    const subscription = await this.#subscription() || await this.#newSubscription()
+    const subscription = await this.#knownSubscription() || await this.#newSubscription()
     const { endpoint, keys } = subscription.toJSON()
     const response = await fetch(this.urlValue, {
       method: "POST",
@@ -71,17 +71,27 @@ export default class extends Controller {
     return response.ok
   }
 
+  // One the server doesn't know is one its push service has dropped, so it's replaced.
   async #newSubscription() {
     await navigator.serviceWorker.register("/service-worker")
     const registration = await navigator.serviceWorker.ready
+    await (await registration.pushManager.getSubscription())?.unsubscribe()
 
     return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.keyValue })
   }
 
-  async #subscription() {
+  async #knownSubscription() {
     const registration = await navigator.serviceWorker.getRegistration()
+    const subscription = await registration?.pushManager.getSubscription()
 
-    return registration?.pushManager.getSubscription()
+    return subscription && this.knownValue.includes(await this.#digest(subscription.endpoint)) ? subscription : null
+  }
+
+  // The same as PushSubscription.digest
+  async #digest(endpoint) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint))
+
+    return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("")
   }
 
   get #supported() {

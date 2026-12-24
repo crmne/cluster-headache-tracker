@@ -58,7 +58,41 @@ class RemindersTest < ApplicationSystemTestCase
     end
   end
 
+  test "a browser its push service has dropped can be turned on again" do
+    @user.remind "preventives", at: "08:00"
+
+    with_web_push do
+      visit settings_url
+      assert_text "Your reminders don't show on this device yet."
+
+      @user.push_subscriptions.create!(browser_params(endpoint: "https://fcm.googleapis.com/fcm/send/kept", locale: "en"))
+      browser_has_subscription "https://fcm.googleapis.com/fcm/send/kept"
+      assert_no_text "Your reminders don't show on this device yet."
+
+      PushSubscription.delete_all
+      browser_has_subscription "https://fcm.googleapis.com/fcm/send/kept"
+      browser_answers "granted"
+      click_button "Show them here"
+
+      assert_no_text "Your reminders don't show on this device yet."
+      assert_equal "https://fcm.googleapis.com/fcm/send/test", @user.reload.push_subscriptions.sole.endpoint
+      assert evaluate_script("window.unsubscribed")
+    end
+  end
+
   private
+    # As if it had been turned on here before, on a page opened afresh.
+    def browser_has_subscription(endpoint)
+      visit settings_url
+      execute_script <<~JS, endpoint
+        const subscription = { endpoint: arguments[0], unsubscribe: async () => window.unsubscribed = true }
+        ServiceWorkerContainer.prototype.getRegistration = async () => ({ pushManager: { getSubscription: async () => subscription } })
+        PushManager.prototype.getSubscription = async () => subscription
+        const section = document.querySelector("[data-controller=reminders]")
+        section.replaceWith(section.cloneNode(true))
+      JS
+    end
+
     def pick_a_time
       find("#reminders summary", text: "Take your preventive").click
       within("#reminders") { click_button "8:00 AM" }
