@@ -19,7 +19,7 @@ class SharedLogsController < ApplicationController
     def show_shared_logs
       @user = @share_token.user
       @headache_logs = @user.headache_logs.filtered_by(params).recent_first
-      @headache_logs = @headache_logs.includes(medication_doses: :medication)
+      @headache_logs = @headache_logs.preload(medication_doses: :medication)
 
       respond_to do |format|
         format.html do

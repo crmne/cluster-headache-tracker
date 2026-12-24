@@ -4,7 +4,7 @@ class HeadacheLogPrintsController < ApplicationController
   before_action :authenticate_user!
 
   def show
-    @headache_logs = current_user.headache_logs.filtered_by(params).preloading_photos.recent_first.includes(medication_doses: :medication)
+    @headache_logs = current_user.headache_logs.filtered_by(params).preloading_photos.recent_first.preload(medication_doses: :medication)
 
     respond_to do |format|
       format.html do

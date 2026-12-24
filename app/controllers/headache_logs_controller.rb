@@ -3,7 +3,7 @@ class HeadacheLogsController < ApplicationController
   before_action :set_headache_log, only: %i[ show edit update destroy ]
 
   def index
-    @headache_logs = filtered_headache_logs.preloading_photos.recent_first.includes(medication_doses: :medication)
+    @headache_logs = filtered_headache_logs.preloading_photos.recent_first.preload(medication_doses: :medication)
     @headache_logs_awaiting_review = current_user.headache_logs.awaiting_dose_review.recent_first.includes(medication_doses: :medication).limit(3)
     @due_medications = current_user.medications.active.scheduled.alphabetically.select(&:due?)
     set_share_link

@@ -32,6 +32,18 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#attack_days .stat-desc", text: "in 2 cycles"
   end
 
+  test "averages the intensity per attack, however many doses each one took" do
+    headache_logs(:three).update!(intensity: 8)
+    ShareToken.create!(user: @user)
+
+    [ headache_logs_url, headache_log_print_url, shared_logs_url(token: @user.current_share_token.token) ].each do |page|
+      get page
+
+      assert_response :success
+      assert_select "#headache_stats .stat", text: /Average Intensity\s+6\.5/
+    end
+  end
+
   test "shows an ongoing attack instead of a streak" do
     @headache_log.update!(end_time: nil)
 
