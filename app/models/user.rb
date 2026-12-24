@@ -48,6 +48,7 @@ class User < ApplicationRecord
   has_many :medication_doses, dependent: :delete_all
   has_many :headache_logs, dependent: :destroy
   has_many :medications, dependent: :destroy
+  has_many :shadows, dependent: :delete_all
   has_many :share_tokens, dependent: :destroy
   has_one :feedback_survey, dependent: :destroy
 

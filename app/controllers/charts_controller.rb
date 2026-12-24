@@ -7,6 +7,7 @@ class ChartsController < ApplicationController
 
     @headache_logs = current_user.headache_logs.filtered_by(params)
     @charts = @headache_logs.charts(params)
+    @shadows = current_user.shadows.filtered_by(params)
     @cycles = current_user.headache_logs.cycles
     @medication_insights = current_user.medication_insights_for(@headache_logs, params)
   end

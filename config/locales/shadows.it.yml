@@ -1,0 +1,17 @@
+it:
+  shadows:
+    create:
+      created: "Ombra annotata. Non conta come attacco."
+    destroy:
+      deleted: "Ombra eliminata."
+    edit:
+      confirm: "Eliminare questa ombra?"
+      delete: "Elimina ombra"
+      explanation: "Dolore lieve che non è diventato un attacco. Le ombre non contano nelle medie e nei grafici."
+      save: "Salva"
+      title: "Ombra"
+      when: "Quando"
+    shadow:
+      name: "Ombra"
+    update:
+      updated: "Ombra salvata."

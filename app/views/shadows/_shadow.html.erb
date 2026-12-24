@@ -1,0 +1,8 @@
+<%# locals: (shadow:) %>
+<%= link_to edit_shadow_path(shadow), id: dom_id(shadow), class: "flex min-h-13 items-center gap-3 px-3 py-2 hover:bg-base-200 focus-visible:bg-base-200" do %>
+  <span class="flex w-12 shrink-0 justify-center" aria-hidden="true"><span class="size-5 rounded-full border-2 border-dashed border-base-content/50"></span></span>
+  <span class="flex min-w-0 grow flex-wrap items-baseline justify-between gap-x-3">
+    <span><%= format_time(shadow.noticed_at, :attack_row) %></span>
+    <span class="text-base-content/70"><%= t("shadows.shadow.name") %></span>
+  </span>
+<% end %>

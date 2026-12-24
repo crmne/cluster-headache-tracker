@@ -20,6 +20,13 @@ module HeadacheLogsHelper
     [ (t("durations.hours", count: hours) if hours.positive?), (t("durations.minutes", count: minutes) if minutes.positive? || hours.zero?) ].compact.join(" ")
   end
 
+  # Attacks and the shadows between them by the Monday of their week, newest first
+  def logs_by_week(headache_logs, shadows)
+    entries = headache_logs.map { |log| [ log.start_time, log ] } + shadows.map { |shadow| [ shadow.noticed_at, shadow ] }
+
+    entries.sort_by { |time, _| time }.reverse.group_by { |time, _| time.to_date.beginning_of_week }.transform_values { |week| week.map(&:last) }
+  end
+
   # "This week", "December 14 to 20", "November 30 to December 6, 2025"
   def week_label(monday)
     if monday == Current.today.beginning_of_week

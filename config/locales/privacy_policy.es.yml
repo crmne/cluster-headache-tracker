@@ -25,7 +25,7 @@ es:
           feedback: "Tus respuestas si rellenas la encuesta de opinión, junto con la versión de tu navegador o app."
           heading: "3.1 Lo que nos das"
           help_chat: "Lo que escribes en el chat de ayuda, junto con la página desde la que escribes, el idioma, y la app y versión que usas. El chat te conoce por un código, no por tu nombre de usuario, así que una conversación no muestra de quién es el diario. No incluyas tu nombre ni datos de salud que no quieras compartir."
-          logs: "Tus registros: cuándo empiezan y terminan los ataques, su intensidad, los medicamentos y dosis que tomas, el lado de la cabeza que duele, desencadenantes, notas y, si la introduces, la presión atmosférica. Son datos de salud."
+          logs: "Tus registros: cuándo empiezan y terminan los ataques, su intensidad, cuándo notaste una sombra, los medicamentos y dosis que tomas, el lado de la cabeza que duele, desencadenantes, notas y, si la introduces, la presión atmosférica. Son datos de salud."
           medications: "Los medicamentos que añades, con sus dosis, unidades y pautas."
           photos: "Las fotos que decides adjuntar a un registro. La ubicación y otros metadatos se eliminan antes de mostrarlas."
           preferences: "Tu idioma y formato de hora, y qué avisos ya has visto."

@@ -1,16 +1,9 @@
 es:
-  date:
-    formats:
-      day_and_short_month: "%-d %b"
   charts:
-    index:
-      new: "Nuevo"
-      periods:
-        all: "Todo"
-        last_30_days: "30 días"
-        this_cycle: "Este ciclo"
-        this_year: "Año"
-      title: "Gráficos"
+    calendar:
+      description:
+        one: "1 día con ataques de %{days}"
+        other: "%{count} días con ataques de %{days}"
     charts:
       adherence: "Preventivos tomados, por semana"
       lengths: "Cuánto duraron"
@@ -26,33 +19,37 @@ es:
       average_length: "Duración media"
       average_pain: "Dolor medio"
       days_of: "%{count} de %{days}"
+      shadows: "Sombras"
+    index:
+      new: "Nuevo"
+      periods:
+        all: "Todo"
+        last_30_days: "30 días"
+        this_cycle: "Este ciclo"
+        this_year: "Año"
+      title: "Gráficos"
+    lengths:
+      over_90: "Más de 90"
+      under_30: "Menos de 30 min"
+      under_60: "30 a 60"
+      under_90: "60 a 90"
+    pain:
+      description:
+        one: "1 ataque, dolor máximo %{average} de 10"
+        other: "%{count} ataques, dolor máximo medio %{average} de 10"
+      heading: "Dolor máximo"
     time_of_day:
       between: "de %{start} a %{end}"
       busiest: "%{count} de %{total} empezaron entre las %{start} y las %{end}."
       heading: "Hora del día"
       hours_each: "Horas por barra"
-    pain:
-      heading: "Dolor máximo"
-      description:
-        one: "1 ataque, dolor máximo %{average} de 10"
-        other: "%{count} ataques, dolor máximo medio %{average} de 10"
-    calendar:
-      description:
-        one: "1 día con ataques de %{days}"
-        other: "%{count} días con ataques de %{days}"
-    lengths:
-      under_30: "Menos de 30 min"
-      under_60: "30 a 60"
-      under_90: "60 a 90"
-      over_90: "Más de 90"
   cycles:
     table:
       day: "Día %{day}"
+  date:
+    formats:
+      day_and_short_month: "%-d %b"
   medications:
-    show:
-      dose_changes: "Dosis a lo largo del tiempo"
-      not_why: "Esto muestra qué pasó, no por qué. Los ciclos también terminan solos, así que háblalo con tu médico."
-      reported: "Hasta ahora"
     insights:
       as_scheduled: "tomado según lo previsto el %{percentage} % de las veces"
       doses:
@@ -61,3 +58,7 @@ es:
       helped: "ayudó %{helped} de %{count} veces"
       relief: "alivio tras %{length} de media"
       severe: "ayudó %{helped} de %{count} veces con dolor de 8 o más"
+    show:
+      dose_changes: "Dosis a lo largo del tiempo"
+      not_why: "Esto muestra qué pasó, no por qué. Los ciclos también terminan solos, así que háblalo con tu médico."
+      reported: "Hasta ahora"

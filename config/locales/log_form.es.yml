@@ -137,6 +137,7 @@ es:
         display: "Pantalla"
         export_attacks: "Exportar ataques"
         export_doses: "Exportar tomas"
+        export_shadows: "Exportar sombras"
         help: "Ayuda y preguntas"
         import: "Importar"
         imprint: "Aviso legal"

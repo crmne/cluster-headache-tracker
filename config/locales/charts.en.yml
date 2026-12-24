@@ -1,16 +1,9 @@
 en:
-  date:
-    formats:
-      day_and_short_month: "%b %-d"
   charts:
-    index:
-      new: "New"
-      periods:
-        all: "All"
-        last_30_days: "30 days"
-        this_cycle: "This cycle"
-        this_year: "Year"
-      title: "Charts"
+    calendar:
+      description:
+        one: "1 day with attacks out of %{days}"
+        other: "%{count} days with attacks out of %{days}"
     charts:
       adherence: "Preventives taken, by week"
       lengths: "How long they lasted"
@@ -26,33 +19,37 @@ en:
       average_length: "Average length"
       average_pain: "Average pain"
       days_of: "%{count} of %{days}"
+      shadows: "Shadows"
+    index:
+      new: "New"
+      periods:
+        all: "All"
+        last_30_days: "30 days"
+        this_cycle: "This cycle"
+        this_year: "Year"
+      title: "Charts"
+    lengths:
+      over_90: "Over 90"
+      under_30: "Under 30 min"
+      under_60: "30 to 60"
+      under_90: "60 to 90"
+    pain:
+      description:
+        one: "1 attack, worst pain %{average} out of 10"
+        other: "%{count} attacks, average worst pain %{average} out of 10"
+      heading: "Worst pain"
     time_of_day:
       between: "%{start} to %{end}"
       busiest: "%{count} of %{total} started between %{start} and %{end}."
       heading: "Time of day"
       hours_each: "Hours in each bar"
-    pain:
-      heading: "Worst pain"
-      description:
-        one: "1 attack, worst pain %{average} out of 10"
-        other: "%{count} attacks, average worst pain %{average} out of 10"
-    calendar:
-      description:
-        one: "1 day with attacks out of %{days}"
-        other: "%{count} days with attacks out of %{days}"
-    lengths:
-      under_30: "Under 30 min"
-      under_60: "30 to 60"
-      under_90: "60 to 90"
-      over_90: "Over 90"
   cycles:
     table:
       day: "Day %{day}"
+  date:
+    formats:
+      day_and_short_month: "%b %-d"
   medications:
-    show:
-      dose_changes: "Doses over time"
-      not_why: "This shows what happened, not why. Cycles also end by themselves, so talk it through with your doctor."
-      reported: "So far"
     insights:
       as_scheduled: "taken as planned %{percentage}% of the time"
       doses:
@@ -61,3 +58,7 @@ en:
       helped: "helped %{helped} of %{count} times"
       relief: "relief after %{length} on average"
       severe: "helped %{helped} of %{count} at pain 8 or more"
+    show:
+      dose_changes: "Doses over time"
+      not_why: "This shows what happened, not why. Cycles also end by themselves, so talk it through with your doctor."
+      reported: "So far"

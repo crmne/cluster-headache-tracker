@@ -1,0 +1,5 @@
+<%# locals: (shadow:) %>
+<%= link_to edit_shadow_path(shadow), class: "flex min-h-8 items-center gap-x-2 px-1 hover:underline", id: dom_id(shadow, :timeline) do %>
+  <span class="size-2.5 shrink-0 rounded-full border border-dashed border-base-content/70" aria-hidden="true"></span>
+  <span><%= t("shadows.shadow.name") %>, <%= format_time(shadow.noticed_at) %></span>
+<% end %>

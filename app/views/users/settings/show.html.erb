@@ -41,6 +41,9 @@
       <% end %>
       <%= render "users/settings/link", label: t("users.settings.show.export_attacks"), path: headache_log_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
       <%= render "users/settings/link", label: t("users.settings.show.export_doses"), path: medication_dose_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <% if current_user.shadows.any? %>
+        <%= render "users/settings/link", label: t("users.settings.show.export_shadows"), path: shadow_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <% end %>
     <% end %>
   <% end %>
 

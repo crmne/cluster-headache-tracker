@@ -25,7 +25,7 @@ it:
           feedback: "Le tue risposte se compili il questionario di feedback, insieme alla versione del tuo browser o della tua app."
           heading: "3.1 Dati che ci fornisci"
           help_chat: "Quello che scrivi nella chat di aiuto, insieme alla pagina da cui scrivi, alla lingua, e all'app e alla versione che usi. La chat ti conosce tramite un codice, non con il tuo nome utente, quindi una conversazione non mostra di chi è il diario. Non indicare il tuo nome né dettagli sulla salute che non vuoi condividere."
-          logs: "Le tue registrazioni: inizio e fine degli attacchi, intensità, farmaci e dosi assunti, il lato della testa colpito, fattori scatenanti, note e, se la inserisci, la pressione atmosferica. Sono dati sanitari."
+          logs: "Le tue registrazioni: inizio e fine degli attacchi, intensità, quando hai notato un'ombra, farmaci e dosi assunti, il lato della testa colpito, fattori scatenanti, note e, se la inserisci, la pressione atmosferica. Sono dati sanitari."
           medications: "I farmaci che aggiungi, con dosi, unità e schemi di assunzione."
           photos: "Le foto che scegli di allegare a una registrazione. La posizione e gli altri metadati vengono rimossi prima della visualizzazione."
           preferences: "La lingua e il formato dell'ora, e quali avvisi hai già visto."

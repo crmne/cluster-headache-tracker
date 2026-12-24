@@ -25,7 +25,7 @@ en:
           feedback: "Your answers if you fill in the feedback survey, together with your browser or app version."
           heading: "3.1 What you give us"
           help_chat: "What you write in the help chat, with the page you wrote from, the language, and which app and version you use. The chat knows you by a code, not by your username, so a conversation doesn't show whose diary it is. Please leave out your name and any health details you don't want to share."
-          logs: "Your headache logs: when attacks start and end, their intensity, medications and doses you take, which side of the head hurts, triggers, notes, and barometric pressure if you enter it. This is health data."
+          logs: "Your headache logs: when attacks start and end, their intensity, when you noticed a shadow, medications and doses you take, which side of the head hurts, triggers, notes, and barometric pressure if you enter it. This is health data."
           medications: "The medications you add, with their doses, units and schedules."
           photos: "Photos you choose to attach to a log. Location and other metadata are removed before they're shown."
           preferences: "Your language and time format, and which notices you've already seen."

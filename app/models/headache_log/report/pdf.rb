@@ -102,9 +102,9 @@ class HeadacheLog::Report::Pdf
       end
 
       move_cursor_to top - 58
-      if report.sides.any?
+      if (remarks = [ (sides_noted if report.sides.any?), (shadows_noted if report.shadow_count.positive?) ].compact).any?
         move_down 10
-        text sides_noted, size: 9
+        remarks.each { |remark| text remark, size: 9 }
       end
       move_down 18
     end
@@ -114,6 +114,10 @@ class HeadacheLog::Report::Pdf
       counts = report.sides.map { |side, count| report_t("sides.#{side}", count: count) }
 
       "#{report_t("sides.heading")}: #{counts.join(", ")}"
+    end
+
+    def shadows_noted
+      report_t("summary.shadows", count: report.shadow_count)
     end
 
     def summary_figures

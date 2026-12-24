@@ -88,6 +88,8 @@ Rails.application.routes.draw do
   end
   resources :medication_doses, only: %i[ new create edit update destroy ]
   resource :medication_dose_export, only: :show
+  resources :shadows, only: %i[ create edit update destroy ]
+  resource :shadow_export, only: :show
   resource :timeline, only: :show
 
   resource :health_data_consent, only: %i[ show create ], path: "consent", controller: "users/health_data_consents"

@@ -89,6 +89,10 @@ This app is user-scoped and intentionally simple:
 - Supports filtering, chart aggregation, CSV export, and CSV import
 - Broadcasts create/update/destroy changes through Turbo Streams so the dashboard, charts, and ongoing-attack UI stay live
 
+**Shadow**
+- Mild pain that never became an attack, noted with one tap on the "+" page
+- A record of its own so it can't end up in anything about attacks: averages, charts, cycles, days without attacks, widgets
+
 **ShareToken**
 - Generates time-limited public sharing links for a user's logs
 - Tokens expire after 30 days

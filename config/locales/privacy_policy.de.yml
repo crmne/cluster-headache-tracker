@@ -25,7 +25,7 @@ de:
           feedback: "Ihre Antworten, wenn Sie die Feedback-Umfrage ausfüllen, zusammen mit der Version Ihres Browsers oder Ihrer App."
           heading: "3.1 Daten, die Sie uns geben"
           help_chat: "Was Sie im Hilfe-Chat schreiben, zusammen mit der Seite, von der aus Sie schreiben, der Sprache sowie App und Version. Der Chat kennt Sie unter einem Code, nicht unter Ihrem Benutzernamen. Ein Gespräch verrät also nicht, wessen Tagebuch es ist. Bitte nennen Sie weder Ihren Namen noch Gesundheitsangaben, die Sie nicht teilen möchten."
-          logs: "Ihre Kopfschmerzeinträge: Beginn und Ende von Attacken, ihre Intensität, eingenommene Medikamente und Dosen, die betroffene Kopfseite, Auslöser, Notizen und, falls Sie ihn eintragen, den Luftdruck. Das sind Gesundheitsdaten."
+          logs: "Ihre Kopfschmerzeinträge: Beginn und Ende von Attacken, ihre Intensität, wann Sie einen Schatten bemerkt haben, eingenommene Medikamente und Dosen, die betroffene Kopfseite, Auslöser, Notizen und, falls Sie ihn eintragen, den Luftdruck. Das sind Gesundheitsdaten."
           medications: "Die Medikamente, die Sie anlegen, mit Dosen, Einheiten und Einnahmeplänen."
           photos: "Fotos, die Sie freiwillig an einen Eintrag anhängen. Standort- und andere Metadaten werden vor der Anzeige entfernt."
           preferences: "Ihre Sprache und Ihr Zeitformat sowie welche Hinweise Sie bereits gesehen haben."

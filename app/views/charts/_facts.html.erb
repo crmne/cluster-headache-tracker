@@ -1,10 +1,11 @@
-<%# locals: (charts:) %>
+<%# locals: (charts:, shadows:) %>
 <dl id="chart_facts" class="panel grid grid-cols-2 gap-x-4 gap-y-3 p-4 md:grid-cols-4 print:grid-cols-4">
   <% {
     attacks: charts.attacks,
     attack_days: t(".days_of", count: charts.attack_days, days: charts.days),
     average_pain: number_with_precision(charts.average_pain, precision: 1, strip_insignificant_zeros: true),
-    average_length: (duration_label(charts.average_length) if charts.average_length)
+    average_length: (duration_label(charts.average_length) if charts.average_length),
+    shadows: shadows.size.nonzero?
   }.compact.each do |fact, value| %>
     <div id="<%= fact %>_fact">
       <dt class="text-sm text-base-content/70"><%= t(".#{fact}") %></dt>

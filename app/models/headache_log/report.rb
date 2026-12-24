@@ -4,10 +4,11 @@ class HeadacheLog::Report
 
   MedicationUsage = Data.define(:name, :attacks, :average_duration)
 
-  attr_reader :headache_logs, :patient_name, :prepared_for, :filters
+  attr_reader :headache_logs, :shadow_count, :patient_name, :prepared_for, :filters
 
-  def initialize(headache_logs, patient_name: nil, prepared_for: nil, filters: {})
+  def initialize(headache_logs, shadow_count: 0, patient_name: nil, prepared_for: nil, filters: {})
     @headache_logs = headache_logs.reorder(:start_time).to_a
+    @shadow_count = shadow_count
     @patient_name = clean(patient_name)
     @prepared_for = clean(prepared_for)
     @filters = filters.to_h.symbolize_keys.slice(*FILTERS).compact_blank

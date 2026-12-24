@@ -21,13 +21,14 @@ class SharedLogsController < ApplicationController
       @user = @share_token.user
       @headache_logs = @user.headache_logs.filtered_by(params).recent_first
       @headache_logs = @headache_logs.preload(medication_doses: :medication)
+      @shadows = @user.shadows.filtered_by(params)
 
       respond_to do |format|
         format.html do
           @charts = @headache_logs.charts(params)
           @medication_insights = @user.medication_insights_for(@headache_logs, params)
         end
-        format.pdf { send_report @headache_logs }
+        format.pdf { send_report @headache_logs, shadows: @shadows }
       end
     end
 end

@@ -20,7 +20,7 @@
 <%= render "shared/print_instructions_modal" if show_print_instructions %>
 
 <h2 class="text-2xl font-bold mb-4"><%= t(".analysis") %></h2>
-<%= render "charts/charts", charts: charts, cycles: headache_logs.cycles, medication_insights: local_assigns[:medication_insights] %>
+<%= render "charts/charts", charts: charts, shadows: local_assigns.fetch(:shadows, []), cycles: headache_logs.cycles, medication_insights: local_assigns[:medication_insights] %>
 
 <h2 class="text-2xl font-bold mb-4 mt-8"><%= t(".entries") %></h2>
 <%= turbo_stream_from user, "headache_logs" if live_updates %>

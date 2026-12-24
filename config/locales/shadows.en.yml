@@ -1,0 +1,17 @@
+en:
+  shadows:
+    create:
+      created: "Shadow noted. It doesn't count as an attack."
+    destroy:
+      deleted: "Shadow deleted."
+    edit:
+      confirm: "Delete this shadow?"
+      delete: "Delete shadow"
+      explanation: "Mild pain that didn't become an attack. Shadows aren't counted in your averages and charts."
+      save: "Save"
+      title: "Shadow"
+      when: "When"
+    shadow:
+      name: "Shadow"
+    update:
+      updated: "Shadow saved."

@@ -1,15 +1,15 @@
-<%# locals: (headache_logs:) %>
+<%# locals: (headache_logs:, shadows:) %>
 <div id="headache_logs" class="flex flex-col gap-6">
-  <% if headache_logs.any? %>
-    <% headache_logs.group_by { |log| log.start_time.to_date.beginning_of_week }.each do |monday, logs| %>
+  <% if headache_logs.any? || shadows.any? %>
+    <% logs_by_week(headache_logs, shadows).each do |monday, entries| %>
       <section aria-labelledby="<%= "week_#{monday.iso8601}" %>">
         <header class="mb-2 flex items-baseline justify-between px-1">
           <h2 id="<%= "week_#{monday.iso8601}" %>" class="font-bold"><%= week_label(monday) %></h2>
-          <p class="text-sm text-base-content/70"><%= t("headache_logs.weeks.attacks", count: logs.size) %></p>
+          <p class="text-sm text-base-content/70"><%= t("headache_logs.weeks.attacks", count: entries.grep(HeadacheLog).size) %></p>
         </header>
         <ul class="panel divide-y divide-base-content/10 overflow-hidden">
-          <% logs.each do |log| %>
-            <li><%= render "headache_logs/row", headache_log: log %></li>
+          <% entries.each do |entry| %>
+            <li><%= entry.is_a?(Shadow) ? render(entry) : render("headache_logs/row", headache_log: entry) %></li>
           <% end %>
         </ul>
       </section>

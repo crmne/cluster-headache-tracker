@@ -1,6 +1,6 @@
-<%# locals: (charts:, cycles:, medication_insights: nil) %>
+<%# locals: (charts:, cycles:, shadows: [], medication_insights: nil) %>
 <% if charts.any? %>
-  <%= render "charts/facts", charts: charts %>
+  <%= render "charts/facts", charts: charts, shadows: shadows %>
 
   <div id="charts" class="mt-4 grid grid-cols-1 gap-4 [print-color-adjust:exact] md:grid-cols-2 xl:grid-cols-3 print:grid-cols-2">
     <%= render "charts/bars", id: "attacks_chart", heading: charts.weekly? ? t(".per_week") : t(".per_month"), bars: period_bars(charts) %>

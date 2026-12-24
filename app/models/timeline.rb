@@ -1,4 +1,4 @@
-# Attacks and the doses taken outside them, newest first and grouped by
+# Attacks, shadows and the doses taken outside attacks, newest first and grouped by
 # day. Doses taken during an attack are shown inside it. Days without either
 # are there too, run together, so a quiet stretch reads as one. Paginated with
 # a time cursor so it stays fast however long someone has been tracking.
@@ -36,7 +36,7 @@ class Timeline
   end
 
   def entries
-    @entries ||= (headache_logs + standalone_doses).sort_by { |entry| time_of(entry) }.reverse.first(limit)
+    @entries ||= (headache_logs + standalone_doses + shadows).sort_by { |entry| time_of(entry) }.reverse.first(limit)
   end
 
   def next_before
@@ -58,12 +58,20 @@ class Timeline
       page(user.medication_doses.standalone.includes(:medication), :taken_at)
     end
 
+    def shadows
+      page(user.shadows, :noticed_at)
+    end
+
     def page(scope, column)
       scope = scope.where(column => ...before) if before
       scope.order(column => :desc).limit(limit).to_a
     end
 
     def time_of(entry)
-      entry.is_a?(HeadacheLog) ? entry.start_time : entry.taken_at
+      case entry
+      when HeadacheLog then entry.start_time
+      when MedicationDose then entry.taken_at
+      when Shadow then entry.noticed_at
+      end
     end
 end

@@ -137,6 +137,7 @@ de:
         display: "Anzeige"
         export_attacks: "Attacken exportieren"
         export_doses: "Einnahmen exportieren"
+        export_shadows: "Schatten exportieren"
         help: "Hilfe und Fragen"
         import: "Importieren"
         imprint: "Impressum"

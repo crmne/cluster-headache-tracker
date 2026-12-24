@@ -137,6 +137,7 @@ it:
         display: "Aspetto"
         export_attacks: "Esporta attacchi"
         export_doses: "Esporta assunzioni"
+        export_shadows: "Esporta ombre"
         help: "Aiuto e domande"
         import: "Importa"
         imprint: "Note legali"

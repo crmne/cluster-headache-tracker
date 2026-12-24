@@ -137,6 +137,7 @@ en:
         display: "Display"
         export_attacks: "Export attacks"
         export_doses: "Export doses"
+        export_shadows: "Export shadows"
         help: "Help and questions"
         import: "Import"
         imprint: "Imprint"

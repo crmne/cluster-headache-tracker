@@ -25,7 +25,16 @@
           <% end %>
           <ol class="flex flex-col gap-2">
             <% stretch.entries.each do |entry| %>
-              <li><%= entry.is_a?(HeadacheLog) ? render("timelines/attack", headache_log: entry) : render("timelines/dose", dose: entry) %></li>
+              <li>
+                <% case entry %>
+                <% when HeadacheLog %>
+                  <%= render "timelines/attack", headache_log: entry %>
+                <% when MedicationDose %>
+                  <%= render "timelines/dose", dose: entry %>
+                <% when Shadow %>
+                  <%= render "timelines/shadow", shadow: entry %>
+                <% end %>
+              </li>
             <% end %>
           </ol>
         </li>
