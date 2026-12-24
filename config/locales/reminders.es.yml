@@ -7,6 +7,7 @@ es:
       label: "¿Ataques hoy?"
       push_body: "Toca para anotar lo que falte."
       push_title: "¿Qué tal el día?"
+    connecting: "Activando los recordatorios. Puede tardar hasta un minuto."
     elsewhere: "Tus recordatorios aún no aparecen en este dispositivo."
     failed: "Este navegador no ha podido activar los recordatorios. Inténtalo de nuevo o usa otro navegador."
     heading: "Recordatorios"

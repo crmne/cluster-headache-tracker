@@ -7,6 +7,7 @@ de:
       label: "Attacken heute?"
       push_body: "Tippen Sie hier, um etwas nachzutragen."
       push_title: "Wie war Ihr Tag?"
+    connecting: "Erinnerungen werden eingeschaltet. Das kann bis zu einer Minute dauern."
     elsewhere: "Auf diesem Gerät erscheinen Ihre Erinnerungen noch nicht."
     failed: "In diesem Browser ließen sich keine Erinnerungen einschalten. Versuchen Sie es noch einmal oder mit einem anderen Browser."
     heading: "Erinnerungen"

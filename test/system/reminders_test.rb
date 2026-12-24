@@ -44,6 +44,20 @@ class RemindersTest < ApplicationSystemTestCase
     end
   end
 
+  test "a browser whose push service never answers says so" do
+    with_web_push do
+      visit settings_url
+      browser_answers "granted"
+      execute_script "PushManager.prototype.subscribe = () => new Promise(() => {}); document.querySelector('[data-controller=reminders]').dataset.remindersPatienceValue = 1500"
+      pick_a_time
+
+      assert_text "Turning reminders on"
+      assert_text "This browser couldn't turn reminders on."
+      assert_no_text "Turning reminders on"
+      assert_empty @user.reload.reminders
+    end
+  end
+
   private
     def pick_a_time
       find("#reminders summary", text: "Take your preventive").click

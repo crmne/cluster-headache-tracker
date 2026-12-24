@@ -4,8 +4,8 @@ import { Controller } from "@hotwired/stimulus"
 // the server where to send them. iPhones only offer this to a website that was
 // added to the Home Screen.
 export default class extends Controller {
-  static targets = [ "unsupported", "blocked", "failed", "elsewhere", "choices" ]
-  static values = { key: String, url: String, active: Boolean }
+  static targets = [ "unsupported", "blocked", "connecting", "failed", "elsewhere", "choices" ]
+  static values = { key: String, url: String, active: Boolean, patience: { type: Number, default: 60_000 } }
 
   async connect() {
     if (this.#supported) {
@@ -41,12 +41,22 @@ export default class extends Controller {
     return allowed && this.#connectBrowser()
   }
 
-  // Some browsers have notifications but no push service, or have it turned off.
+  // Some browsers have notifications but no push service, or have it turned off:
+  // they refuse, or never answer. Chrome can take half a minute the first time,
+  // since Google turns new installs away at first and it waits before trying again.
   async #connectBrowser() {
-    const connected = await this.#save().catch(() => false)
+    this.failedTarget.hidden = true
+    this.connectingTarget.hidden = false
+
+    const connected = await Promise.race([ this.#save(), this.#runOutOfPatience() ]).catch(() => false)
+    this.connectingTarget.hidden = true
     this.failedTarget.hidden = connected
 
     return connected
+  }
+
+  #runOutOfPatience() {
+    return new Promise(resolve => setTimeout(resolve, this.patienceValue, false))
   }
 
   async #save() {

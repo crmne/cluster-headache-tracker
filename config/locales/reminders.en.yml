@@ -7,6 +7,7 @@ en:
       label: "Any attacks today?"
       push_body: "Tap to note anything you haven't yet."
       push_title: "How was today?"
+    connecting: "Turning reminders on. This can take up to a minute."
     elsewhere: "Your reminders don't show on this device yet."
     failed: "This browser couldn't turn reminders on. Try again, or use another browser."
     heading: "Reminders"

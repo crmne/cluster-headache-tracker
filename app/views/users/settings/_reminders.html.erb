@@ -3,6 +3,7 @@
   <%= render "users/settings/section", id: "reminders", heading: t("reminders.heading") do %>
     <div data-reminders-target="unsupported" hidden class="px-4 py-3 text-base-content/70"><%= t("reminders.unsupported") %></div>
     <div data-reminders-target="blocked" hidden class="px-4 py-3" role="alert"><%= t("reminders.blocked") %></div>
+    <div data-reminders-target="connecting" hidden class="px-4 py-3 text-base-content/70" role="status"><%= t("reminders.connecting") %></div>
     <div data-reminders-target="failed" hidden class="px-4 py-3" role="alert"><%= t("reminders.failed") %></div>
     <div data-reminders-target="elsewhere" hidden class="flex flex-wrap items-center gap-3 px-4 py-3">
       <span class="grow"><%= t("reminders.elsewhere") %></span>
