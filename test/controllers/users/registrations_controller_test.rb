@@ -46,7 +46,7 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "input[type=checkbox][name='user[health_data_consent]'][required]:not([checked])"
     assert_select "label[for=health_data_consent]", /I consent to Cluster Headache Tracker processing the health data I enter/ do
-      assert_select "a[href='#{privacy_policy_path}']", "Privacy Policy"
+      assert_select "a[href='#{privacy_policy_path}']", "Privacy policy"
     end
   end
 
@@ -75,7 +75,7 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     get new_user_registration_url
 
     assert_select "p", /tracking tool, not medical advice/
-    assert_select "a[href='#{privacy_policy_path}']", "Privacy Policy"
+    assert_select "a[href='#{privacy_policy_path}']", "Privacy policy"
   end
 
   test "signing up with an email address as the username is refused" do

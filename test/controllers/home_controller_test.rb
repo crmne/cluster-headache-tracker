@@ -63,7 +63,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", text: "Cluster Headache Tracker & Diary | Free, Doctor-Ready Reports"
     assert_select "h1", text: /Wrestling with cluster headaches\?/
-    assert_select "a[href='#{cluster_headache_diary_path}']", text: /Cluster Headache Diary|Diary/
+    assert_select "a[href='#{cluster_headache_diary_path}']", text: /Cluster headache diary|Diary/
   end
 
   test "home page is translated under language prefixes" do
@@ -107,11 +107,12 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", count: 1
     assert_select "h1", text: "Sample cluster headache report"
-    assert_select "h2", text: "Sample Cluster Headache Report"
+    assert_select "h2", text: "Cluster headache report"
     assert_select "h2", text: "Analysis"
-    assert_select "h2", text: "Detailed Log Entries"
+    assert_select "h2", text: "All attacks"
     assert_select "#pain_chart"
-    assert_select "table tbody tr", minimum: 10
+    assert_select "#headache_log_entries li", minimum: 10
+    assert_select "#medications_chart", text: /Oxygen.*8.*Sumatriptan.*2/m
     assert_select "#cycles_table tbody tr", count: 1
     assert_select "#attack_days_fact dd", text: /\A10 of/
   end

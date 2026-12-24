@@ -6,7 +6,7 @@
           <%= heroicon "bars-3-bottom-left", class: "w-5 h-5" %>
         </div>
         <ul tabindex="0"
-            class="menu menu-sm dropdown-content mt-3 z-[100] p-2 shadow bg-base-100 rounded-box w-52">
+            class="menu dropdown-content mt-3 z-[100] max-h-[calc(100dvh-6rem)] w-72 flex-nowrap overflow-y-auto rounded-box bg-base-100 p-2 text-base shadow-lg">
           <% if user_signed_in? %>
             <li><%= link_to headache_logs_path do %><%= heroicon "calendar-days", variant: "micro" %> <%= t("layout.navbar.logs") %><% end %></li>
             <li><%= link_to charts_path do %><%= heroicon "chart-bar", variant: "micro" %> <%= t("layout.navbar.charts") %><% end %></li>
@@ -19,6 +19,8 @@
             <% if current_user.admin? %>
               <li><%= link_to admin_root_path do %><%= heroicon "shield-check", variant: "micro" %> <%= t("layout.navbar.admin") %><% end %></li>
             <% end %>
+          <% else %>
+            <li><%= link_to new_user_session_path do %><%= heroicon "arrow-right-end-on-rectangle", variant: "micro" %> <%= t("auth.shared.sign_in") %><% end %></li>
           <% end %>
 
           <li class="menu-title"><%= t("layout.navbar.resources") %></li>
@@ -30,29 +32,10 @@
           <li><%= link_to faq_path do %><%= heroicon "question-mark-circle", variant: "micro" %> <%= t("layout.navbar.faq") %><% end %></li>
           <li><%= link_to neurologist_path do %><%= heroicon "user-group", variant: "micro" %> <%= t("layout.navbar.for_neurologists") %><% end %></li>
           <li>
-            <%= link_to "https://github.com/crmne/cluster-headache-tracker", target: "_blank", rel: "noopener noreferrer" do %>
-              <%= heroicon "code-bracket", variant: "micro" %> <%= t("layout.navbar.source_code") %>
-            <% end %>
-          </li>
-          <li>
             <%= link_to "https://github.com/sponsors/crmne", target: "_blank", rel: "noopener noreferrer" do %>
               <%= heroicon "heart", variant: "micro" %> <%= t("layout.navbar.sponsor") %>
             <% end %>
           </li>
-
-          <li class="menu-title"><%= t("layout.navbar.mobile_apps") %></li>
-          <li>
-            <%= link_to "https://testflight.apple.com/join/GJsAQqz2", target: "_blank", rel: "noopener noreferrer" do %>
-              <%= heroicon "device-phone-mobile", variant: "micro" %> <%= t("layout.navbar.ios_beta") %>
-            <% end %>
-          </li>
-          <li>
-            <%= link_to android_apk_url, target: "_blank", rel: "noopener noreferrer" do %>
-              <%= heroicon "device-phone-mobile", variant: "micro" %> <%= t("layout.navbar.android_beta") %>
-            <% end %>
-          </li>
-
-          <li class="menu-title"><%= t("layout.navbar.legal") %></li>
           <li><%= link_to privacy_policy_path do %><%= heroicon "shield-check", variant: "micro" %> <%= t("layout.navbar.privacy_policy") %><% end %></li>
           <li><%= link_to imprint_path do %><%= heroicon "document-text", variant: "micro" %> <%= t("layout.navbar.imprint") %><% end %></li>
 
@@ -78,17 +61,12 @@
       <% end %>
 
       <% if !hotwire_native_app? && static_page? %>
-        <div class="hidden lg:flex ml-1">
-          <ul class="menu menu-horizontal px-0 text-sm">
-            <li><%= link_to t("layout.navbar.diary"), cluster_headache_diary_path %></li>
-            <li><%= link_to t("layout.navbar.template"), cluster_headache_diary_template_path %></li>
-            <li><%= link_to t("layout.navbar.sample"), sample_report_path %></li>
-            <li><%= link_to t("layout.navbar.for_neurologists"), neurologist_path %></li>
-            <li><%= link_to t("layout.navbar.app"), cluster_headache_app_path %></li>
-            <li><%= link_to t("layout.navbar.faq"), faq_path %></li>
-            <li><%= link_to "GitHub", "https://github.com/crmne/cluster-headache-tracker", target: "_blank", rel: "noopener noreferrer" %></li>
-          </ul>
-        </div>
+        <ul class="menu menu-horizontal ml-2 hidden flex-nowrap gap-1 whitespace-nowrap px-0 font-semibold lg:flex xl:text-base">
+          <% { cluster_headache_app_path => t("layout.navbar.app"), cluster_headache_diary_path => t("layout.navbar.diary"), sample_report_path => t("layout.navbar.sample_report"),
+               neurologist_path => t("layout.navbar.for_neurologists"), faq_path => t("layout.navbar.faq") }.each do |path, label| %>
+            <li><%= link_to label, path, class: ("bg-primary/10 text-primary-ink" if current_page?(path)), aria: { current: ("page" if current_page?(path)) } %></li>
+          <% end %>
+        </ul>
       <% end %>
     </div>
   </div>
@@ -116,7 +94,7 @@
       <% end %>
     <% else %>
       <div class="flex items-center gap-1 sm:gap-2">
-        <%= link_to t("auth.shared.sign_in"), new_user_session_path, class: "btn btn-ghost" %>
+        <%= link_to t("auth.shared.sign_in"), new_user_session_path, class: "btn btn-ghost hidden sm:inline-flex" %>
         <%= link_to t("layout.navbar.start_free"), new_user_registration_path, class: "btn btn-primary" %>
       </div>
     <% end %>

@@ -18,7 +18,7 @@ en:
       fast:
         body: "Most headache diaries expect you to type at the moment you’re least able to. Here you tap how bad the pain is, and the timer starts. Everything else can wait until the attack is over."
         heading: "Why a cluster headache diary needs to be fast"
-      get_template: "Get the Template"
+      get_template: "Get the template"
       heading: "Free cluster headache diary and tracker"
       intro: "Record the details that are hard to remember later: start time, end time, duration, KIP-style intensity, medication, oxygen response, triggers, and notes."
       records:
@@ -42,8 +42,8 @@ en:
       heading: "Cluster headache diary template"
       intro: "A simple printable cluster headache diary for paper tracking. Use it on its own if you need something offline, or start in the app when you want charts and shareable reports."
       print_fields: "Date, start time, end time, duration, intensity, treatment, response, triggers, and notes."
-      print_heading: "Cluster Headache Diary Template"
-      print_template: "Print Template"
+      print_heading: "Cluster headache diary template"
+      print_template: "Print template"
       references:
         harvard_health: "Example diary fields include onset, resolution, intensity, medication, and response."
         tracking_diaries: "Diary templates commonly track frequency, duration, symptoms, medications, and triggers."
@@ -55,19 +55,19 @@ en:
         causes:
           answer: "Cluster headache is a neurological disorder, and the exact mechanisms are still not fully understood. What matters practically: attacks are not a character flaw or a willpower problem. A headache specialist can help confirm the diagnosis and discuss acute and preventive treatment options."
           question: "What causes them?"
-        heading: "About Cluster Headaches"
+        heading: "About cluster headaches"
         migraines:
           answer: "Migraines make you want to lie in a dark room. Clusters make you want to bang your head against a wall. They're shorter but way more intense. You can't lie still - you pace, rock, sometimes scream."
           question: "How are they different from migraines?"
         what_are:
           answer: "Imagine someone stabbing a hot poker through your eye socket for 15 minutes to 3 hours. They come in cycles, often at the exact same time each day. Some call them \"suicide headaches\" - once you've had one, you understand why."
           question: "What are cluster headaches?"
-      heading: "Frequently Asked Questions"
+      heading: "Frequently asked questions"
       privacy:
         export:
           answer: "Yes. Download everything as CSV anytime. Your data is yours."
           question: "Can I export my data?"
-        heading: "Privacy & Security"
+        heading: "Privacy & security"
         no_email:
           answer: "Because when you're desperate at 3 AM, you don't need another password reset. Pick a username, start tracking. Write down your recovery code, because it's the only way back in if you forget your password. That's the price of real privacy."
           question: "Why no email signup?"
@@ -89,12 +89,12 @@ en:
         free:
           answer: "Yes. I pay for servers myself. Donations are optional. This is a tool I needed, now we all have it."
           question: "Is it really free?"
-        heading: "Support & Development"
+        heading: "Support & development"
       tracker:
         different:
           answer: "Built by a sufferer, for sufferers. One-tap logging during attacks. Charts that show real patterns. Reports you can print, export, or share with a clinician. No ads and no email requirement."
           question: "What makes this different?"
-        heading: "About This Tracker"
+        heading: "About this tracker"
         how_to_start:
           answer: "Create an account with a made-up username and a password. When an attack starts, tap + and then how bad it is. That’s it. The details can wait until it’s over."
           question: "How do I start tracking?"
@@ -105,7 +105,7 @@ en:
         during_attack:
           answer: "Yes. Tap your pain level and the timer starts. That’s all you have to do. Add the details when you can think again. I designed this mid-cycle, so I know what’s possible when you can’t."
           question: "Can I track during an attack?"
-        heading: "Using the Tracker"
+        heading: "Using the tracker"
         phone:
           answer: "Yes. iOS app, Android app, and web version. Everything syncs. Start on your phone during an attack, add notes on your computer later."
           question: "Does it work on my phone?"
@@ -165,7 +165,7 @@ en:
         for_you_label: "For you:"
         heading: "No extra work"
         thats_it: "That's it. No complex onboarding. No vendor relationships. No IT department involvement."
-      heading: "For Neurologists"
+      heading: "For neurologists"
       intro: "A tracking tool built by a cluster headache patient who was tired of paper diaries nobody reads."
       privacy:
         heading: "Privacy"

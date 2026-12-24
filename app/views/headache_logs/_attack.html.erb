@@ -1,0 +1,43 @@
+<%# locals: (headache_log:) %>
+<%= pain_badge headache_log.intensity %>
+
+<div class="min-w-0 grow">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+    <p class="font-semibold"><%= format_time(headache_log.start_time, :attack_row) %></p>
+    <% if headache_log.forgotten? %>
+      <p class="font-semibold text-warning-ink"><%= t("headache_logs.row.still_open") %></p>
+    <% elsif headache_log.ongoing? %>
+      <p class="font-semibold text-warning-ink"><%= t("headache_logs.row.in_progress") %></p>
+    <% else %>
+      <p class="text-base-content/70"><%= duration_label(headache_log.duration_in_minutes) %></p>
+    <% end %>
+  </div>
+
+  <% if headache_log.medicated? %>
+    <p class="flex flex-wrap gap-x-4 text-sm">
+      <% if headache_log.medication_doses.any? %>
+        <% headache_log.medication_doses.group_by(&:medication).each do |medication, doses| %>
+          <span class="inline-flex items-center gap-1.5">
+            <%= medication_dot medication %>
+            <%= medication.name %>
+            <% if doses.any?(&:helped?) %>
+              <span class="inline-flex text-success-ink" role="img" aria-label="<%= t("medication_doses.effectiveness.helped") %>"><%= heroicon "check", variant: "mini", class: "size-4" %></span>
+            <% end %>
+          </span>
+        <% end %>
+      <% else %>
+        <%= headache_log.medication_list.to_sentence %>
+      <% end %>
+    </p>
+  <% end %>
+
+  <% details = [ headache_log.trigger_list.to_sentence, headache_log.notes ].compact_blank %>
+  <% if details.any? || headache_log.photos.attached? %>
+    <p class="flex items-center gap-1.5 text-sm text-base-content/70">
+      <% if headache_log.photos.attached? %>
+        <span class="shrink-0" role="img" aria-label="<%= t("photos.count", count: headache_log.photos.size) %>"><%= heroicon "camera", variant: "mini", class: "size-4" %></span>
+      <% end %>
+      <span class="truncate"><%= details.join(". ") %></span>
+    </p>
+  <% end %>
+</div>

@@ -2,8 +2,6 @@ de:
   barometric_pressure:
     unit: "hPa"
     reading: "%{pressure} hPa"
-    table_header: "Luftdruck"
-    not_recorded: "Nicht erfasst"
     form:
       label: "Luftdruck"
       hint: "Optional. In hPa (entspricht mbar), von einem Barometer oder einer Wetter-App."

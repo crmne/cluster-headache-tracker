@@ -7,21 +7,13 @@
       <%= link_to t(".prepare_appointment"), headache_diary_for_neurologist_path, class: "btn btn-ghost h-12" %>
     </div>
   </div>
-  <figure>
+  <figure class="min-w-0">
     <div class="flex flex-col gap-3">
       <%= render "charts/facts", charts: @sample_charts %>
       <ul class="panel divide-y divide-base-content/10 overflow-hidden">
         <% @sample_headache_logs.last(3).reverse_each do |log| %>
           <li class="flex items-start gap-3 p-3">
-            <%= pain_badge log.intensity %>
-            <div class="min-w-0 grow">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                <p class="font-semibold"><%= format_time log.start_time, :attack_row %></p>
-                <p class="text-base-content/70"><%= duration_label log.duration_in_minutes %></p>
-              </div>
-              <p class="text-sm"><%= log.medication.upcase_first %></p>
-              <p class="truncate text-sm text-base-content/70"><%= log.notes %></p>
-            </div>
+            <%= render "headache_logs/attack", headache_log: log %>
           </li>
         <% end %>
       </ul>

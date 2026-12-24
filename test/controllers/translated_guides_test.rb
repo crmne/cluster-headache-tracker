@@ -5,7 +5,7 @@ class TranslatedGuidesTest < ActionDispatch::IntegrationTest
     get faq_url
 
     assert_response :success
-    assert_select "h1", text: /Frequently Asked Questions/
+    assert_select "h1", text: /Frequently asked questions/
     assert_select "a[href='https://github.com/crmne/cluster-headache-tracker/issues']", text: "GitHub"
   end
 

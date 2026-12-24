@@ -142,8 +142,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
 
   test "should show barometric pressure in the print report" do
     get headache_log_print_url
-    assert_select "th", /Pressure/
-    assert_select "td", /1008.5 hPa/
+    assert_select "#headache_log_entries", /Air pressure:.*1008.5 hPa/m
     assert_select "#pressure_chart"
   end
 

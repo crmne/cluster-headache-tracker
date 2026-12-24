@@ -15,7 +15,7 @@ class SharedLogsControllerTest < ActionDispatch::IntegrationTest
 
   test "should show barometric pressure in shared logs" do
     get shared_logs_url(token: @share_token.token)
-    assert_select "td", /1008.5 hPa/
+    assert_select "#headache_log_entries", /1008.5 hPa/
     assert_select "#pressure_chart"
   end
 

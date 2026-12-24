@@ -24,5 +24,5 @@
 
 <h2 class="text-2xl font-bold mb-4 mt-8"><%= t(".entries") %></h2>
 <%= turbo_stream_from user, "headache_logs" if live_updates %>
-<%= render "headache_logs/table", headache_logs: headache_logs, hide_actions: true %>
+<%= render "headache_logs/entries", headache_logs: headache_logs if headache_logs.any? %>
 <%= render "shared/report_photos", headache_logs: headache_logs if show_photos %>

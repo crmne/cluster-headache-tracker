@@ -2,21 +2,21 @@ de:
   activerecord:
     attributes:
       headache_log:
-        end_time: Endzeit
+        end_time: "Endzeit"
         intensity: "Stärkster Schmerz"
-        medication: Medikamente
-        notes: Notizen
-        start_time: Startzeit
-        triggers: Auslöser
+        medication: "Medikamente"
+        notes: "Notizen"
+        start_time: "Startzeit"
+        triggers: "Auslöser"
     models:
       headache_log:
-        one: Eintrag
-        other: Einträge
+        one: "Eintrag"
+        other: "Einträge"
   headache_log_imports:
     create:
-      failed: Beim Importieren der CSV-Datei ist ein Fehler aufgetreten.
-      invalid_file: Ungültiges CSV-Dateiformat.
-      missing_file: Bitte wählen Sie eine CSV-Datei zum Importieren aus.
+      failed: "Beim Importieren der CSV-Datei ist ein Fehler aufgetreten."
+      invalid_file: "Ungültiges CSV-Dateiformat."
+      missing_file: "Bitte wählen Sie eine CSV-Datei zum Importieren aus."
   headache_logs:
     create:
       created: "Attacke gespeichert."
@@ -25,50 +25,38 @@ de:
       deleted: "Attacke gelöscht."
     edit:
       title: "Attacke bearbeiten"
+    entries:
+      pressure: "Luftdruck:"
+      triggers: "Auslöser:"
     index:
-      new: Neu
-      title: Kopfschmerz-Tagebuch
+      new: "Neu"
+      title: "Kopfschmerz-Tagebuch"
     logs_grid:
-      clear_filters: Filter zurücksetzen
-      no_matches: Keine Attacken passend zu Ihren Filtern gefunden
+      clear_filters: "Filter zurücksetzen"
+      no_matches: "Keine Attacken passend zu Ihren Filtern gefunden"
     new:
       title: "Vergangene Attacke eintragen"
     show:
-      delete: Löschen
-      edit: Bearbeiten
+      delete: "Löschen"
+      edit: "Bearbeiten"
       title: "Attacke"
-    table:
-      actions: Aktionen
-      calculating: wird berechnet …
-      date_time: Datum/Uhrzeit
-      delete: Löschen
-      duration: Dauer
-      edit: Bearbeiten
-      intensity: Intensität
-      medication: Medikamente
-      no_notes: Keine Notizen
-      none_recorded: Nichts erfasst
-      notes: Notizen
-      ongoing: Läuft noch
-      started_at: Begonnen um %{time}
-      triggers: Auslöser
     update:
       updated: "Attacke gespeichert."
   js:
     intensity:
-      level_1: Leichter Druck am Auge, kaum spürbar.
-      level_10: Unerträgliche, folterähnliche Schmerzen, völlig handlungsunfähig.
-      level_2: Leichtes Pochen auf einer Seite, leichtes Unbehagen am Auge.
-      level_3: Anhaltender Druck mit gelegentlichen stechenden Schmerzen.
-      level_4: Stechender Augenschmerz mit Pochen, leichter Tränenfluss.
-      level_5: Starkes Brennen, druckempfindliche Schläfe, beeinträchtigt die Konzentration.
-      level_6: Heftige, bohrende Schmerzwellen, tränendes Auge, verstopfte Nase.
-      level_7: Intensives Brennen oder Stechen, hängendes Augenlid, stört jede Tätigkeit.
-      level_8: Wie ein glühender Schürhaken im Auge, zwingt zum Umhergehen.
-      level_9: Extremer Druck oder Stechen, als würde das Auge gleich platzen.
+      level_1: "Leichter Druck am Auge, kaum spürbar."
+      level_10: "Unerträgliche, folterähnliche Schmerzen, völlig handlungsunfähig."
+      level_2: "Leichtes Pochen auf einer Seite, leichtes Unbehagen am Auge."
+      level_3: "Anhaltender Druck mit gelegentlichen stechenden Schmerzen."
+      level_4: "Stechender Augenschmerz mit Pochen, leichter Tränenfluss."
+      level_5: "Starkes Brennen, druckempfindliche Schläfe, beeinträchtigt die Konzentration."
+      level_6: "Heftige, bohrende Schmerzwellen, tränendes Auge, verstopfte Nase."
+      level_7: "Intensives Brennen oder Stechen, hängendes Augenlid, stört jede Tätigkeit."
+      level_8: "Wie ein glühender Schürhaken im Auge, zwingt zum Umhergehen."
+      level_9: "Extremer Druck oder Stechen, als würde das Auge gleich platzen."
     share:
-      text: Mein Kopfschmerz-Tagebuch ansehen
-      title: Mein Kopfschmerz-Tagebuch
+      text: "Mein Kopfschmerz-Tagebuch ansehen"
+      title: "Mein Kopfschmerz-Tagebuch"
     timer:
       days:
         one: "%{count} Tag"
@@ -76,7 +64,7 @@ de:
       hours:
         one: "%{count} Stunde"
         other: "%{count} Stunden"
-      just_now: gerade eben
+      just_now: "gerade eben"
       minutes:
         one: "%{count} Min."
         other: "%{count} Min."

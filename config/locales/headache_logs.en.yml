@@ -2,21 +2,21 @@ en:
   activerecord:
     attributes:
       headache_log:
-        end_time: End time
+        end_time: "End time"
         intensity: "Worst pain"
-        medication: Medication
-        notes: Notes
-        start_time: Start time
-        triggers: Triggers
+        medication: "Medication"
+        notes: "Notes"
+        start_time: "Start time"
+        triggers: "Triggers"
     models:
       headache_log:
-        one: Headache log
-        other: Headache logs
+        one: "Headache log"
+        other: "Headache logs"
   headache_log_imports:
     create:
-      failed: An error occurred while importing the CSV file.
-      invalid_file: Invalid CSV file format.
-      missing_file: Please select a CSV file to import.
+      failed: "An error occurred while importing the CSV file."
+      invalid_file: "Invalid CSV file format."
+      missing_file: "Please select a CSV file to import."
   headache_logs:
     create:
       created: "Attack saved."
@@ -25,50 +25,38 @@ en:
       deleted: "Attack deleted."
     edit:
       title: "Edit attack"
+    entries:
+      pressure: "Air pressure:"
+      triggers: "Triggers:"
     index:
-      new: New
-      title: Headache Logs
+      new: "New"
+      title: "Headache Logs"
     logs_grid:
-      clear_filters: Clear Filters
-      no_matches: No headaches found matching your filters
+      clear_filters: "Clear Filters"
+      no_matches: "No headaches found matching your filters"
     new:
       title: "Log a past attack"
     show:
-      delete: Delete
-      edit: Edit
+      delete: "Delete"
+      edit: "Edit"
       title: "Attack"
-    table:
-      actions: Actions
-      calculating: calculating...
-      date_time: Date/Time
-      delete: Delete
-      duration: Duration
-      edit: Edit
-      intensity: Intensity
-      medication: Medication
-      no_notes: No notes
-      none_recorded: None recorded
-      notes: Notes
-      ongoing: Ongoing
-      started_at: Started at %{time}
-      triggers: Triggers
     update:
       updated: "Attack saved."
   js:
     intensity:
-      level_1: Mild eye pressure, barely noticeable.
-      level_10: Unbearable torture-like pain, completely incapacitating.
-      level_2: Light throbbing on one side, slight eye discomfort.
-      level_3: Persistent pressure with occasional sharp pains.
-      level_4: Sharp eye pain with throbbing, mild tearing.
-      level_5: Strong burning sensation, tender temple area, affects focus.
-      level_6: Severe piercing waves, eye tearing, nasal congestion.
-      level_7: Intense burning/stabbing, drooping eyelid, disrupts activities.
-      level_8: Like a hot poker through eye, forces pacing for relief.
-      level_9: Excruciating pressure/stabbing, feels like eye might explode.
+      level_1: "Mild eye pressure, barely noticeable."
+      level_10: "Unbearable torture-like pain, completely incapacitating."
+      level_2: "Light throbbing on one side, slight eye discomfort."
+      level_3: "Persistent pressure with occasional sharp pains."
+      level_4: "Sharp eye pain with throbbing, mild tearing."
+      level_5: "Strong burning sensation, tender temple area, affects focus."
+      level_6: "Severe piercing waves, eye tearing, nasal congestion."
+      level_7: "Intense burning/stabbing, drooping eyelid, disrupts activities."
+      level_8: "Like a hot poker through eye, forces pacing for relief."
+      level_9: "Excruciating pressure/stabbing, feels like eye might explode."
     share:
-      text: View my headache tracking history
-      title: My Headache Logs
+      text: "View my headache tracking history"
+      title: "My Headache Logs"
     timer:
       days:
         one: "%{count} day"
@@ -76,7 +64,7 @@ en:
       hours:
         one: "%{count} hour"
         other: "%{count} hours"
-      just_now: just now
+      just_now: "just now"
       minutes:
         one: "%{count} min"
         other: "%{count} min"

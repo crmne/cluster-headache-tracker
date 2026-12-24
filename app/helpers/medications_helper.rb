@@ -45,10 +45,6 @@ module MedicationsHelper
       style: "background-color: #{color}; color: #{readable_text_color(color)};"
   end
 
-  def dose_tag(dose, **options)
-    medication_tag dose.medication, [ dose.medication.name, dose.amount_label, dose.duration_label ].compact.join(" · "), **options
-  end
-
   def effectiveness_emoji(effectiveness)
     EFFECTIVENESS_EMOJI[effectiveness.to_s]
   end

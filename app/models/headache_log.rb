@@ -114,21 +114,24 @@ class HeadacheLog < ApplicationRecord
 
     def sample_logs
       base_date = Date.current - 18.days
-      oxygen = ->(minutes) { I18n.t("headache_log_samples.medications.oxygen", minutes: minutes) }
-      sumatriptan = I18n.t("headache_log_samples.medications.sumatriptan")
+      medications = { oxygen: { color: Medication::OXYGEN_COLOR }, sumatriptan: { color: "#f59e0b" } }.to_h do |name, attributes|
+        [ name, Medication.new(name: I18n.t("headache_log_samples.medications.#{name}"), kind: name == :oxygen ? :oxygen : :abortive, **attributes) ]
+      end
+      oxygen = ->(minutes, relief:) { { medication: medications[:oxygen], amount: 15, unit: Medication::OXYGEN_UNIT, duration_minutes: minutes, minutes_to_relief: relief } }
+      sumatriptan = ->(relief) { { medication: medications[:sumatriptan], amount: 6, unit: "mg", minutes_to_relief: relief } }
       sleep_disruption = I18n.t("headache_log_samples.triggers.sleep_disruption")
 
       [
-        sample_log(base_date, "02:10", "02:55", 8, oxygen.(15), sleep_disruption, I18n.t("headache_log_samples.notes.right_eye_pain")),
-        sample_log(base_date + 1.day, "01:42", "02:34", 9, oxygen.(20), sleep_disruption, I18n.t("headache_log_samples.notes.woke_tearing_restless")),
-        sample_log(base_date + 3.days, "22:18", "22:56", 7, sumatriptan, I18n.t("headache_log_samples.triggers.alcohol"), I18n.t("headache_log_samples.notes.after_alcohol")),
-        sample_log(base_date + 5.days, "03:05", "04:12", 10, oxygen.(25), sleep_disruption, I18n.t("headache_log_samples.notes.severe_slower_relief")),
-        sample_log(base_date + 6.days, "13:24", "13:58", 6, oxygen.(12), I18n.t("headache_log_samples.triggers.none_noted"), I18n.t("headache_log_samples.notes.shorter_daytime")),
-        sample_log(base_date + 8.days, "00:38", "01:29", 8, oxygen.(18), sleep_disruption, I18n.t("headache_log_samples.notes.woke_nasal_congestion")),
-        sample_log(base_date + 10.days, "02:48", "03:31", 9, oxygen.(20), sleep_disruption, I18n.t("headache_log_samples.notes.pacing_tearing")),
-        sample_log(base_date + 12.days, "21:16", "22:04", 7, sumatriptan, I18n.t("headache_log_samples.triggers.weather_change"), I18n.t("headache_log_samples.notes.evening_within_hour")),
-        sample_log(base_date + 13.days, "04:12", "04:49", 8, oxygen.(15), sleep_disruption, I18n.t("headache_log_samples.notes.mild_shadow")),
-        sample_log(base_date + 15.days, "01:08", "02:02", 9, oxygen.(20), sleep_disruption, I18n.t("headache_log_samples.notes.typical_overnight"))
+        sample_log(base_date, "02:10", "02:55", 8, oxygen.(15, relief: 14), sleep_disruption, I18n.t("headache_log_samples.notes.right_eye_pain")),
+        sample_log(base_date + 1.day, "01:42", "02:34", 9, oxygen.(20, relief: 18), sleep_disruption, I18n.t("headache_log_samples.notes.woke_tearing_restless")),
+        sample_log(base_date + 3.days, "22:18", "22:56", 7, sumatriptan.(12), I18n.t("headache_log_samples.triggers.alcohol"), I18n.t("headache_log_samples.notes.after_alcohol")),
+        sample_log(base_date + 5.days, "03:05", "04:12", 10, oxygen.(25, relief: 25), sleep_disruption, I18n.t("headache_log_samples.notes.severe_slower_relief")),
+        sample_log(base_date + 6.days, "13:24", "13:58", 6, oxygen.(12, relief: 11), nil, I18n.t("headache_log_samples.notes.shorter_daytime")),
+        sample_log(base_date + 8.days, "00:38", "01:29", 8, oxygen.(18, relief: 16), sleep_disruption, I18n.t("headache_log_samples.notes.woke_nasal_congestion")),
+        sample_log(base_date + 10.days, "02:48", "03:31", 9, oxygen.(20, relief: 18), sleep_disruption, I18n.t("headache_log_samples.notes.pacing_tearing")),
+        sample_log(base_date + 12.days, "21:16", "22:04", 7, sumatriptan.(15), I18n.t("headache_log_samples.triggers.weather_change"), I18n.t("headache_log_samples.notes.evening_within_hour")),
+        sample_log(base_date + 13.days, "04:12", "04:49", 8, oxygen.(15, relief: 14), sleep_disruption, I18n.t("headache_log_samples.notes.mild_shadow")),
+        sample_log(base_date + 15.days, "01:08", "02:02", 9, oxygen.(20, relief: 18), sleep_disruption, I18n.t("headache_log_samples.notes.typical_overnight"))
       ].tap do |logs|
         # The marketing sample report shows these unsaved logs like a real
         # report, so quack like a relation.
@@ -190,15 +193,12 @@ class HeadacheLog < ApplicationRecord
         end
       end
 
-      def sample_log(date, start_time, end_time, intensity, medication, triggers, notes)
-        new(
-          start_time: Time.zone.parse("#{date} #{start_time}"),
-          end_time: Time.zone.parse("#{date} #{end_time}"),
-          intensity: intensity,
-          medication: medication,
-          triggers: triggers,
-          notes: notes
-        )
+      def sample_log(date, start_time, end_time, intensity, dose, triggers, notes)
+        starts_at = Time.zone.parse("#{date} #{start_time}")
+
+        new(start_time: starts_at, end_time: Time.zone.parse("#{date} #{end_time}"), intensity: intensity, side: "right", triggers: triggers, notes: notes).tap do |log|
+          log.medication_doses.build(taken_at: starts_at + 4.minutes, effectiveness: :helped, **dose)
+        end
       end
   end
 
