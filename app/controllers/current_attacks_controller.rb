@@ -1,5 +1,6 @@
 class CurrentAttacksController < ApplicationController
   before_action :authenticate_user!
+  allow_with_identifying_username
 
   def show
     respond_to do |format|

@@ -34,6 +34,10 @@ module ClusterHeadacheTracker
     # reading plain text from those columns raises.
     config.active_record.encryption.support_unencrypted_data = false
 
+    # Until every username is encrypted (User::PrivateUsername), looking one up
+    # tries both the ciphertext and the plain text.
+    config.active_record.encryption.extend_queries = true
+
     # Production consoles ask who is typing and why, keep what was typed for a
     # year, and show encrypted data only after `decrypt!` and a reason.
     config.console1984.ask_for_username_if_empty = true

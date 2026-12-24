@@ -2,6 +2,7 @@ class SharedLogsController < ApplicationController
   include ReportDownload
 
   allow_without_health_data_consent
+  allow_with_identifying_username
 
   def index
     @share_token = ShareToken.active.find_by(token: params[:token])

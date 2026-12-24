@@ -3,6 +3,7 @@ class User < ApplicationRecord
   include Attacks
   include MedicationBackfill
   include HealthDataConsent
+  include PrivateUsername
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
@@ -16,6 +17,11 @@ class User < ApplicationRecord
   validates :time_format, inclusion: { in: TIME_FORMATS }, allow_nil: true
 
   normalizes :locale, :time_format, with: ->(value) { value.presence }, apply_to_nil: true
+
+  # Devise's lookup at sign-in
+  def self.find_for_database_authentication(conditions)
+    super || find_by_former_username(conditions[:username])
+  end
 
   def self.default_time_format_for(locale)
     locale.to_s == "en" ? "12h" : "24h"

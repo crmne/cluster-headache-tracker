@@ -15,7 +15,7 @@ de:
         heading: 3. Welche Daten wir erheben
         provided:
           heading: 3.1 Daten, die Sie uns geben
-          account: Einen Benutzernamen und ein Passwort. Wir fragen nicht nach E-Mail-Adresse, Namen, Telefonnummer oder Standort. Ihr Passwort wird nur als Einweg-Hash gespeichert.
+          account: Einen Benutzernamen und ein Passwort. Der Benutzername darf keine E-Mail-Adresse sein und sollte nicht verraten, wer Sie sind. Wir fragen nicht nach E-Mail-Adresse, Namen, Telefonnummer oder Standort. Ihr Passwort und, falls Sie einen erstellen, Ihr Wiederherstellungscode werden nur als Einweg-Hash gespeichert.
           logs: 'Ihre Kopfschmerzeinträge: Beginn und Ende von Attacken, ihre Intensität, eingenommene Medikamente und Dosen, Auslöser, Notizen und, falls Sie ihn eintragen, den Luftdruck. Das sind Gesundheitsdaten.'
           medications: Die Medikamente, die Sie anlegen, mit Dosen, Einheiten und Einnahmeplänen.
           photos: Fotos, die Sie freiwillig an einen Eintrag anhängen. Standort- und andere Metadaten werden vor der Anzeige entfernt.
@@ -25,7 +25,7 @@ de:
           heading: 3.2 Automatisch erhobene Daten
           technical: Technische Daten, die jedes Gerät mit einer Anfrage sendet, etwa Ihre IP-Adresse und die Version Ihres Browsers oder Ihrer App. Wir nutzen sie, um Seiten auszuliefern und Missbrauch zu verhindern (zum Beispiel wiederholt fehlgeschlagene Anmeldungen).
           analytics: Seitenaufrufe, gezählt von Plausible Analytics auf unserem eigenen Server, ohne Cookies und ohne Ihre IP-Adresse zu speichern. Daraus erfahren wir, welche Seiten genutzt werden, nicht wer sie nutzt.
-          errors: "Fehlerberichte, wenn auf dem Server ein Problem auftritt, gesendet an unser eigenes Fehlerprotokoll auf unserem Server in Deutschland. Ein Bericht enthält die fehlgeschlagene Anfrage: die Adresse der Seite, was mit ihr gesendet wurde, die Version Ihres Browsers oder der App, die Schritte des Servers kurz davor sowie die Nummer und den Benutzernamen Ihres Kontos. Wenn Sie gerade einen Eintrag speichern wollten, kann er Gesundheitsdaten enthalten, etwa Zeiten, Stärke und Dosen der Attacke. Was Sie selbst schreiben (Medikamente, Auslöser und Notizen), Passwörter, Cookies und IP-Adressen werden weggelassen. Nur der Betreiber kann Fehlerberichte lesen."
+          errors: "Fehlerberichte, wenn auf dem Server ein Problem auftritt, gesendet an unser eigenes Fehlerprotokoll auf unserem Server in Deutschland. Ein Bericht enthält die fehlgeschlagene Anfrage: die Adresse der Seite, was mit ihr gesendet wurde, die Version Ihres Browsers oder der App, die Schritte des Servers kurz davor sowie die Nummer Ihres Kontos. Wenn Sie gerade einen Eintrag speichern wollten, kann er Gesundheitsdaten enthalten, etwa Zeiten, Stärke und Dosen der Attacke. Was Sie selbst schreiben (Medikamente, Auslöser und Notizen), Passwörter, Cookies und IP-Adressen werden weggelassen. Nur der Betreiber kann Fehlerberichte lesen."
       apps:
         heading: 4. Die Apps für iOS und Android
         on_device: Die Apps speichern eine kurze Zusammenfassung Ihres Attackenstatus auf Ihrem Telefon (ob gerade eine Attacke läuft, wann sie begann, Tage ohne Attacke und Attacken heute), um Widgets, Kurzbefehle und auf dem iPhone die Live-Aktivität anzuzeigen. Sie verlässt Ihr Telefon nie und wird gelöscht, wenn Sie sich abmelden oder Ihr Konto löschen. Unter Android ist sie von Gerätesicherungen ausgenommen.
@@ -57,9 +57,9 @@ de:
         location: Ihr Konto, Ihre Einträge und Fotos werden auf Servern in Deutschland gespeichert.
         transit: Alle Daten werden zwischen Ihrem Gerät und unseren Servern verschlüsselt übertragen (HTTPS).
         photos: Fotos werden verschlüsselt gespeichert.
-        encryption: "Was Sie zu Ihren Attacken schreiben (Medikamente, Auslöser und Notizen), die Namen und Einnahmehinweise Ihrer Medikamente und Ihre Antworten auf die Feedback-Umfrage werden zusätzlich in der Datenbank verschlüsselt, jeder Wert einzeln. Das schützt sie, falls jemals eine Kopie der Datenbank nach außen gelangt, aber nicht vor jemandem, der den Server kontrolliert, denn die Schlüssel liegen ebenfalls dort. Zeitpunkte, Intensitäten, Dosen, Bewertungen und Luftdruckwerte von Attacken werden nicht so verschlüsselt, damit die App sie sortieren und in Diagrammen zeigen kann."
+        encryption: "Ihr Benutzername, was Sie zu Ihren Attacken schreiben (Medikamente, Auslöser und Notizen), die Namen und Einnahmehinweise Ihrer Medikamente und Ihre Antworten auf die Feedback-Umfrage werden zusätzlich in der Datenbank verschlüsselt, jeder Wert einzeln. Das schützt sie, falls jemals eine Kopie der Datenbank nach außen gelangt, aber nicht vor jemandem, der den Server kontrolliert, denn die Schlüssel liegen ebenfalls dort. Zeitpunkte, Intensitäten, Dosen, Bewertungen und Luftdruckwerte von Attacken werden nicht so verschlüsselt, damit die App sie sortieren und in Diagrammen zeigen kann."
         backups: "Sicherungen sind verschlüsselt, und die in der Datenbank verschlüsselten Werte bleiben darin verschlüsselt."
-        access: Nur der Betreiber hat Zugriff auf die Server.
+        access: Nur der Betreiber hat Zugriff auf die Server. Befehle in der Datenbankkonsole dort werden aufgezeichnet, und sie zeigt verschlüsselte Daten erst nach Angabe eines Grundes.
       retention:
         heading: 9. Wie lange wir Daten speichern und wie Sie sie löschen
         until_deleted: Ihre Daten bleiben gespeichert, bis Sie sie löschen. Sie können jeden Eintrag jederzeit bearbeiten oder löschen; mit einem Eintrag werden auch seine Fotos gelöscht.
@@ -67,7 +67,7 @@ de:
         instructions: So löschen Sie Ihr Konto
         what_is_deleted: Dadurch werden Ihr Konto, Ihre Einträge, Fotos, Medikamente, Einnahmen, Freigabelinks und Ihr Feedback sofort aus unserer Datenbank gelöscht.
         backups: Verschlüsselte Sicherungen, die vorher erstellt wurden, können Ihre Daten noch enthalten, bis diese Sicherungen gelöscht werden.
-        error_reports: "Fehlerberichte bleiben in unserem Fehlerprotokoll und werden nicht mit Ihrem Konto gelöscht; schreiben Sie uns mit Ihrem Benutzernamen, dann löschen wir sie."
+        error_reports: "Fehlerberichte bleiben in unserem Fehlerprotokoll und werden nicht mit Ihrem Konto gelöscht. Möchten Sie auch diese löschen lassen, schreiben Sie uns mit Ihrem Benutzernamen, bevor Sie das Konto löschen."
         cant_sign_in: Wenn Sie sich nicht mehr anmelden können, schreiben Sie uns mit Ihrem Benutzernamen; wir löschen das Konto, sobald wir bestätigen können, dass es Ihnen gehört.
       rights:
         heading: 10. Ihre Rechte

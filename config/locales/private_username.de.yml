@@ -1,0 +1,22 @@
+de:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              identifying: "darf keine E-Mail-Adresse sein. Wählen Sie einen, der nicht verrät, wer Sie sind."
+  private_username:
+    sign_up_hint: "Wählen Sie etwas, das nicht verrät, wer Sie sind. Eine E-Mail-Adresse geht nicht."
+  users:
+    private_usernames:
+      show:
+        explanation: "Ihr Benutzername ist eine E-Mail-Adresse. Ihr Tagebuch enthält Gesundheitsdaten und sollte deshalb mit nichts verbunden sein, das verrät, wer Sie sind."
+        heading: "Wählen Sie einen neuen Benutzernamen"
+        hint: "Nicht Ihr Name, Ihre E-Mail-Adresse oder Telefonnummer."
+        new_username: "Neuer Benutzername"
+        submit: "Speichern und weiter"
+        title: "Neuer Benutzername"
+        unchanged: "Melden Sie sich ab jetzt mit dem neuen Namen an. Passwort, Einträge und Freigabelinks bleiben gleich."
+      update:
+        updated: "Ihr Benutzername ist jetzt %{username}. Melden Sie sich beim nächsten Mal damit an."

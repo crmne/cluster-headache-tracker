@@ -2,6 +2,7 @@ class ApplicationController < ActionController::Base
   include CurrentTimeZone
   include Localization
   include HealthDataConsentRequired
+  include PrivateUsernameRequired
 
   # Prepended so the CSRF check runs before any callback that touches current_user:
   # signing in rotates the token, which would otherwise fail the check and drop the new session.
@@ -33,8 +34,8 @@ class ApplicationController < ActionController::Base
     @ongoing_headaches = current_user.headache_logs.where(end_time: nil).order(start_time: :desc)
   end
 
-  # Error reports name the user by id and username (accounts have no email),
-  # and say which client and language the request came from.
+  # Error reports name the user by id only, and say which client and language
+  # the request came from.
   def set_error_report_context
     Sentry.set_user(id: current_user.id) if user_signed_in?
     Sentry.set_tags(client: hotwire_native_app? ? "app" : "web", locale: I18n.locale)

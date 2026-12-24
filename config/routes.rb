@@ -85,6 +85,8 @@ Rails.application.routes.draw do
 
   resource :health_data_consent, only: %i[ show create ], path: "consent", controller: "users/health_data_consents"
 
+  resource :private_username, only: %i[ show update ], path: "choose-username", controller: "users/private_usernames"
+
   resource :settings, only: :show, controller: "users/settings"
   namespace :settings, module: :users do
     resource :username, only: :update

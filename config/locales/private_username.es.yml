@@ -1,0 +1,22 @@
+es:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              identifying: "no puede ser una dirección de correo. Elige uno que no diga quién eres."
+  private_username:
+    sign_up_hint: "Elige algo que no diga quién eres. No puede ser una dirección de correo."
+  users:
+    private_usernames:
+      show:
+        explanation: "Tu nombre de usuario es una dirección de correo. Tu diario contiene datos de salud, así que no debería estar unido a nada que diga quién eres."
+        heading: "Elige otro nombre de usuario"
+        hint: "Ni tu nombre, ni tu correo, ni tu teléfono."
+        new_username: "Nuevo nombre de usuario"
+        submit: "Guardar y continuar"
+        title: "Elige otro nombre de usuario"
+        unchanged: "A partir de ahora, inicia sesión con el nuevo. Tu contraseña, tus registros y tus enlaces compartidos no cambian."
+      update:
+        updated: "Tu nombre de usuario ahora es %{username}. Úsalo la próxima vez que inicies sesión."

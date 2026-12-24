@@ -33,7 +33,8 @@
                 <%= t("auth.shared.username") %>
               </span>
             <% end %>
-            <%= f.text_field :username, class: "input input-bordered w-full", required: true %>
+            <%= f.text_field :username, class: "input input-bordered w-full", required: true, autocomplete: "username", autocapitalize: "none", spellcheck: false, aria: { describedby: "username_hint" } %>
+            <p id="username_hint" class="text-sm text-base-content/60 mt-1"><%= t("private_username.sign_up_hint") %></p>
           </div>
 
           <div class="form-control">

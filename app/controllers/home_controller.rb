@@ -1,6 +1,7 @@
 # app/controllers/home_controller.rb
 class HomeController < ApplicationController
   allow_without_health_data_consent
+  allow_with_identifying_username
 
   def index
     @users_count = User.count

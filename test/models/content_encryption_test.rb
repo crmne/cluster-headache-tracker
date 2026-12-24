@@ -39,6 +39,21 @@ class ContentEncryptionTest < ActiveSupport::TestCase
     assert_not_includes stored_value(FeedbackSurvey, feedback, :impact), "oxygen"
   end
 
+  test "usernames are stored as ciphertext, and still found by name" do
+    assert_not_includes stored_value(User, @user, :username), "testuser1"
+    assert_equal @user, User.find_by(username: "testuser1")
+  end
+
+  test "usernames from before encryption still work, and are encrypted in place" do
+    store_plain_text User, @user, username: "testuser1"
+
+    assert_equal @user, User.find_by(username: "testuser1")
+    assert_not User.new(username: "testuser1", password: "password123").valid?
+    assert_equal 1, ContentEncryption.encrypt_pending[User]
+    assert_not_includes stored_value(User, @user, :username), "testuser1"
+    assert_equal @user, User.find_by(username: "testuser1")
+  end
+
   test "the same words encrypt differently every time" do
     first, second = 2.times.map { |hours| @user.headache_logs.create!(start_time: (hours + 1).hours.ago, intensity: 5, notes: "Same note") }
 
@@ -59,11 +74,11 @@ class ContentEncryptionTest < ActiveSupport::TestCase
 
     assert_equal 1, encrypted[HeadacheLog]
     assert_equal 1, encrypted[Medication]
-    assert_equal({ HeadacheLog => 0, Medication => 0, FeedbackSurvey => 0 }, ContentEncryption.pending)
+    assert_equal({ HeadacheLog => 0, Medication => 0, FeedbackSurvey => 0, User => 0 }, ContentEncryption.pending)
     assert_equal "Written before encryption", log.reload.notes
     assert_not_includes stored_value(HeadacheLog, log, :notes), "Written"
 
-    assert_equal({ HeadacheLog => 0, Medication => 0, FeedbackSurvey => 0 }, ContentEncryption.encrypt_pending)
+    assert_equal({ HeadacheLog => 0, Medication => 0, FeedbackSurvey => 0, User => 0 }, ContentEncryption.encrypt_pending)
   end
 
   test "encrypting doesn't touch the rows' timestamps" do

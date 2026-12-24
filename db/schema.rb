@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_164950) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_164951) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -184,6 +184,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_164950) do
     t.datetime "updated_at", null: false
     t.string "username", null: false
     t.datetime "welcome_seen_at"
+    t.datetime "username_notice_sent_at"
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 

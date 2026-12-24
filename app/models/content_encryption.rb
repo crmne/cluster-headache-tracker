@@ -1,7 +1,9 @@
 # What people log is encrypted at rest with Active Record encryption,
 # non-deterministically, so equal values never look equal in the database.
 # These are every column holding it. The database can't filter, sort or
-# search them, so that happens in Ruby or on plaintext columns.
+# search them, so that happens in Ruby or on plaintext columns. Usernames are
+# encrypted too, deterministically, so the database can still find one
+# (User::PrivateUsername).
 #
 # Rows written before encryption are encrypted in place by
 # `bin/rails encryption:encrypt`, which can be stopped and run again: it
@@ -12,11 +14,12 @@ module ContentEncryption
   RECORDS = {
     "HeadacheLog" => %i[ medication triggers notes ],
     "Medication" => %i[ name schedule_note ],
-    "FeedbackSurvey" => %i[ additional_features change_suggestion impact promotion_suggestions ]
+    "FeedbackSurvey" => %i[ additional_features change_suggestion impact promotion_suggestions ],
+    "User" => %i[ username ]
   }.freeze
 
   class UnencryptedDataUnsupported < StandardError
-    def message = "Plain text can only be read with support_unencrypted_data on (config/application.rb)"
+    def message = "Plain text can only be read with support_unencrypted_data on (config/application.rb, or the column's encrypts)"
   end
 
   extend self
@@ -26,7 +29,7 @@ module ContentEncryption
     models.to_h do |model|
       encrypted = model.find_each(batch_size: batch_size).count do |record|
         if unencrypted?(record)
-          raise UnencryptedDataUnsupported unless ActiveRecord::Encryption.config.support_unencrypted_data
+          raise UnencryptedDataUnsupported unless unencrypted_data_supported?(model)
 
           record.encrypt
           true
@@ -54,5 +57,9 @@ module ContentEncryption
   private
     def models
       RECORDS.keys.map(&:constantize)
+    end
+
+    def unencrypted_data_supported?(model)
+      RECORDS.fetch(model.name).all? { |attribute| model.type_for_attribute(attribute).support_unencrypted_data? }
     end
 end

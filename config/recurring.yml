@@ -18,3 +18,8 @@ production:
     class: SyncMobileReleaseSnapshotsJob
     queue: default
     schedule: every 12 hours
+
+  replace_identifying_usernames:
+    class: ReplaceIdentifyingUsernamesJob
+    queue: default
+    schedule: every day at 4am
