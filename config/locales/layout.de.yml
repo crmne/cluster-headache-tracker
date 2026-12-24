@@ -19,9 +19,7 @@ de:
     bottom_navbar:
       account: Konto
       charts: Diagramme
-      feedback: Feedback
       logs: Einträge
-      new: Neu
     changelog_modal:
       continue: Weiter zur App
       copied: Kopiert!
@@ -75,7 +73,6 @@ de:
       logs: Einträge
       mobile_apps: Mobile Apps
       new: Neu
-      new_log: Neuer Eintrag
       open_source: Open Source
       privacy_policy: Datenschutz
       resources: Ressourcen

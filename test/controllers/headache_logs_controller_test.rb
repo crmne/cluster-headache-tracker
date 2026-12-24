@@ -13,17 +13,17 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     get headache_logs_url
     assert_response :success
     assert_select "title", /Headache Logs/  # Changed from h1 to title
-    assert_select ".navbar", /Headache Logs/  # Check navbar title instead
+    assert_select ".navbar-center", "Logs"
   end
 
-  test "shows attack-free streaks on the dashboard" do
+  test "shows attack-free streaks on the charts" do
     sign_in users(:carmine)
     log_attack_for users(:carmine), "2026-06-01 02:00"
     log_attack_for users(:carmine), "2026-06-03 02:00"
     log_attack_for users(:carmine), "2026-09-28 02:00"
 
     travel_to Time.utc(2026, 10, 2, 12, 0) do
-      get headache_logs_url
+      get charts_url
     end
 
     assert_select "#current_streak .stat-value", text: "4 days"
@@ -36,7 +36,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     headache_logs(:three).update!(intensity: 8)
     ShareToken.create!(user: @user)
 
-    [ headache_logs_url, headache_log_print_url, shared_logs_url(token: @user.current_share_token.token) ].each do |page|
+    [ charts_url, headache_log_print_url, shared_logs_url(token: @user.current_share_token.token) ].each do |page|
       get page
 
       assert_response :success
@@ -47,7 +47,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
   test "shows an ongoing attack instead of a streak" do
     @headache_log.update!(end_time: nil)
 
-    get headache_logs_url
+    get charts_url
 
     assert_select "#current_streak .stat-value", text: "Attack ongoing"
   end
@@ -57,15 +57,15 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     log_attack_for users(:carmine), "2026-10-02 01:00"
 
     travel_to Time.utc(2026, 10, 2, 20, 0) do
-      get headache_logs_url
+      get charts_url
       assert_select "#current_streak .stat-value", text: "0 days"
 
       cookies[:time_zone] = "Pacific/Auckland"
-      get headache_logs_url
+      get charts_url
       assert_select "#current_streak .stat-value", text: "1 day"
 
       cookies[:time_zone] = "Not/AZone"
-      get headache_logs_url
+      get charts_url
       assert_select "#current_streak .stat-value", text: "0 days"
     end
   end
@@ -102,14 +102,14 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
   test "should show ongoing headaches alert" do
     @headache_log.update(end_time: nil)
     get headache_logs_url
-    assert_select ".alert", /Ongoing Headache/i
+    assert_select "#ongoing_headache_alert", /Attack in progress/
   end
 
   test "should generate share link" do
     assert_difference("ShareToken.count") do
       post share_link_url
     end
-    assert_redirected_to headache_logs_url
+    assert_redirected_to share_link_url
     assert_equal "Share link generated successfully.", flash[:notice]
   end
 
@@ -119,7 +119,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_difference("ShareToken.count", -1) do
       delete share_link_url
     end
-    assert_redirected_to headache_logs_url
+    assert_redirected_to share_link_url
     assert_equal "Share link has been expired.", flash[:notice]
   end
 
@@ -332,8 +332,8 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     get headache_logs_url
     assert_response :success
     assert_select "html[lang=de]"
-    assert_select ".navbar", /Kopfschmerz-Tagebuch/
-    assert_select "##{dom_id(@user.headache_logs.find_by!(intensity: 8))}", /14\. Mär 2026 · 19:05/
+    assert_select "title", /Kopfschmerz-Tagebuch/
+    assert_select "##{dom_id(@user.headache_logs.find_by!(intensity: 8))}", /Sa, 14\. Mär, 19:05/
     assert_select "##{dom_id(@user.headache_logs.find_by!(intensity: 8))}", text: /PM/, count: 0
     assert_select "body[data-hour-cycle=h23]"
 
@@ -351,8 +351,8 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
 
     get headache_logs_url
     assert_response :success
-    assert_select "##{dom_id(log)}", /14\. Mär 2026 · 7:05 PM/
-    assert_select ".alert", /Laufende Attacke/
+    assert_select "##{dom_id(log)}", /Sa, 14\. Mär, 7:05 PM/
+    assert_select "#forgotten_attack", /Ist diese Attacke vorbei/
     assert_select "body[data-hour-cycle=h12]"
   end
 
@@ -360,7 +360,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     log = @user.headache_logs.create!(start_time: Time.zone.parse("2026-03-14 19:05"), end_time: Time.zone.parse("2026-03-14 19:50"), intensity: 8)
 
     get headache_logs_url
-    assert_select "##{dom_id(log)}", /Mar 14, 2026 · 7:05 PM/
+    assert_select "##{dom_id(log)}", /Sat, Mar 14, 7:05 PM/
   end
 
   test "flashes and validation errors follow the user's language" do
@@ -451,11 +451,81 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#due_medications", text: /0 of 2 today/
   end
 
-  test "cards show doses as tags with their rating" do
+  test "the log shows its doses with amounts and ratings, its row what was taken and what helped" do
+    get headache_log_url(headache_logs(:three))
+    assert_select "#headache_log_#{headache_logs(:three).id} li", text: /Oxygen.*15 L\/min · 15 min\s+Helped/m
+
+    get headache_logs_url
+    assert_select "a#headache_log_#{headache_logs(:three).id}", /Oxygen/ do
+      assert_select "[aria-label=Helped]"
+      assert_select "[aria-label='Pain 5 out of 10']"
+    end
+  end
+
+  test "the log draws how the pain went once it has been rated more than once" do
+    get headache_log_url(@headache_log)
+    assert_select "section svg[role=img]", count: 0
+
+    travel_to Time.utc(2026, 12, 22, 1, 33) do
+      @headache_log.update!(start_time: Time.current, end_time: Time.current + 76.minutes, pain_readings: [ PainReading.new(intensity: 8) ])
+      travel 8.minutes
+      @headache_log.record_pain(10)
+    end
+    get headache_log_url(@headache_log)
+
+    assert_select "h1", "1:33 AM to 2:49 AM"
+    assert_select "#headache_log_#{@headache_log.id}", /1 h 16 min, worst pain 10/
+    assert_select "svg[role=img][aria-label=?]", "1:33 AM: 8 out of 10, 1:41 AM: 10 out of 10"
+  end
+
+  test "attacks are listed by week, latest first" do
+    travel_to Time.utc(2026, 12, 24, 12, 0) do
+      @user.headache_logs.destroy_all
+      log_attack_for @user, "2026-12-22 01:33"
+      log_attack_for @user, "2026-12-14 04:34"
+      log_attack_for @user, "2026-12-20 02:54"
+      log_attack_for @user, "2025-12-30 02:54"
+
+      get headache_logs_url
+    end
+
+    assert_equal [ "This week", "December 14 to 20", "December 29 to January 4" ], css_select("#headache_logs h2").map(&:text)
+    assert_equal [ "1 attack", "2 attacks", "1 attack" ], css_select("#headache_logs header p").map(&:text)
+  end
+
+  test "the top of Logs says how long since the last attack and where the cycle stands" do
+    travel_to Time.utc(2026, 12, 24, 12, 0) do
+      @user.headache_logs.destroy_all
+      log_attack_for @user, "2026-11-29 02:49"
+      log_attack_for @user, "2026-12-10 04:34"
+      log_attack_for @user, "2026-12-22 01:33"
+
+      get headache_logs_url(triggers: "nothing matches")
+    end
+
+    assert_select "#logs_summary h2", "2 days since your last attack"
+    assert_select "#logs_summary", /Day 26 of this cycle, since November 29, 2026/
+    assert_equal %w[ 1 2 3 ], css_select("#logs_summary dd").map(&:text)
+  end
+
+  test "someone without attacks is shown how to start" do
+    @user.headache_logs.destroy_all
+
     get headache_logs_url
 
-    assert_select "#headache_log_#{headache_logs(:three).id} .medication-tag", text: "Oxygen · 15 L/min · 15 min"
-    assert_select "#headache_log_#{headache_logs(:three).id} [aria-label=Helped]"
+    assert_select "#logs_summary", count: 0
+    assert_select "#headache_logs h2", "No attacks yet"
+    assert_select "#headache_logs a[href=?]", current_attack_path
+  end
+
+  test "an attack left open is asked about, and doesn't count as in progress" do
+    @headache_log.update!(start_time: 2.days.ago, end_time: nil)
+
+    get headache_logs_url
+
+    assert_select "#ongoing_headache_alert", count: 0
+    assert_select "#forgotten_attack form[action=?] button[name=minutes]", headache_log_ending_path(@headache_log), count: 5
+    assert_select "a#headache_log_#{@headache_log.id}", /Still open/
   end
 
   private

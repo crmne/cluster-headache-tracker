@@ -19,9 +19,7 @@ it:
     bottom_navbar:
       account: Account
       charts: Grafici
-      feedback: Feedback
       logs: Registro
-      new: Nuovo
     changelog_modal:
       continue: Continua nell'app
       copied: Copiato!
@@ -75,7 +73,6 @@ it:
       logs: Registro
       mobile_apps: App mobili
       new: Nuovo
-      new_log: Nuovo attacco
       open_source: Open source
       privacy_policy: Privacy
       resources: Risorse

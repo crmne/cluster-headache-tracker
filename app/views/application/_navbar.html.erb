@@ -10,7 +10,8 @@
           <% if user_signed_in? %>
             <li><%= link_to headache_logs_path do %><%= heroicon "calendar-days", variant: "micro" %> <%= t("layout.navbar.logs") %><% end %></li>
             <li><%= link_to charts_path do %><%= heroicon "chart-bar", variant: "micro" %> <%= t("layout.navbar.charts") %><% end %></li>
-            <li><%= link_to new_headache_log_path do %><%= heroicon "plus-circle", variant: "micro" %> <%= t("layout.navbar.new_log") %><% end %></li>
+            <li><%= link_to current_attack_path do %><%= heroicon "plus-circle", variant: "micro" %> <%= t("headache_logs.index.start_attack") %><% end %></li>
+            <li><%= link_to new_headache_log_path do %><%= heroicon "clock", variant: "micro" %> <%= t("current_attacks.start.past_attack") %><% end %></li>
             <li><%= link_to medications_path do %><%= heroicon "beaker", variant: "micro" %> <%= t("medications.navigation.medications") %><% end %></li>
             <li><%= link_to timeline_path do %><%= heroicon "queue-list", variant: "micro" %> <%= t("medications.navigation.timeline") %><% end %></li>
             <li><%= link_to settings_path do %><%= heroicon "user", variant: "micro" %> <%= t("layout.navbar.account_settings") %><% end %></li>
@@ -67,6 +68,15 @@
         <span class="font-bold text-sm sm:text-base <%= 'hidden sm:inline' if content_for?(:navbar) %>">Cluster Headache Tracker</span>
       <% end %>
 
+      <% if user_signed_in? && !hotwire_native_app? && !static_page? %>
+        <ul class="menu menu-horizontal hidden lg:flex ml-2 px-0 gap-1 text-base font-semibold">
+          <% { headache_logs_path => t("layout.bottom_navbar.logs"), charts_path => t("layout.bottom_navbar.charts"),
+               medications_path => t("medications.navigation.medications"), settings_path => t("layout.bottom_navbar.account") }.each do |path, label| %>
+            <li><%= link_to label, path, class: ("menu-active" if current_page?(path)), aria: { current: ("page" if current_page?(path)) } %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
       <% if !hotwire_native_app? && static_page? %>
         <div class="hidden lg:flex ml-1">
           <ul class="menu menu-horizontal px-0 text-sm">
@@ -102,7 +112,7 @@
           <%= link_to settings_path, class: "hidden md:flex items-center gap-2 hover:opacity-80 transition-opacity" do %>
             <span class="text-sm font-semibold"><%= current_user.username %></span>
           <% end %>
-          <%= link_to new_headache_log_path, class: "btn btn-primary", aria: { keyshortcuts: "n" } do %>
+          <%= link_to current_attack_path, class: "btn btn-primary" do %>
             <%= t("layout.navbar.new") %>
             <%= heroicon "plus", variant: "mini", class: "w-4 h-4" %>
           <% end %>

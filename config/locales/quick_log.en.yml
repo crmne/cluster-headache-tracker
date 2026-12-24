@@ -1,15 +1,10 @@
 en:
-  time:
-    formats:
-      attack_start: "%-I:%M %p"
-
   current_attacks:
     show:
       title: "Current attack"
     create:
       invalid_intensity: "Choose a pain level from 1 to 10."
     destroy:
-      ended: "Attack ended."
       nothing_ongoing: "No attack in progress."
     start:
       heading: "Start attack now"
@@ -19,17 +14,8 @@ en:
       mild: "Mild"
       unbearable: "Unbearable"
     ongoing:
-      badge: "Ongoing"
       heading: "Attack in progress"
-      started_at: "Started at %{time}"
-      intensity: "Pain %{intensity}/10"
       elapsed: "Elapsed time"
-      days: "days"
-      hours: "hours"
-      minutes: "min"
-      seconds: "sec"
-      end: "End attack now"
-      add_details: "Add details"
 
   headache_logs:
     quick:

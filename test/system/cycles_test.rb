@@ -11,8 +11,8 @@ class CyclesTest < ApplicationSystemTestCase
     sign_in @user
   end
 
-  test "dashboard shows streaks and the charts page shows cycles" do
-    visit headache_logs_url
+  test "the charts page shows streaks and cycles" do
+    visit charts_url
 
     within "#attack_streaks" do
       assert_selector "#longest_streak .stat-value", text: "29 days"
@@ -20,8 +20,6 @@ class CyclesTest < ApplicationSystemTestCase
       assert_selector "#attack_days .stat-desc", text: "in 2 cycles"
     end
     assert_predicate page.driver.browser.manage.cookie_named("time_zone")[:value], :present?
-
-    visit charts_url
 
     within "#cycles" do
       assert_selector "h2", text: "Cycles"
@@ -33,7 +31,7 @@ class CyclesTest < ApplicationSystemTestCase
   end
 
   test "streaks update live when an attack is logged" do
-    visit headache_logs_url
+    visit charts_url
     assert_no_selector "#current_streak .stat-value", text: "Attack ongoing"
 
     @user.headache_logs.create!(start_time: Time.current, intensity: 6)

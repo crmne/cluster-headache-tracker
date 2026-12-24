@@ -1,35 +1,21 @@
 de:
-  time:
-    formats:
-      attack_start: "%H:%M Uhr"
-
   current_attacks:
     show:
       title: "Aktuelle Attacke"
     create:
-      invalid_intensity: "Wähle eine Schmerzstärke von 1 bis 10."
+      invalid_intensity: "Wählen Sie eine Schmerzstärke von 1 bis 10."
     destroy:
-      ended: "Attacke beendet."
       nothing_ongoing: "Keine laufende Attacke."
     start:
       heading: "Attacke jetzt starten"
-      instructions: "Tippe auf deine Schmerzstärke"
+      instructions: "Tippen Sie auf Ihre Schmerzstärke"
       intensity: "Schmerzstärke"
       start_with_intensity: "Attacke jetzt mit Schmerzstärke %{intensity} von 10 starten"
       mild: "Leicht"
       unbearable: "Unerträglich"
     ongoing:
-      badge: "Läuft"
       heading: "Attacke läuft"
-      started_at: "Begonnen um %{time}"
-      intensity: "Schmerz %{intensity}/10"
       elapsed: "Vergangene Zeit"
-      days: "Tage"
-      hours: "Std."
-      minutes: "Min."
-      seconds: "Sek."
-      end: "Attacke jetzt beenden"
-      add_details: "Details ergänzen"
 
   headache_logs:
     quick:

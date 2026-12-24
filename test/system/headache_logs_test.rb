@@ -11,10 +11,9 @@ class HeadacheLogsTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit headache_logs_url
-    assert_selector "div.navbar-center", text: "Headache Logs"
-    assert_selector "#headache_stats .stats", count: 2
-    assert_selector "#attack_streaks"
-    assert_selector ".card", minimum: 1
+    assert_selector "div.navbar-center", text: "Logs"
+    assert_selector "#logs_summary"
+    assert_selector "#headache_logs li a", count: 2
   end
 
 
@@ -28,12 +27,13 @@ class HeadacheLogsTest < ApplicationSystemTestCase
       raise Capybara::ExpectationNotMet unless @user.headache_logs.exists?(barometric_pressure: 1004.6)
     end
 
-    visit headache_logs_url
+    visit headache_log_url(@user.headache_logs.find_by!(barometric_pressure: 1004.6))
     assert_text "1004.6 hPa"
   end
 
   test "opening the pdf report download" do
     visit headache_logs_url
+    click_link "Share with your doctor"
 
     within("#share_link") { click_button "Download PDF" }
 
@@ -55,13 +55,8 @@ class HeadacheLogsTest < ApplicationSystemTestCase
     # Visit the headache logs page
     visit headache_logs_url
 
-    # Verify we see the "Ongoing Headache" alert (not in the card)
-    assert_text "Ongoing Headache"
-
-    # Click the Edit button in the ongoing headache alert (find the specific one with role="alert")
-    within("div[role='alert'].alert-warning") do
-      click_on "Edit"
-    end
+    within("#ongoing_headache_alert") { click_on "Open" }
+    click_on "Add notes or another medication"
     assert_current_path edit_headache_log_path(log)
 
     # Fill in the end time
@@ -70,11 +65,17 @@ class HeadacheLogsTest < ApplicationSystemTestCase
     # Submit the form and wait for the update
     click_button "Update Headache log"
 
-    # Verify the success message and that "Ongoing" is no longer present
-    # Check that the ongoing headache is now complete
-    assert_no_text "Ongoing Headache"
-    # The log should now show an end time
-    assert_selector ".radial-progress", text: log.intensity.to_s
+    assert_no_selector "#ongoing_headache_alert"
+    assert_selector "a#headache_log_#{log.id}", text: /1 h 59 min|2 h/
+  end
+
+  test "logging an attack somewhere else shows up in the open list" do
+    visit headache_logs_url
+    assert_selector "#headache_logs li a", count: 2
+
+    @user.headache_logs.create!(start_time: 5.hours.ago, end_time: 4.hours.ago, intensity: 9)
+
+    assert_selector "#headache_logs li a", count: 3
   end
 
   test "the new log form shows times and descriptions in the user's language and clock" do

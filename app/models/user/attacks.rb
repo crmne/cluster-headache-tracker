@@ -6,11 +6,15 @@ module User::Attacks
   extend ActiveSupport::Concern
 
   def current_attack
-    headache_logs.ongoing.recent_first.first
+    headache_logs.in_progress.recent_first.first
+  end
+
+  def forgotten_attack
+    headache_logs.forgotten.recent_first.first
   end
 
   def start_attack(intensity:)
-    current_attack || headache_logs.create(start_time: Current.wall_clock_now, intensity: intensity)
+    current_attack || headache_logs.create(start_time: Current.wall_clock_now, intensity: intensity, pain_readings: [ PainReading.new(intensity: intensity) ])
   end
 
   def end_current_attack
@@ -18,6 +22,13 @@ module User::Attacks
       attack.update!(end_time: Current.wall_clock_now)
       attack
     end
+  end
+
+  # What to offer at the next attack: the triggers they name most, lately
+  def common_triggers(limit: 4)
+    triggers = headache_logs.recent_first.limit(50).flat_map(&:trigger_list)
+
+    triggers.tally.max_by(limit) { |_, count| count }.map(&:first)
   end
 
   # The payload the native shells keep for home screen widgets and quick actions.
@@ -46,10 +57,10 @@ module User::Attacks
     end
 
     def attack_free_days_since(last_attack, today)
-      if last_attack&.end_time
-        [ (today - last_attack.end_time.to_date).to_i, 0 ].max
-      else
+      if last_attack.nil? || (last_attack.ongoing? && !last_attack.forgotten?)
         0
+      else
+        [ (today - (last_attack.end_time || last_attack.start_time).to_date).to_i, 0 ].max
       end
     end
 end

@@ -62,17 +62,23 @@ Rails.application.routes.draw do
   # Charts
   get "charts", to: "charts#index"
 
-  resource :share_link, only: %i[ create destroy ]
+  resource :share_link, only: %i[ show create destroy ]
   resource :headache_log_export, only: :show
   resource :headache_log_import, only: :create
   resource :headache_log_print, only: :show
 
   resources :headache_logs do
+    scope module: :headache_logs do
+      resource :ending, only: :create
+      resource :wrap_up, only: %i[ show update ]
+    end
     resources :photos, only: %i[ show destroy ], module: :headache_logs do
       resources :variants, only: :show, module: :photos, constraints: { id: /thumb|large/ }
     end
   end
-  resource :current_attack, only: %i[ show create destroy ]
+  resource :current_attack, only: %i[ show create destroy ] do
+    resources :pain_readings, only: :create, module: :current_attacks
+  end
 
   resources :medications do
     scope module: :medications do

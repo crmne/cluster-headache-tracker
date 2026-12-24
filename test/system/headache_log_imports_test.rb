@@ -17,7 +17,7 @@ class HeadacheLogImportsTest < ApplicationSystemTestCase
       click_on "Import"
     end
 
-    assert_selector "div.navbar-center", text: "Headache Logs"
+    assert_selector "div.navbar-center", text: "Logs"
     assert_text "Detected a Migraine Buddy export. Imported 4 headache logs. Skipped 3 rows that couldn't be read."
   end
 end

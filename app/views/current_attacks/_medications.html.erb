@@ -1,0 +1,39 @@
+<%# locals: (attack:) %>
+<% medications = attack.user.medications.active.where.not(kind: "preventive").by_recent_use.first(4) %>
+<% if medications.any? %>
+  <section aria-labelledby="attack_medications_heading">
+    <h2 id="attack_medications_heading" class="mb-3 text-lg font-bold"><%= t(".heading") %></h2>
+    <ul class="space-y-2">
+      <% medications.each do |medication| %>
+        <% doses = attack.medication_doses.select { |dose| dose.medication_id == medication.id } %>
+        <li>
+          <%= form_with model: MedicationDose.new, url: medication_doses_path,
+                data: { controller: "taken-now", action: "submit->taken-now#stamp" } do |form| %>
+            <%= form.hidden_field :medication_id, value: medication.id, id: nil %>
+            <%= form.hidden_field :taken_at, value: nil, id: nil, data: { taken_now_target: "field" } %>
+            <%= form.hidden_field :amount, value: medication.default_dose, id: nil %>
+            <div class="panel flex min-h-18 items-center gap-3 py-2 pl-4 pr-2">
+              <%= medication_dot medication %>
+              <div class="min-w-0 grow">
+                <p class="text-lg font-semibold leading-tight"><%= medication.name %></p>
+                <p class="text-base text-base-content/70">
+                  <% if doses.any? %>
+                    <%= t(".taken_at", times: doses.map { |dose| format_time(dose.taken_at) }.to_sentence) %>
+                  <% else %>
+                    <%= medication.default_dose_label %>
+                  <% end %>
+                </p>
+              </div>
+              <% if doses.any? %>
+                <%= heroicon "check", class: "size-6 text-success-ink" %>
+                <%= form.button t(".again"), type: "submit", class: "btn btn-ghost min-h-12", aria: { label: t(".again_aria", name: medication.name) } %>
+              <% else %>
+                <%= form.button t("medication_doses.quick.took_it"), type: "submit", class: "btn min-h-12", aria: { label: t("medication_doses.quick.took_it_aria", name: medication.name) } %>
+              <% end %>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

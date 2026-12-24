@@ -97,10 +97,22 @@ class UserTest < ActiveSupport::TestCase
     @user.save!
     @user.headache_logs.create!(start_time: Time.utc(2026, 10, 2, 11, 44), intensity: 8)
 
-    assert_equal "2026-10-02T11:44:00Z", @user.widget_status[:startedAt]
+    travel_to Time.utc(2026, 10, 2, 14, 0) do
+      assert_equal "2026-10-02T11:44:00Z", @user.widget_status[:startedAt]
 
-    Current.time_zone = ActiveSupport::TimeZone["America/New_York"]
-    assert_equal "2026-10-02T11:44:00-04:00", @user.widget_status[:startedAt]
+      Current.time_zone = ActiveSupport::TimeZone["America/New_York"]
+      assert_equal "2026-10-02T11:44:00-04:00", @user.widget_status[:startedAt]
+    end
+  end
+
+  test "widget status stops showing an attack nobody ended" do
+    @user.save!
+    @user.headache_logs.create!(start_time: 3.days.ago, intensity: 8)
+
+    status = @user.widget_status
+
+    assert_not status[:ongoing]
+    assert_equal 3, status[:attackFreeDays]
   end
 
   test "widget status uses the current locale" do

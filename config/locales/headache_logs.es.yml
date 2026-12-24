@@ -45,33 +45,14 @@ es:
       triggers: Desencadenantes
       triggers_placeholder: p. ej., sueño, cansancio
       update: Guardar
-    headache_log:
-      delete: Eliminar
-      edit: Editar
-      intensity: Intensidad
-      ongoing: EN CURSO
     index:
       new: Nuevo
       title: Registro de crisis
     logs_grid:
       clear_filters: Quitar filtros
-      empty: Todavía no hay crisis registradas
-      empty_hint_html: Toca %{new} para registrar tu primera crisis
-      new: Nuevo
       no_matches: No hay crisis que coincidan con tus filtros
     new:
       title: Nueva crisis
-    ongoing_headaches:
-      days: días
-      edit: Editar
-      hours: horas
-      minutes: min
-      multiple_description:
-        one: 'Tienes %{count} registro sin terminar. Te conviene actualizarlo:'
-        other: 'Tienes %{count} registros sin terminar. Te conviene actualizarlos:'
-      multiple_title: Varias crisis en curso
-      seconds: s
-      title: Crisis en curso
     share_link:
       copied: "¡Copiado!"
       expire: Desactivar enlace para compartir

@@ -30,6 +30,10 @@ module MedicationsHelper
     end
   end
 
+  def medication_dot(medication)
+    tag.span aria: { hidden: true }, class: "inline-block size-2.5 shrink-0 rounded-full", style: "background-color: #{medication.display_color};"
+  end
+
   # A GitHub-label-like pill in the medication's own color, so a name reads
   # as a thing that was picked, not free text.
   def medication_tag(medication, label = medication.name, size: :sm, **options)
@@ -53,6 +57,15 @@ module MedicationsHelper
     if dose.effectiveness
       tag.span effectiveness_emoji(dose.effectiveness), title: t("medication_doses.effectiveness.#{dose.effectiveness}"),
         aria: { label: t("medication_doses.effectiveness.#{dose.effectiveness}") }
+    end
+  end
+
+  # "Helped after 12 min", "No effect"
+  def dose_outcome(dose)
+    if dose.helped? && dose.minutes_to_relief
+      t("medication_doses.outcome.helped_after", length: duration_label(dose.minutes_to_relief))
+    elsif dose.effectiveness
+      t("medication_doses.effectiveness.#{dose.effectiveness}")
     end
   end
 

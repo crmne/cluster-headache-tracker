@@ -12,9 +12,9 @@ class MedicationsControllerTest < ActionDispatch::IntegrationTest
     get medications_url
 
     assert_response :success
-    assert_select "#medications .medication-tag", text: "Oxygen"
+    assert_select "#medications .medication-name", text: "Oxygen"
     assert_select "#medications button[aria-label=?]", "Log a dose of Lithium taken now"
-    assert_select "#medications .medication-tag", text: "Zolmitriptan", count: 0
+    assert_select "#medications .medication-name", text: "Zolmitriptan", count: 0
     assert_select "details summary", text: "1 stopped medication"
   end
 

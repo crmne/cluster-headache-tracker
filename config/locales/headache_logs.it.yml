@@ -45,33 +45,14 @@ it:
       triggers: Fattori scatenanti
       triggers_placeholder: es. sonno, stanchezza
       update: Salva
-    headache_log:
-      delete: Elimina
-      edit: Modifica
-      intensity: Intensità
-      ongoing: IN CORSO
     index:
       new: Nuovo
       title: Diario degli attacchi
     logs_grid:
       clear_filters: Azzera filtri
-      empty: Nessun attacco registrato
-      empty_hint_html: Tocca %{new} per registrare il tuo primo attacco
-      new: Nuovo
       no_matches: Nessun attacco corrisponde ai filtri
     new:
       title: Nuovo attacco
-    ongoing_headaches:
-      days: giorni
-      edit: Modifica
-      hours: ore
-      minutes: min
-      multiple_description:
-        one: 'Hai %{count} registrazione non conclusa. Aggiornala:'
-        other: 'Hai %{count} registrazioni non concluse. Aggiornale:'
-      multiple_title: Più attacchi in corso
-      seconds: sec
-      title: Attacco in corso
     share_link:
       copied: Copiato!
       expire: Disattiva link di condivisione

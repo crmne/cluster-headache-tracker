@@ -19,9 +19,7 @@ es:
     bottom_navbar:
       account: Cuenta
       charts: Gráficos
-      feedback: Opinión
       logs: Registros
-      new: Nueva
     changelog_modal:
       continue: Continuar a la app
       copied: "¡Copiado!"
@@ -75,7 +73,6 @@ es:
       logs: Registros
       mobile_apps: Apps móviles
       new: Nueva
-      new_log: Nueva crisis
       open_source: Código abierto
       privacy_policy: Privacidad
       resources: Recursos

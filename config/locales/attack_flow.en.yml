@@ -1,0 +1,113 @@
+en:
+  date:
+    formats:
+      attack_day: "%a, %B %-d"
+  time:
+    formats:
+      attack_row_12h: "%a, %b %-d, %-I:%M %p"
+      attack_row_24h: "%a, %b %-d, %H:%M"
+  medications:
+    index:
+      for_attacks: "For attacks"
+      scheduled: "On a schedule"
+    never_taken: "Not taken yet"
+  medication_doses:
+    outcome:
+      helped_after: "Helped after %{length}"
+  durations:
+    hours: "%{count} h"
+    minutes: "%{count} min"
+  current_attacks:
+    start:
+      otherwise: "Other things to log"
+      past_attack: "Log a past attack"
+    ongoing:
+      add_details: "Add notes or another medication"
+      end: "End attack"
+      pain_level: "Pain %{intensity} out of 10"
+      pain_now: "Pain now"
+      since: "Since %{time}"
+    medications:
+      again: "Again"
+      again_aria: "Log another dose of %{name}"
+      heading: "Taken anything?"
+      taken_at: "Taken at %{times}"
+  headache_logs:
+    filters:
+      close: "Close"
+      last_30_days: "Last 30 days"
+      this_cycle: "This cycle"
+      this_year: "This year"
+    pain_curve:
+      heading: "Pain"
+      step: "%{time}: %{intensity} out of 10"
+      taken: "%{name} taken at %{time}"
+    show:
+      details: "Details"
+      from_to: "%{start} to %{end}"
+      length_and_pain: "%{length}, worst pain %{intensity}"
+      taken: "Taken"
+    index:
+      start_attack: "Start attack"
+    new:
+      happening_now: "Happening right now?"
+    ongoing_headaches:
+      open: "Open"
+      started: "Started %{time}. Pain %{intensity}."
+    forgotten:
+      explanation: "You started it on %{time} and it’s still open. Roughly how long did it last?"
+      heading: "Did this attack end?"
+      set_time: "Set the time"
+    endings:
+      create:
+        ended: "Thanks. The attack is closed."
+    wrap_ups:
+      show:
+        any_trigger: "Any trigger?"
+        change: "Change"
+        did_it_help: "Did it help?"
+        done: "Done"
+        later: "Finish this later"
+        notes: "Notes"
+        other_triggers: "Something else"
+        summary: "%{start} to %{end}, worst pain %{intensity}."
+        title: "Attack saved"
+      update:
+        saved: "Attack saved."
+    summary:
+      between_cycles: "Your last cycle ended on %{date}"
+      in_cycle: "Day %{day} of this cycle, since %{date}"
+      since_last_attack:
+        zero: "You had an attack today"
+        one: "1 day since your last attack"
+        other: "%{count} days since your last attack"
+      this_month: "This month"
+      this_week: "This week"
+      this_year: "This year"
+    toolbar:
+      filtered: "Showing the attacks that match your filters."
+      label: "View"
+      list: "List"
+      share: "Share with your doctor"
+      timeline: "Timeline"
+    row:
+      in_progress: "In progress"
+      pain: "Pain %{intensity} out of 10"
+      still_open: "Still open"
+    weeks:
+      across_months: "%{first_month} %{first} to %{last_month} %{last}"
+      attacks:
+        one: "1 attack"
+        other: "%{count} attacks"
+      this_week: "This week"
+      with_year: "%{week}, %{year}"
+      within_month: "%{month} %{first} to %{last}"
+    first_run:
+      add_medication: "Add a medication"
+      explanation: "When one starts, press the + button and tap how much it hurts. Everything else can wait until it’s over."
+      heading: "No attacks yet"
+      import: "Import"
+      import_explanation: "Bring your attacks with you from Migraine Buddy or any CSV file."
+      import_heading: "Coming from another app?"
+      preventive_explanation: "Add it, and it shows up here on the days it’s due."
+      preventive_heading: "Taking a preventive?"

@@ -187,6 +187,9 @@
       <li><%= link_to t(".about.privacy_policy"), privacy_policy_path(locale: nil), class: "link" %></li>
       <li><%= link_to t(".about.help"), faq_path(locale: nil), class: "link" %></li>
       <li><%= link_to t(".about.imprint"), imprint_path(locale: nil), class: "link" %></li>
+      <% unless native_app_with_tabs? %>
+        <li><%= link_to t("layout.navbar.feedback"), feedback_path, class: "link" %></li>
+      <% end %>
       <li><%= mail_to AiVisibleContent::CONTACT_EMAIL, t(".about.contact"), class: "link" %></li>
     </ul>
   </div>

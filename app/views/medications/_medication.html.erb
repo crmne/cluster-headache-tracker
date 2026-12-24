@@ -1,18 +1,24 @@
 <%# locals: (medication:) %>
-<%= tag.div id: dom_id(medication), class: "card bg-base-100 shadow-md" do %>
-  <div class="card-body p-3 sm:p-4 gap-2">
-    <%= render "medication_doses/quick_button", medication: medication, large: true %>
+<%= tag.article id: dom_id(medication), class: "panel p-4" do %>
+  <%= link_to medication_path(medication), class: "flex items-center gap-3" do %>
+    <%= medication_dot medication %>
+    <span class="min-w-0 grow">
+      <span class="medication-name block text-lg font-bold leading-tight"><%= medication.name %></span>
+      <span class="block text-base-content/70"><%= [ medication.default_dose_label, (medication_schedule_label(medication) if medication.scheduled? || medication.schedule_note.present?) ].compact.join(", ") %></span>
+    </span>
+    <%= heroicon "chevron-right", variant: "mini", class: "size-5 text-base-content/60" %>
+  <% end %>
 
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-base-content/70">
-      <span class="inline-flex items-center gap-1">
-        <%= medication_kind_icon medication, class: "w-3 h-3" %>
-        <%= t("medications.kinds.#{medication.kind}") %>
-      </span>
-      <span><%= medication_schedule_label(medication) %></span>
-      <% if last_taken_at = medication.last_taken_at %>
-        <span><%= t("medications.last_taken", time: dose_time(last_taken_at)) %></span>
+  <div class="mt-3 flex items-center justify-between gap-3">
+    <p class="text-sm">
+      <% if status = medication_status(medication) %>
+        <%= status %>
+      <% elsif last_taken_at = medication.last_taken_at %>
+        <%= t("medications.last_taken", time: format_time(last_taken_at, :attack_row)) %>
+      <% else %>
+        <%= t("medications.never_taken") %>
       <% end %>
-      <%= link_to t("medications.index.details"), medication_path(medication), class: "link link-hover ml-auto" %>
-    </div>
+    </p>
+    <%= render "medication_doses/quick_button", medication: medication %>
   </div>
 <% end %>

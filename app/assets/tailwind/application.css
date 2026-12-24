@@ -134,6 +134,60 @@
   }
 }
 
+@layer components {
+  .panel {
+    background-color: var(--color-base-100);
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    border-radius: 1.25rem;
+  }
+
+  .panel.border-warning {
+    border-color: var(--color-warning);
+  }
+
+  /* Darker than the theme's red, so its white label reads at a glance */
+  .btn-end {
+    --btn-color: #c62828;
+    --btn-fg: #ffffff;
+  }
+
+  /* Pain levels: a tint and an ink that keep 4.5:1 in light and dark */
+  .pain {
+    background-color: var(--pain-tint);
+    color: var(--pain-ink);
+  }
+
+  .pain-mild { --pain-tint: #d3f1e3; --pain-ink: #08603f; }
+  .pain-moderate { --pain-tint: #fce8c0; --pain-ink: #744000; }
+  .pain-strong { --pain-tint: #fad5ba; --pain-ink: #862c04; }
+  .pain-severe { --pain-tint: #f9c9c9; --pain-ink: #8c1212; }
+
+  .text-success-ink { color: #0b6b4a; }
+  .text-warning-ink { color: #6b3e00; }
+
+  .attack-notice {
+    background-color: #fdf0d5;
+    border-color: #f0c36d;
+    color: #6b3e00;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pain-mild { --pain-tint: #12382c; --pain-ink: #7fe3bc; }
+    .pain-moderate { --pain-tint: #3f2c0b; --pain-ink: #fbcb74; }
+    .pain-strong { --pain-tint: #47230f; --pain-ink: #fdb48a; }
+    .pain-severe { --pain-tint: #4a1720; --pain-ink: #fda4a4; }
+
+    .text-success-ink { color: #7fe3bc; }
+    .text-warning-ink { color: #fbcb74; }
+
+    .attack-notice {
+      background-color: #2e2412;
+      border-color: #6b4e17;
+      color: #fbcb74;
+    }
+  }
+}
+
 /* Flash message animations */
 @layer components {
   #flash-messages > div {

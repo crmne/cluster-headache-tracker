@@ -1,37 +1,42 @@
 <%# locals: (attack:) %>
-<section class="flex flex-col items-center gap-6 text-center" aria-labelledby="ongoing_attack_heading">
-  <header>
-    <span class="badge badge-warning badge-lg font-bold uppercase"><%= t(".badge") %></span>
-    <h1 id="ongoing_attack_heading" class="mt-3 text-3xl sm:text-4xl font-black"><%= t(".heading") %></h1>
-    <p class="mt-1 text-lg text-base-content/70">
-      <%= t(".started_at", time: l(attack.start_time, format: :attack_start)) %>
-      · <%= t(".intensity", intensity: attack.intensity) %>
+<section class="flex flex-col gap-8" aria-labelledby="ongoing_attack_heading">
+  <header class="text-center">
+    <h1 id="ongoing_attack_heading" class="text-2xl font-bold"><%= t(".heading") %></h1>
+    <p class="mt-1 text-lg text-base-content/70"><%= t(".since", time: format_time(attack.start_time)) %></p>
+    <p role="timer" aria-label="<%= t(".elapsed") %>"
+       class="mt-1 text-7xl font-bold leading-none tabular-nums"
+       data-controller="timer"
+       data-timer-format-value="clock"
+       data-timer-start-value="<%= attack.start_time.strftime("%Y-%m-%dT%H:%M:%S") %>">
+      <span data-timer-target="clock">0:00</span>
     </p>
   </header>
 
-  <div role="timer" aria-label="<%= t(".elapsed") %>"
-       class="grid auto-cols-max grid-flow-col gap-3 sm:gap-5 justify-center"
-       data-controller="timer"
-       data-timer-start-value="<%= attack.start_time.strftime("%Y-%m-%dT%H:%M:%S") %>">
-    <% { days: t(".days"), hours: t(".hours"), minutes: t(".minutes"), seconds: t(".seconds") }.each do |unit, label| %>
-      <div class="flex flex-col items-center" data-timer-target="<%= unit %>Container">
-        <span class="countdown font-mono text-5xl sm:text-6xl font-bold">
-          <span data-timer-target="<%= unit %>" style="--value:0;"></span>
-        </span>
-        <span class="text-sm text-base-content/70"><%= label %></span>
+  <%= form_with url: current_attack_pain_readings_path, method: :post, id: "pain_now" do |form| %>
+    <fieldset>
+      <legend class="mb-3 text-lg font-bold"><%= t(".pain_now") %></legend>
+      <div class="grid grid-cols-5 gap-2">
+        <% 1.upto(10) do |level| %>
+          <% current = level == attack.current_pain %>
+          <%= form.button level,
+                name: "intensity",
+                value: level,
+                class: "btn #{"btn-neutral dark:bg-white dark:text-black" if current} h-16 text-2xl font-bold rounded-box shadow-none",
+                aria: { label: t(".pain_level", intensity: level), pressed: current } %>
+        <% end %>
       </div>
+    </fieldset>
+  <% end %>
+
+  <%= render "current_attacks/medications", attack: attack %>
+
+  <div class="flex flex-col items-center gap-4">
+    <%= button_to current_attack_path, method: :delete,
+          form: { class: "w-full", id: "end_attack" },
+          class: "btn btn-end h-28 w-full rounded-box text-3xl font-bold" do %>
+      <%= t(".end") %>
     <% end %>
+
+    <%= link_to t(".add_details"), edit_headache_log_path(attack), class: "btn btn-ghost btn-lg text-primary" %>
   </div>
-
-  <%= button_to current_attack_path, method: :delete,
-        form: { class: "w-full", id: "end_attack" },
-        class: "btn btn-error w-full h-32 sm:h-36 text-3xl sm:text-4xl font-black rounded-box shadow-lg gap-3" do %>
-    <%= heroicon "stop-circle", variant: "solid", class: "size-10 sm:size-12" %>
-    <%= t(".end") %>
-  <% end %>
-
-  <%= link_to edit_headache_log_path(attack), class: "btn btn-ghost btn-lg" do %>
-    <%= heroicon "pencil-square", variant: "mini", class: "size-5" %>
-    <%= t(".add_details") %>
-  <% end %>
 </section>

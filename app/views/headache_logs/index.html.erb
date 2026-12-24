@@ -1,16 +1,15 @@
-<%# app/views/headache_logs/index.html.erb %>
 <% content_for :title, t(".title") %>
-<% content_for :navbar, t(".title") %>
+<% content_for :navbar, t("layout.bottom_navbar.logs") %>
 <% content_for :web_button do %>
-  <%= link_to new_headache_log_path, class: "btn btn-primary", aria: { keyshortcuts: "n" } do %>
-    <%= t(".new") %>
+  <%= link_to current_attack_path, class: "btn btn-primary" do %>
     <%= heroicon "plus", variant: "mini", class: "w-4 h-4" %>
+    <%= t(".start_attack") %>
   <% end %>
 <% end %>
 <%# On Android, New log is the floating button beside the tabs. %>
 <% content_for :hotwire_button do %>
   <% unless android_native_app? %>
-    <%= link_to new_headache_log_path, class: "btn btn-primary",
+    <%= link_to current_attack_path, class: "btn btn-primary",
         data: {
           controller: "bridge--button",
           bridge_title: t(".new"),
@@ -23,26 +22,33 @@
   <% end %>
 <% end %>
 
-<%= render "users/recovery_codes/reminder" unless current_user.recovery_code? || current_user.current_attack %>
+<%= turbo_stream_from current_user, "headache_logs" %>
 
-<% @headache_logs_awaiting_review.each do |headache_log| %>
-  <%= render "dose_review", headache_log: headache_log %>
-<% end %>
+<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+  <div class="flex flex-col gap-4 lg:col-start-2 lg:row-start-1">
+    <% if @summary.any? %>
+      <%= render "summary", summary: @summary %>
+    <% end %>
 
-<%= render "due_medications", medications: @due_medications if @due_medications.any? %>
+    <%= render "users/recovery_codes/reminder" unless current_user.recovery_code? || current_user.current_attack %>
 
-<%= render "medications/navigation" %>
+    <% @headache_logs_awaiting_review.each do |headache_log| %>
+      <%= render "dose_review", headache_log: headache_log %>
+    <% end %>
 
-<div class="join join-vertical w-full mb-4">
-  <%= render "share_link", share_token: @share_token, share_link: @share_link %>
-  <%= render "shared/filter_form" %>
+    <%= render "due_medications", medications: @due_medications if @due_medications.any? %>
+  </div>
+
+  <div class="flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
+    <% if @summary.any? %>
+      <%= render "toolbar" %>
+    <% end %>
+
+    <%= render "list", headache_logs: @headache_logs %>
+  </div>
 </div>
 
-<%= render "stats", headache_logs: @headache_logs %>
-
-<%= turbo_stream_from current_user, "headache_logs" %>
-<%= render "logs_grid", headache_logs: @headache_logs %>
-<%= render 'shared/welcome_modal' %>
-<%= render 'shared/changelog_modal' %>
-<%= render 'shared/app_update_modal' %>
+<%= render "shared/welcome_modal" %>
+<%= render "shared/changelog_modal" %>
+<%= render "shared/app_update_modal" %>
 <%= render "bridge/review_prompt" %>

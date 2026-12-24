@@ -15,17 +15,26 @@ class QuickLogTest < ApplicationSystemTestCase
 
     assert_current_path current_attack_path
     assert_selector "h1", text: "Attack in progress"
-    assert_text "Pain 8/10"
+    assert_selector "#pain_now button[aria-pressed=true]", text: "8"
 
     attack = @user.headache_logs.ongoing.sole
     assert_equal 8, attack.intensity
 
-    click_on "End attack now"
+    find("#pain_now button[value='10']").click
+    assert_selector "#pain_now button[aria-pressed=true]", text: "10"
+    assert_equal 10, attack.reload.intensity
 
-    assert_current_path current_attack_path
-    assert_text "Attack ended."
-    assert_selector "h1", text: "Start attack now"
+    click_on "End attack"
+
+    assert_current_path headache_log_wrap_up_path(attack)
+    assert_text "Attack saved"
     assert_not_nil attack.reload.end_time
+
+    fill_in "Something else", with: "Heat"
+    click_on "Done"
+
+    assert_current_path headache_logs_path
+    assert_selector "a#headache_log_#{attack.id}", text: "Heat"
   end
 
   test "ending the ongoing attack from the dashboard" do
@@ -33,12 +42,10 @@ class QuickLogTest < ApplicationSystemTestCase
     attack.update!(end_time: nil)
 
     visit headache_logs_url
-    within("div[role='alert'].alert-warning") do
-      click_on "End attack now"
-    end
+    within("#ongoing_headache_alert") { click_on "End attack" }
 
-    assert_no_text "Ongoing Headache"
-    assert_current_path headache_logs_path
+    assert_no_selector "#ongoing_headache_alert"
+    assert_current_path headache_log_wrap_up_path(attack)
     assert_not_nil attack.reload.end_time
   end
 

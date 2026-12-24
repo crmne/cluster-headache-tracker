@@ -1,7 +1,9 @@
 require "csv"
 
 class HeadacheLog < ApplicationRecord
+  include Endable
   include Medicated
+  include PainTracked
   include Photographed
 
   CSV_HEADERS = %w[ start_time end_time intensity medication triggers notes barometric_pressure ].freeze
@@ -28,7 +30,6 @@ class HeadacheLog < ApplicationRecord
 
   scope :chronological, -> { order(:start_time) }
   scope :recent_first, -> { order(start_time: :desc) }
-  scope :ongoing, -> { where(end_time: nil) }
   scope :today, -> { where(start_time: Time.current.all_day) }
   scope :started_after, ->(date) { where("start_time >= ?", date.beginning_of_day) }
   scope :ended_before, ->(date) { where("end_time <= ? OR end_time IS NULL", date.end_of_day) }
@@ -337,16 +338,10 @@ class HeadacheLog < ApplicationRecord
   def trigger_list = triggers.to_s.split(",").map(&:strip)
 
   private
+    # Logs is fetched again by the pages showing it, which keeps their filters,
+    # language and time zone.
     def broadcast_create
-      if user.headache_logs.count == 1
-        broadcast_replace_to [ user, "headache_logs" ], target: "headache_logs",
-                                                       partial: "headache_logs/logs_grid",
-                                                       locals: { headache_logs: user.headache_logs.recent_first }
-      else
-        broadcast_prepend_to [ user, "headache_logs" ], target: "headache_logs",
-                                                       partial: "headache_logs/headache_log",
-                                                       locals: { headache_log: self }
-      end
+      broadcast_refresh_to [ user, "headache_logs" ]
 
       broadcast_update_stats
       broadcast_update_ongoing_headaches
@@ -354,14 +349,7 @@ class HeadacheLog < ApplicationRecord
     end
 
     def broadcast_destroy
-      broadcast_remove_to [ user, "headache_logs" ], target: self
-      broadcast_remove_to [ user, "charts" ], target: self
-
-      if user.headache_logs.count == 0
-        broadcast_replace_to [ user, "headache_logs" ], target: "headache_logs",
-                                                       partial: "headache_logs/logs_grid",
-                                                       locals: { headache_logs: user.headache_logs.recent_first }
-      end
+      broadcast_refresh_to [ user, "headache_logs" ]
 
       broadcast_update_stats
       broadcast_update_ongoing_headaches
@@ -369,13 +357,7 @@ class HeadacheLog < ApplicationRecord
     end
 
     def broadcast_update
-      broadcast_replace_to [ user, "headache_logs" ], target: self,
-                                                     partial: "headache_logs/headache_log",
-                                                     locals: { headache_log: self }
-
-      broadcast_replace_to [ user, "charts" ], target: self,
-                                              partial: "headache_logs/headache_log",
-                                              locals: { headache_log: self }
+      broadcast_refresh_to [ user, "headache_logs" ]
 
       broadcast_update_stats
       broadcast_update_ongoing_headaches
@@ -393,29 +375,20 @@ class HeadacheLog < ApplicationRecord
     end
 
     def broadcast_update_ongoing_headaches
-      broadcast_replace_to [ user, "headache_logs" ], target: "ongoing_headaches",
-                                                     partial: "headache_logs/ongoing_headaches",
-                                                     locals: { current_user: user }
-
-      broadcast_replace_to [ user, "charts" ], target: "ongoing_headaches",
-                                              partial: "headache_logs/ongoing_headaches",
-                                              locals: { current_user: user }
-
-      broadcast_replace_to [ user, "application" ], target: "ongoing_headaches",
-                                                   partial: "headache_logs/ongoing_headaches",
-                                                   locals: { current_user: user }
+      # Every signed-in page listens to this stream (the application layout)
+      Turbo::StreamsChannel.broadcast_replace_to [ user, "application" ], target: "ongoing_headaches",
+                                                                          partial: "headache_logs/ongoing_headaches",
+                                                                          locals: { current_user: user }
     end
 
     def broadcast_update_stats
       headache_logs = user.headache_logs.order(start_time: :desc)
 
-      [ [ user, "headache_logs" ], [ user, "charts" ] ].each do |stream|
-        # The channel-level API passes only these locals, satisfying the
-        # partial's strict locals (instance-level broadcasts would merge
-        # in a headache_log local).
-        Turbo::StreamsChannel.broadcast_replace_to stream, target: "headache_stats",
-                                                           partial: "headache_logs/stats",
-                                                           locals: { headache_logs: headache_logs }
-      end
+      # The channel-level API passes only these locals, satisfying the
+      # partial's strict locals (instance-level broadcasts would merge
+      # in a headache_log local).
+      Turbo::StreamsChannel.broadcast_replace_to [ user, "charts" ], target: "headache_stats",
+                                                                     partial: "headache_logs/stats",
+                                                                     locals: { headache_logs: headache_logs }
     end
 end

@@ -77,8 +77,8 @@ de:
     index:
       title: "Medikamente"
       new: "Neu"
-      took_it_hint: "Tippe auf ein Medikament, um eine Einnahme zum aktuellen Zeitpunkt zu erfassen."
-      empty: "Noch keine Medikamente. Füge hinzu, was du nimmst, oder wähle es beim Erfassen einer Attacke aus."
+      took_it_hint: "Tippen Sie auf ein Medikament, um eine Einnahme zum aktuellen Zeitpunkt zu erfassen."
+      empty: "Noch keine Medikamente. Fügen Sie hinzu, was Sie nehmen, oder wählen Sie es beim Erfassen einer Attacke aus."
       details: "Details"
       archived:
         one: "1 abgesetztes Medikament"
@@ -101,12 +101,12 @@ de:
       unit: "Einheit"
       unit_placeholder: "mg, L/min, …"
       frequency: "Wie oft"
-      frequency_hint: "Geplante Prophylaxe erscheint auf deiner Übersicht, wenn eine Einnahme fällig ist, und im Diagramm zur Therapietreue."
+      frequency_hint: "Geplante Prophylaxe erscheint auf Ihrer Übersicht, wenn eine Einnahme fällig ist, und im Diagramm zur Therapietreue."
       schedule_note: "Hinweis zum Einnahmeplan"
       schedule_note_placeholder: "z. B. morgens und abends, zum Essen"
       color: "Farbe des Etiketts"
       archived: "Ich nehme das nicht mehr"
-      archived_hint: "Blendet es in der Auswahl aus. Die Einnahmen bleiben in deinem Verlauf und deinen Berichten."
+      archived_hint: "Blendet es in der Auswahl aus. Die Einnahmen bleiben in Ihrem Verlauf und Ihren Berichten."
       save: "Speichern"
     merge:
       title: "Doppelte Einträge zusammenführen"
@@ -125,7 +125,7 @@ de:
     insights:
       title: "Medikation"
       effectiveness_title: "Wie gut jede Behandlung gewirkt hat"
-      effectiveness_hint: "Aus deinen Bewertungen der Einnahmen während dieser Attacken."
+      effectiveness_hint: "Aus Ihren Bewertungen der Einnahmen während dieser Attacken."
       success_rate: "Geholfen"
       average_relief: "Durchschnittliche Zeit bis zur Linderung"
       adherence: "Wie geplant eingenommen"
@@ -193,7 +193,7 @@ de:
       later: "Später"
     new:
       title: "Einnahme erfassen"
-      one_tap: "Tippe auf das, was du genommen hast. Es wird mit der aktuellen Uhrzeit erfasst."
+      one_tap: "Tippen Sie auf das, was Sie genommen haben. Es wird mit der aktuellen Uhrzeit erfasst."
       details: "Andere Uhrzeit oder Dosis?"
     edit:
       title: "Einnahme von %{name} bearbeiten"

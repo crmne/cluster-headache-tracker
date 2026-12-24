@@ -26,7 +26,7 @@ class MedicationsTest < ApplicationSystemTestCase
     dose = log.medication_doses.sole
     assert_equal [ medications(:oxygen), 15, 20 ], [ dose.medication, dose.amount, dose.duration_minutes ]
     assert_in_delta Time.zone.parse(Time.now.strftime("%Y-%m-%d %H:%M")), dose.taken_at, 2.minutes
-    assert_selector "##{dom_id(log)} .medication-tag", text: "Oxygen · 15 L/min · 20 min"
+    assert_selector "##{dom_id(log)}", text: "Oxygen"
   end
 
   test "creates a new medication from the picker and removes a dose before saving" do

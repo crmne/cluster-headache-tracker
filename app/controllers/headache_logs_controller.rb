@@ -6,7 +6,7 @@ class HeadacheLogsController < ApplicationController
     @headache_logs = filtered_headache_logs.preloading_photos.recent_first.preload(medication_doses: :medication)
     @headache_logs_awaiting_review = current_user.headache_logs.awaiting_dose_review.recent_first.includes(medication_doses: :medication).limit(3)
     @due_medications = current_user.medications.active.scheduled.alphabetically.select(&:due?)
-    set_share_link
+    @summary = HeadacheLog::Summary.new(current_user.headache_logs)
 
     # Form submissions redirect here and accept Turbo Streams, but they must
     # land on the full page (with its notice), not update the form in place.
@@ -14,6 +14,10 @@ class HeadacheLogsController < ApplicationController
       format.html
       format.json
     end
+  end
+
+  def show
+    @pain_curve = HeadacheLog::PainCurve.new(@headache_log)
   end
 
   def new
@@ -64,13 +68,5 @@ class HeadacheLogsController < ApplicationController
 
     def set_headache_log
       @headache_log = current_user.headache_logs.find(params[:id])
-    end
-
-    def set_share_link
-      @share_token = current_user.current_share_token
-
-      if @share_token
-        @share_link = shared_logs_url(token: @share_token.token)
-      end
     end
 end

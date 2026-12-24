@@ -21,7 +21,7 @@ class CurrentAttacksControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", "Attack in progress"
-    assert_select "#end_attack button", /End attack now/
+    assert_select "#end_attack button", /End attack/
     assert_select "#start_attack", count: 0
   end
 
@@ -164,18 +164,39 @@ class CurrentAttacksControllerTest < ActionDispatch::IntegrationTest
     freeze_time do
       delete current_attack_url
 
-      assert_redirected_to current_attack_url
-      assert_equal "Attack ended.", flash[:notice]
+      assert_redirected_to headache_log_wrap_up_url(attack)
       assert_equal Time.current, attack.reload.end_time
     end
   end
 
-  test "destroy returns to the page the attack was ended from" do
+  test "an attack left open for days doesn't keep the next one from starting" do
+    forgotten = headache_logs(:one)
+    forgotten.update!(start_time: 3.days.ago, end_time: nil)
+
+    get current_attack_url
+    assert_select "#forgotten_attack"
+    assert_select "#start_attack button[name=intensity]", count: 10
+
+    assert_difference -> { @user.headache_logs.ongoing.count } do
+      post current_attack_url, params: { intensity: 7 }
+    end
+    follow_redirect!
+    assert_select "#end_attack"
+    assert_nil forgotten.reload.end_time
+  end
+
+  test "during an attack the medications taken for attacks are one tap away" do
     headache_logs(:one).update!(end_time: nil)
 
-    delete current_attack_url, headers: { "Referer" => headache_logs_url }
+    get current_attack_url
 
-    assert_redirected_to headache_logs_url
+    assert_select "#current_attack_panel li", /Oxygen/
+    assert_select "#current_attack_panel li", text: /Lithium/, count: 0
+
+    post medication_doses_url, params: { medication_dose: { medication_id: medications(:oxygen).id, taken_at: headache_logs(:one).start_time + 1.minute } }, headers: { "Referer" => current_attack_url }
+    assert_redirected_to current_attack_url
+    follow_redirect!
+    assert_select "#current_attack_panel li", /Oxygen\s+Taken at/
   end
 
   test "destroy with nothing ongoing changes nothing" do

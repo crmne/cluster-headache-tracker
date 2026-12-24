@@ -1,8 +1,11 @@
 <%# locals: (attack:) %>
-<div class="max-w-xl mx-auto py-4" id="current_attack_panel">
+<div class="max-w-xl mx-auto py-4 space-y-8" id="current_attack_panel">
   <% if attack %>
     <%= render "current_attacks/ongoing", attack: attack %>
   <% else %>
+    <% if forgotten = current_user.forgotten_attack %>
+      <%= render "headache_logs/forgotten", headache_log: forgotten %>
+    <% end %>
     <%= render "current_attacks/start" %>
   <% end %>
 </div>

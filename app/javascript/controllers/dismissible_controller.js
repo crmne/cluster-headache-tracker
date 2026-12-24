@@ -6,6 +6,10 @@ export default class extends Controller {
   static values = { key: String }
 
   connect() {
+    this.hideIfDismissed()
+  }
+
+  hideIfDismissed() {
     if (this.#dismissed) this.element.hidden = true
   }
 

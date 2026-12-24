@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_170024) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_170802) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -161,6 +161,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_170024) do
     t.index ["platform"], name: "index_mobile_release_snapshots_on_platform", unique: true
   end
 
+  create_table "pain_readings", force: :cascade do |t|
+    t.bigint "headache_log_id", null: false
+    t.integer "intensity", null: false
+    t.datetime "recorded_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["headache_log_id"], name: "index_pain_readings_on_headache_log_id"
+  end
+
   create_table "share_tokens", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "expires_at", null: false
@@ -197,5 +206,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_170024) do
   add_foreign_key "medication_doses", "medications"
   add_foreign_key "medication_doses", "users"
   add_foreign_key "medications", "users"
+  add_foreign_key "pain_readings", "headache_logs"
   add_foreign_key "share_tokens", "users"
 end

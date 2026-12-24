@@ -19,8 +19,8 @@ class OngoingAttackBannerTest < ApplicationSystemTestCase
         visit path
 
         within("#ongoing_headache_alert") do
-          assert_selector "#end_ongoing_headache", text: "End attack now"
-          assert_selector "a", text: "Edit"
+          assert_selector "#end_ongoing_headache", text: "End attack"
+          assert_selector "a", text: "Open"
         end
         assert_fully_inside_viewport "#end_ongoing_headache", "#{path} (#{scheme})"
         assert_fully_inside_viewport "#ongoing_headache_alert a", "#{path} (#{scheme})"

@@ -45,33 +45,14 @@ de:
       triggers: Auslöser
       triggers_placeholder: z. B. Schlaf, Müdigkeit
       update: Speichern
-    headache_log:
-      delete: Löschen
-      edit: Bearbeiten
-      intensity: Intensität
-      ongoing: LÄUFT NOCH
     index:
       new: Neu
       title: Kopfschmerz-Tagebuch
     logs_grid:
       clear_filters: Filter zurücksetzen
-      empty: Noch keine Attacken erfasst
-      empty_hint_html: Tippen Sie auf %{new}, um Ihre erste Attacke zu erfassen
-      new: Neu
       no_matches: Keine Attacken passend zu Ihren Filtern gefunden
     new:
       title: Neue Attacke
-    ongoing_headaches:
-      days: Tage
-      edit: Bearbeiten
-      hours: Std.
-      minutes: Min.
-      multiple_description:
-        one: 'Sie haben %{count} nicht abgeschlossenen Eintrag. Bitte aktualisieren:'
-        other: 'Sie haben %{count} nicht abgeschlossene Einträge. Bitte aktualisieren:'
-      multiple_title: Mehrere laufende Attacken
-      seconds: Sek.
-      title: Laufende Attacke
     share_link:
       copied: Kopiert!
       expire: Freigabelink deaktivieren

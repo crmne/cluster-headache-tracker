@@ -31,12 +31,12 @@ class NativeTabPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "the Android app gets no New button in its bar: New log floats beside the tabs" do
-    [ headache_logs_url, charts_url ].each do |url|
+    { headache_logs_url => current_attack_path, charts_url => new_headache_log_path }.each do |url, new_log|
       get url, headers: { "User-Agent" => ANDROID }
-      assert_select "[data-controller='bridge--button'][href='/headache_logs/new']", { count: 0 }, url
+      assert_equal 0, css_select("[data-controller='bridge--button'][href='#{new_log}']").size, url
 
       get url, headers: { "User-Agent" => IOS }
-      assert_select "[data-controller='bridge--button'][href='/headache_logs/new']", { count: 1 }, url
+      assert_equal 1, css_select("[data-controller='bridge--button'][href='#{new_log}']").size, url
     end
   end
 end

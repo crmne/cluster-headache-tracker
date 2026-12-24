@@ -1,0 +1,8 @@
+<% content_for :title, t("headache_logs.share_link.title") %>
+<% content_for :navbar, t("headache_logs.share_link.title") %>
+
+<%= render "shared/back", back_path: headache_logs_path %>
+
+<div class="max-w-2xl mx-auto">
+  <%= render "headache_logs/share_link", share_token: @share_token, share_link: @share_link %>
+</div>

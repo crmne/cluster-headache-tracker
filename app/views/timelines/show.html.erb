@@ -13,9 +13,9 @@
   <% end %>
 <% end %>
 
-<% unless hotwire_native_app? %>
-  <%= render "shared/back", back_path: headache_logs_path %>
-<% end %>
+<div class="mb-4 flex flex-col gap-4">
+  <%= render "headache_logs/toolbar" %>
+</div>
 
 <% if @timeline.entries.any? %>
   <ol class="space-y-6" id="timeline">

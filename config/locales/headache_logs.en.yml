@@ -45,33 +45,14 @@ en:
       triggers: Triggers
       triggers_placeholder: e.g., Sleep, Tired
       update: Update
-    headache_log:
-      delete: Delete
-      edit: Edit
-      intensity: Intensity
-      ongoing: ONGOING
     index:
       new: New
       title: Headache Logs
     logs_grid:
       clear_filters: Clear Filters
-      empty: No headaches logged yet
-      empty_hint_html: Tap the %{new} button to log your first headache
-      new: New
       no_matches: No headaches found matching your filters
     new:
       title: New Headache Log
-    ongoing_headaches:
-      days: days
-      edit: Edit
-      hours: hours
-      minutes: min
-      multiple_description:
-        one: 'You have %{count} unfinished headache log. Consider updating:'
-        other: 'You have %{count} unfinished headache logs. Consider updating:'
-      multiple_title: Multiple Ongoing Headaches Detected
-      seconds: sec
-      title: Ongoing Headache
     share_link:
       copied: Copied!
       expire: Expire share link
