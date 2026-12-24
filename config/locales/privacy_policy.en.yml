@@ -76,6 +76,7 @@ en:
       sharing:
         email: "We send email through Amazon SES in Frankfurt, Germany, and receive it through Forward Email. When someone signs up or sends feedback, we're notified by email: sign-up notices contain the username, and feedback notices also contain the survey answers. If your username was an email address when we stopped allowing that, we wrote to it once to ask you to change it."
         heading: "7. Sharing"
+        help_chat: "In the help chat, a bot answers first. For that, what you write there goes to Chat with Work, our own service on servers in Germany, and from there to an AI model that Microsoft, Google or Amazon runs in the EU. None of them may train AI models with it. Chat with Work deletes a conversation 12 months after its last message, and for good 30 days later. You can ask for a person at any time."
         legal: "We may disclose information if required by law or to protect our rights, property, or safety."
         no_sale: "We do not sell, trade, or rent your data to anyone."
         reminders: "Reminders reach your browser through its maker's servers: Google's, Apple's, Mozilla's or Microsoft's, which can be outside the EU. They see that a message is sent to your browser and when, but not what it says: it's encrypted, and doesn't mention headaches or medications. Reminders are off until you turn them on, and signing out stops them on that browser."

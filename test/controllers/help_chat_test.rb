@@ -55,5 +55,6 @@ class HelpChatIntegrationTest < ActionDispatch::IntegrationTest
     with_help_chat { get privacy_policy_url }
     assert_match(/What you write in the help chat/, response.body)
     assert_match(/The help chat runs on our own server/, response.body)
+    assert_match(/a bot answers first.*Chat with Work.*Microsoft, Google or Amazon/, response.body)
   end
 end

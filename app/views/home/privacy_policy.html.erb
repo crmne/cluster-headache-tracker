@@ -2,7 +2,7 @@
 <article class="prose prose-lg mx-auto max-w-3xl py-6 sm:py-10">
   <h1><%= t(".heading") %></h1>
 
-  <p><%= t(".last_updated", date: l(Date.new(2026, 12, 24), format: :long_date)) %></p>
+  <p><%= t(".last_updated", date: l(Date.new(2026, 12, 25), format: :long_date)) %></p>
 
   <% if I18n.locale != I18n.default_locale %>
     <p><em><%= t(".translation_notice_html", english_version: link_to(t(".english_version"), privacy_policy_path(locale: nil))) %></em></p>
@@ -68,6 +68,9 @@
     <li><%= t(".sharing.share_links") %></li>
     <li><%= t(".sharing.email") %></li>
     <li><%= t(".sharing.reminders") %></li>
+    <% if HelpChat.available? %>
+      <li><%= t(".sharing.help_chat") %></li>
+    <% end %>
     <li><%= t(".sharing.legal") %></li>
   </ul>
 

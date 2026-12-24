@@ -76,6 +76,7 @@ es:
       sharing:
         email: "Enviamos correos a través de Amazon SES en Fráncfort (Alemania) y los recibimos a través de Forward Email. Cuando alguien se registra o envía su opinión, recibimos un aviso por correo: los avisos de registro contienen el nombre de usuario; los de opinión, también las respuestas de la encuesta. Si tu nombre de usuario era una dirección de correo cuando dejamos de permitirlo, te escribimos una vez para pedirte que lo cambiaras."
         heading: "7. Compartir"
+        help_chat: "En el chat de ayuda, primero responde un bot. Para eso, lo que escribes allí va a Chat with Work, nuestro propio servicio en servidores en Alemania, y de ahí a un modelo de IA que Microsoft, Google o Amazon ejecuta en la UE. Ninguno puede entrenar modelos de IA con ello. Chat with Work elimina una conversación 12 meses después del último mensaje, y definitivamente 30 días más tarde. Puedes pedir hablar con una persona en cualquier momento."
         legal: "Podemos revelar información si lo exige la ley o para proteger nuestros derechos, bienes o seguridad."
         no_sale: "No vendemos, intercambiamos ni alquilamos tus datos a nadie."
         reminders: "Los recordatorios llegan a tu navegador a través de los servidores de su fabricante: Google, Apple, Mozilla o Microsoft, que pueden estar fuera de la UE. Ven que se envía un mensaje a tu navegador y cuándo, pero no lo que dice: va cifrado y no menciona cefaleas ni medicamentos. Los recordatorios están desactivados hasta que los activas, y al cerrar sesión dejan de llegar a ese navegador."
