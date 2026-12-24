@@ -37,6 +37,10 @@ class PushSubscriptionTest < ActiveSupport::TestCase
     assert_not_includes subscription.ciphertext_for(:endpoint), "googleapis"
   end
 
+  test "browsers get the key without padding, which they refuse" do
+    with_web_push { assert_match(/\A[\w-]{87}\z/, PushSubscription.public_key) }
+  end
+
   test "a message is encrypted for the browser and signed with our key" do
     with_web_push do
       request = WebPush::Request.new(message: "{}", subscription: { endpoint: "https://fcm.googleapis.com/a", keys: browser_params.slice(:p256dh_key, :auth_key).transform_keys({ p256dh_key: :p256dh, auth_key: :auth }) },

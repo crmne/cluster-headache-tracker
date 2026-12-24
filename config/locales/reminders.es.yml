@@ -8,13 +8,14 @@ es:
       push_body: "Toca para anotar lo que falte."
       push_title: "¿Qué tal el día?"
     elsewhere: "Tus recordatorios aún no aparecen en este dispositivo."
+    failed: "Este navegador no ha podido activar los recordatorios. Inténtalo de nuevo o usa otro navegador."
     heading: "Recordatorios"
-    turned_off: "Desactivado"
     preventives:
       explanation: "Una vez al día, salvo que ya la hayas registrado. Solo para preventivos con una pauta en Medicamentos."
       label: "Tomar tu preventivo"
       push_body: "¿Ya lo has tomado hoy?"
       push_title: "Tu recordatorio"
+    turned_off: "Desactivado"
     unsupported: "Este navegador no puede mostrar recordatorios. En un iPhone o iPad, añade la app a la pantalla de inicio y ábrela desde ahí."
   users:
     reminders:

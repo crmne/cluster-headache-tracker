@@ -32,6 +32,18 @@ class RemindersTest < ApplicationSystemTestCase
     end
   end
 
+  test "a browser that can't receive reminders says so" do
+    with_web_push do
+      visit settings_url
+      browser_answers "granted"
+      execute_script "PushManager.prototype.subscribe = async () => { throw new DOMException('push service not available', 'AbortError') }"
+      pick_a_time
+
+      assert_text "This browser couldn't turn reminders on."
+      assert_empty @user.reload.reminders
+    end
+  end
+
   private
     def pick_a_time
       find("#reminders summary", text: "Take your preventive").click

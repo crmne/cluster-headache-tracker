@@ -8,13 +8,14 @@ de:
       push_body: "Tippen Sie hier, um etwas nachzutragen."
       push_title: "Wie war Ihr Tag?"
     elsewhere: "Auf diesem Gerät erscheinen Ihre Erinnerungen noch nicht."
+    failed: "In diesem Browser ließen sich keine Erinnerungen einschalten. Versuchen Sie es noch einmal oder mit einem anderen Browser."
     heading: "Erinnerungen"
-    turned_off: "Aus"
     preventives:
       explanation: "Einmal am Tag, außer Sie haben die Einnahme schon eingetragen. Nur für vorbeugende Mittel mit einem Einnahmeplan unter „Medikamente“."
       label: "Vorbeugung nehmen"
       push_body: "Schon genommen heute?"
       push_title: "Ihre Erinnerung"
+    turned_off: "Aus"
     unsupported: "Dieser Browser kann keine Erinnerungen anzeigen. Fügen Sie die App auf iPhone oder iPad zum Home-Bildschirm hinzu und öffnen Sie sie von dort."
   users:
     reminders:

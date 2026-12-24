@@ -4,7 +4,7 @@ import { Controller } from "@hotwired/stimulus"
 // the server where to send them. iPhones only offer this to a website that was
 // added to the Home Screen.
 export default class extends Controller {
-  static targets = [ "unsupported", "blocked", "elsewhere", "choices" ]
+  static targets = [ "unsupported", "blocked", "failed", "elsewhere", "choices" ]
   static values = { key: String, url: String, active: Boolean }
 
   async connect() {
@@ -38,10 +38,19 @@ export default class extends Controller {
     const allowed = await Notification.requestPermission() === "granted"
     this.blockedTarget.hidden = allowed
 
-    return allowed && this.#save(await this.#subscription() || await this.#newSubscription())
+    return allowed && this.#connectBrowser()
   }
 
-  async #save(subscription) {
+  // Some browsers have notifications but no push service, or have it turned off.
+  async #connectBrowser() {
+    const connected = await this.#save().catch(() => false)
+    this.failedTarget.hidden = connected
+
+    return connected
+  }
+
+  async #save() {
+    const subscription = await this.#subscription() || await this.#newSubscription()
     const { endpoint, keys } = subscription.toJSON()
     const response = await fetch(this.urlValue, {
       method: "POST",

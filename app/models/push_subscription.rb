@@ -23,7 +23,8 @@ class PushSubscription < ApplicationRecord
       public_key.present? && keys[:private_key].present?
     end
 
-    def public_key = keys[:public_key]
+    # Browsers refuse the padding WebPush.generate_key leaves at the end.
+    def public_key = keys[:public_key]&.delete("=")
     def keys = Rails.configuration.x.web_push.presence || {}
 
     def digest(endpoint)

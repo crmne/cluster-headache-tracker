@@ -8,13 +8,14 @@ it:
       push_body: "Tocca per annotare quello che manca."
       push_title: "Com'è andata oggi?"
     elsewhere: "I tuoi promemoria non compaiono ancora su questo dispositivo."
+    failed: "Questo browser non è riuscito ad attivare i promemoria. Riprova o usa un altro browser."
     heading: "Promemoria"
-    turned_off: "Disattivato"
     preventives:
       explanation: "Una volta al giorno, a meno che tu non l'abbia già registrato. Solo per i preventivi con una frequenza in Farmaci."
       label: "Prendi il preventivo"
       push_body: "L'hai già preso oggi?"
       push_title: "Il tuo promemoria"
+    turned_off: "Disattivato"
     unsupported: "Questo browser non può mostrare promemoria. Su iPhone o iPad, aggiungi l'app alla schermata Home e aprila da lì."
   users:
     reminders:
