@@ -1,0 +1,52 @@
+require "application_system_test_case"
+
+class RemindersTest < ApplicationSystemTestCase
+  include WebPushTestHelper
+
+  setup do
+    @user = users(:one)
+    @user.update!(welcome_seen_at: Time.current, last_seen_changelog: ChangelogEntry.current.key)
+    sign_in @user
+  end
+
+  test "picking a time asks the browser first, then saves both" do
+    with_web_push do
+      visit settings_url
+      browser_answers "granted"
+      pick_a_time
+
+      assert_text "Reminder saved."
+      assert_equal "08:00", @user.reminders.sole.time_of_day
+      assert_equal "https://fcm.googleapis.com/fcm/send/test", @user.push_subscriptions.sole.endpoint
+    end
+  end
+
+  test "a browser that blocks notifications gets an explanation and no reminder" do
+    with_web_push do
+      visit settings_url
+      browser_answers "denied"
+      pick_a_time
+
+      assert_text "Your browser is blocking notifications from this site."
+      assert_empty @user.reminders.reload
+    end
+  end
+
+  private
+    def pick_a_time
+      find("#reminders summary", text: "Take your preventive").click
+      within("#reminders") { click_button "8:00 AM" }
+    end
+
+    # Headless Chrome has no push service to subscribe with, so the test stands in for it.
+    def browser_answers(permission)
+      assert_selector "[data-controller=reminders]"
+      execute_script <<~JS, permission, browser_params.stringify_keys
+        const [ permission, browser ] = arguments
+        Notification.requestPermission = async () => permission
+        PushManager.prototype.subscribe = async () => ({
+          toJSON: () => ({ endpoint: "https://fcm.googleapis.com/fcm/send/test", keys: { p256dh: browser.p256dh_key, auth: browser.auth_key } })
+        })
+      JS
+    end
+end

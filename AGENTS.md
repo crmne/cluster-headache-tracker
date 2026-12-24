@@ -142,6 +142,7 @@ Installed apps pick up `public/configurations/*` at their next launch, so a chan
 
 - `AdminNotificationsMailer` sends new-user and new-feedback notifications
 - `SitemapRefreshJob` regenerates the sitemap
+- Reminders (`Reminder`, `User::Reminding`) are off until someone picks a time in Account, and go to the browsers they allowed (`PushSubscription`) through `DeliverRemindersJob`, every 10 minutes, at the person's own hour. They're skipped when there's nothing to remind of, and what shows on the locked phone never mentions headaches, attacks or medications. Only the browsers' own push services are written to; the privacy policy names them. The keys that sign them are `web_push` (`public_key`, `private_key`) in the credentials: without them, as in development, Account doesn't offer reminders. The apps don't show them yet.
 - The app includes the Solid Queue / Solid Cache / Solid Cable stack from modern Rails defaults
 
 ### Security and Privacy
