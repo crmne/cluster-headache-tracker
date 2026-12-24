@@ -3,7 +3,7 @@ it:
     attributes:
       headache_log:
         end_time: Ora di fine
-        intensity: Intensità
+        intensity: "Dolore massimo"
         medication: Farmaci
         notes: Note
         start_time: Ora di inizio
@@ -19,32 +19,12 @@ it:
       missing_file: Seleziona un file CSV da importare.
   headache_logs:
     create:
-      created: Registrazione salvata.
-    delete_confirmation: Vuoi davvero eliminare questa registrazione?
+      created: "Attacco salvato."
+    delete_confirmation: "Eliminare questo attacco?"
     destroy:
-      deleted: Registrazione eliminata.
+      deleted: "Attacco eliminato."
     edit:
-      title: Modifica registrazione
-    form:
-      create: Salva
-      delete: Elimina
-      end_time: Fine
-      intensity: Intensità del dolore
-      notes: Note
-      notes_placeholder: Altre osservazioni o dettagli…
-      now: Ora
-      ongoing: IN CORSO
-      separate_with_commas: Separa più voci con una virgola
-      start_time: Inizio
-      trigger_suggestions:
-        - Sonno
-        - Sconosciuto
-        - Stanchezza
-        - Risveglio
-        - Sdraiato
-      triggers: Fattori scatenanti
-      triggers_placeholder: es. sonno, stanchezza
-      update: Salva
+      title: "Modifica attacco"
     index:
       new: Nuovo
       title: Diario degli attacchi
@@ -52,21 +32,11 @@ it:
       clear_filters: Azzera filtri
       no_matches: Nessun attacco corrisponde ai filtri
     new:
-      title: Nuovo attacco
-    share_link:
-      copied: Copiato!
-      expire: Disattiva link di condivisione
-      expires_in: Scade tra %{time}
-      generate: Crea link di condivisione
-      print: Stampa
-      share: Condividi
-      share_text: Guarda lo storico dei miei attacchi
-      share_title: Il mio diario della cefalea
-      title: Condividi con il medico
+      title: "Registra un attacco passato"
     show:
       delete: Elimina
       edit: Modifica
-      title: Registrazione
+      title: "Attacco"
     table:
       actions: Azioni
       calculating: calcolo…
@@ -83,7 +53,7 @@ it:
       started_at: Iniziato alle %{time}
       triggers: Fattori scatenanti
     update:
-      updated: Registrazione aggiornata.
+      updated: "Attacco salvato."
   js:
     intensity:
       level_1: Lieve pressione all'occhio, appena percettibile.
@@ -112,6 +82,6 @@ it:
         other: "%{count} min"
   share_links:
     create:
-      generated: Link di condivisione creato.
+      generated: "Il tuo link è pronto da condividere."
     destroy:
-      expired: Link di condivisione disattivato.
+      expired: "Il link è disattivato. Nessuno può più aprirlo."

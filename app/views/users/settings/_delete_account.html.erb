@@ -1,0 +1,21 @@
+<%= tag.details id: "delete_account", class: "group panel overflow-hidden", open: @account_deletion_failed, data: { controller: "disclosure" } do %>
+  <summary class="flex min-h-14 cursor-pointer list-none items-center justify-center px-4 text-lg font-semibold text-error-ink [&::-webkit-details-marker]:hidden"><%= t(".title") %></summary>
+  <div class="px-4 pb-4 pt-1">
+    <p class="mb-3"><%= t(".explanation") %></p>
+    <% if @account_deletion_failed %>
+      <div class="alert alert-error mb-3" role="alert">
+        <%= heroicon "x-circle", variant: "mini", class: "size-5" %>
+        <span><%= t(".wrong_password") %></span>
+      </div>
+    <% end %>
+    <%= form_with url: settings_account_path, method: :delete, scope: :user, class: "flex max-w-sm flex-col gap-3",
+          data: { turbo_confirm: t(".confirmation"), bridge_confirm: t(".submit") } do |form| %>
+      <div>
+        <%= form.label :current_password, t("users.settings.show.current_password"), for: "delete_account_current_password", class: "mb-1 block font-semibold" %>
+        <%= form.password_field :current_password, id: "delete_account_current_password", autocomplete: "current-password", required: true,
+              class: "input h-12 w-full text-base", aria: { invalid: @account_deletion_failed.present? } %>
+      </div>
+      <%= form.submit t(".submit"), class: "btn btn-end h-12" %>
+    <% end %>
+  </div>
+<% end %>

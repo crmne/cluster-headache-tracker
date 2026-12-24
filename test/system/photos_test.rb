@@ -13,7 +13,8 @@ class PhotosTest < ApplicationSystemTestCase
     attach_file "headache_log_photos", [ file_fixture("photo.jpg"), file_fixture("photo.heic") ], make_visible: true
     assert_selector "[data-photo-picker-target=previews] img[alt='photo.jpg']"
 
-    click_button "Create Headache log"
+    find(".chip-level", text: "7").click
+    click_button "Save attack"
     wait_until { @user.headache_logs.count == 3 }
 
     visit headache_logs_url
@@ -38,7 +39,7 @@ class PhotosTest < ApplicationSystemTestCase
 
     visit edit_headache_log_url(headache_log)
     attach_file "headache_log_photos", file_fixture("photo.heic"), make_visible: true
-    click_button "Update Headache log"
+    click_button "Save attack"
 
     wait_until { headache_log.reload.photos.count == 2 }
     assert_equal %w[ photo.heic photo.jpg ], headache_log.photos.map { |photo| photo.filename.to_s }.sort

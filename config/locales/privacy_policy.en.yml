@@ -16,7 +16,7 @@ en:
         provided:
           heading: 3.1 What you give us
           account: A username and a password. The username can't be an email address, and shouldn't say who you are. We don't ask for an email address, your name, a phone number or your location. Your password, and your recovery code if you create one, are only stored as one-way hashes.
-          logs: 'Your headache logs: when attacks start and end, their intensity, medications and doses you take, triggers, notes, and barometric pressure if you enter it. This is health data.'
+          logs: 'Your headache logs: when attacks start and end, their intensity, medications and doses you take, which side of the head hurts, triggers, notes, and barometric pressure if you enter it. This is health data.'
           medications: The medications you add, with their doses, units and schedules.
           photos: Photos you choose to attach to a log. Location and other metadata are removed before they're shown.
           feedback: Your answers if you fill in the feedback survey, together with your browser or app version.
@@ -25,7 +25,7 @@ en:
           heading: 3.2 What is collected automatically
           technical: Technical data every device sends with a request, such as your IP address and browser or app version. We use it to deliver pages and to block abuse (for example repeated failed sign-ins).
           analytics: Page views, counted by Plausible Analytics on our own server, without cookies and without storing your IP address. It tells us which pages are used, not who uses them.
-          errors: "Error reports when the server hits a problem, sent to our own error tracker on our server in Germany. A report contains the request that failed: the page address, what was sent with it, your browser or app version, the steps the server took just before, and your account's number. If you were saving a log, it can include health data such as the attack's times, intensity and doses. What you write (medications, triggers and notes), passwords, cookies and IP addresses are left out. Only the maintainer can read error reports."
+          errors: "Error reports when the server hits a problem, sent to our own error tracker on our server in Germany. A report contains the request that failed: the page address, what was sent with it, your browser or app version, the steps the server took just before, and your account's number. If you were saving a log, it can include health data such as the attack's times, intensity and doses. What you write (medications, side of the head, triggers and notes), passwords, cookies and IP addresses are left out. Only the maintainer can read error reports."
       apps:
         heading: 4. The iOS and Android apps
         on_device: The apps keep a short summary of your attack status on your phone (whether an attack is ongoing, when it started, days attack-free and attacks today) to show widgets, shortcuts and, on iPhone, the Live Activity. It never leaves your phone and is removed when you sign out or delete your account. On Android it's left out of device backups.
@@ -57,7 +57,7 @@ en:
         location: Your account, logs and photos are stored on servers in Germany.
         transit: Everything travels encrypted (HTTPS) between your device and our servers.
         photos: Photos are encrypted on disk.
-        encryption: "Your username, what you write about your attacks (medications, triggers and notes), the names and schedule notes of your medications, and your feedback answers are also encrypted in the database, each value separately. This protects them if a copy of the database ever gets out, but not from someone who controls the server, because the keys are kept there too. Attack times, intensities, doses, ratings and pressure readings aren't encrypted this way, so the app can sort and chart them."
+        encryption: "Your username, what you write about your attacks (medications, side of the head, triggers and notes), the names and schedule notes of your medications, and your feedback answers are also encrypted in the database, each value separately. This protects them if a copy of the database ever gets out, but not from someone who controls the server, because the keys are kept there too. Attack times, intensities, doses, ratings and pressure readings aren't encrypted this way, so the app can sort and chart them."
         backups: "Backups are encrypted, and the values encrypted in the database stay encrypted inside them."
         access: Only the maintainer can access the servers. Commands typed in the database console there are recorded, and it shows encrypted data only after a reason is given.
       retention:

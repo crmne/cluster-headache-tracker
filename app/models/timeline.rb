@@ -1,10 +1,16 @@
 # Attacks and the doses taken outside them, newest first and grouped by
-# day. Doses taken during an attack are shown inside it. Paginated with a
-# time cursor so it stays fast however long someone has been tracking.
+# day. Doses taken during an attack are shown inside it. Days without either
+# are there too, run together, so a quiet stretch reads as one. Paginated with
+# a time cursor so it stays fast however long someone has been tracking.
 class Timeline
   PAGE_SIZE = 40
 
-  Day = Data.define(:date, :entries)
+  Day = Data.define(:date, :entries) do
+    def attacks = entries.grep(HeadacheLog)
+    def doses = entries.grep(MedicationDose)
+  end
+
+  QuietDays = Data.define(:from, :to)
 
   attr_reader :user, :before, :limit
 
@@ -14,8 +20,19 @@ class Timeline
     @limit = limit
   end
 
+  # Days with something in them, and the quiet ones in between
+  def stretches
+    [ *([ Day.new(date: Current.today, entries: []) ] if starts_with_today?), *days ].each_with_object([]) do |day, stretches|
+      if stretches.any? && (gap = day.date.tomorrow..stretches.last.date.yesterday).any?
+        stretches << QuietDays.new(from: gap.first, to: gap.last)
+      end
+
+      stretches << day
+    end
+  end
+
   def days
-    entries.group_by { |entry| time_of(entry).to_date }.map { |date, entries| Day.new(date: date, entries: entries) }
+    @days ||= entries.group_by { |entry| time_of(entry).to_date }.map { |date, entries| Day.new(date: date, entries: entries) }
   end
 
   def entries
@@ -29,6 +46,10 @@ class Timeline
   end
 
   private
+    def starts_with_today?
+      before.nil? && days.any? && days.first.date < Current.today
+    end
+
     def headache_logs
       page(user.headache_logs.includes(medication_doses: :medication), :start_time)
     end

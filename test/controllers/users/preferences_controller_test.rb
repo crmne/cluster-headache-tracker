@@ -9,8 +9,9 @@ class Users::PreferencesControllerTest < ActionDispatch::IntegrationTest
   test "settings offer the language and time format preferences" do
     get settings_url
 
-    assert_select "#preferences select[name='user[locale]'] option", count: 5
-    assert_select "#preferences input[type=radio][name='user[time_format]']", count: 3
+    assert_select "#preferences input[type=hidden][name='user[locale]']", count: 5
+    assert_select "#preferences input[type=hidden][name='user[time_format]']", count: 3
+    assert_select "#preferences button[aria-pressed=true]", text: "Automatic", count: 2
   end
 
   test "saves the language and time format" do

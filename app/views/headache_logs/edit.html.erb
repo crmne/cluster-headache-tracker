@@ -1,7 +1,6 @@
-<%# app/views/headache_logs/edit.html.erb %>
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
 
-<%= render 'shared/back', back_path: headache_logs_path %>
+<%= render "shared/back", back_path: headache_log_path(@headache_log) %>
 
-<%= render 'form', headache_log: @headache_log, hide_ongoing_badge: true %>
+<%= render "form", headache_log: @headache_log %>

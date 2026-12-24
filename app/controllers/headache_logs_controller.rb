@@ -61,7 +61,7 @@ class HeadacheLogsController < ApplicationController
     end
 
     def headache_log_params
-      params.expect(headache_log: [ :start_time, :end_time, :intensity, :notes, :triggers, :barometric_pressure, photos: [],
+      params.expect(headache_log: [ :start_time, :end_time, :intensity, :notes, :triggers, :side, :barometric_pressure, trigger_list: [], photos: [],
         medication_doses_attributes: [ [ :id, :medication_id, :medication_name, :medication_kind, :taken_at, :amount, :unit,
           :duration_minutes, :effectiveness, :minutes_to_relief, :_destroy ] ] ])
     end

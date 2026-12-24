@@ -86,7 +86,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
       post share_link_url
     end
     assert_redirected_to share_link_url
-    assert_equal "Share link generated successfully.", flash[:notice]
+    assert_equal "Your link is ready to share.", flash[:notice]
   end
 
   test "should expire share link" do
@@ -96,7 +96,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
       delete share_link_url
     end
     assert_redirected_to share_link_url
-    assert_equal "Share link has been expired.", flash[:notice]
+    assert_equal "The link is off. Nobody can open it anymore.", flash[:notice]
   end
 
   test "should create a log with barometric pressure" do
@@ -199,7 +199,8 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
       intensity: 9,
       medication: "Oxygen, Verapamil",
       triggers: "Alcohol",
-      barometric_pressure: 1002.4
+      barometric_pressure: 1002.4,
+      side: "right"
     )
 
     get headache_log_export_url(format: :csv)

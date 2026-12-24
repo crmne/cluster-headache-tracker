@@ -1,177 +1,74 @@
-<div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200">
-  <div class="card-body p-3 sm:p-4">
-    <%= form_with(model: headache_log, class: "space-y-4", id: "headache_log", data: ({
-          controller: "bridge--form",
-          action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd"
-        } if native_form_controls?)) do |form| %>
-      <% if headache_log.errors.any? %>
-        <div class="alert alert-error">
-          <%= heroicon "x-circle", variant: "mini", class: "w-5 h-5" %>
-          <ul class="list-disc list-inside">
-            <% headache_log.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
+<%# locals: (headache_log:) %>
+<%= form_with model: headache_log, class: "mx-auto flex max-w-2xl flex-col gap-4", id: "headache_log", data: ({
+      controller: "bridge--form",
+      action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd"
+    } if native_form_controls?) do |form| %>
+  <%= render "shared/errors", record: headache_log %>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="bg-base-200/50 rounded-lg p-3" data-controller="time"
-             data-time-set-now-on-connect-value="<%= headache_log.new_record? %>">
-          <h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
-            <%= heroicon "clock", variant: "mini", class: "w-4 h-4" %>
-            <%= t(".start_time") %>
-          </h3>
-          <div class="join w-full">
-            <%= form.datetime_local_field :start_time,
-                  class: "input input-bordered input-sm join-item flex-1",
-                  required: true,
-                  data: {
-                    time_target: "field",
-                    action: "change->time#timeChanged input->time#timeChanged"
-                  } %>
-            <button type="button" class="btn btn-sm join-item" data-action="time#setNow">
-              <%= t(".now") %>
-            </button>
-          </div>
-          <p class="text-xs text-base-content/60 mt-1 min-h-4" data-time-target="readout" aria-live="polite"></p>
-        </div>
-
-        <div class="bg-base-200/50 rounded-lg p-3" data-controller="time">
-          <h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
-            <%= heroicon "clock", variant: "mini", class: "w-4 h-4" %>
-            <%= t(".end_time") %>
-          </h3>
-          <div class="join w-full">
-            <%= form.datetime_local_field :end_time,
-                  class: "input input-bordered input-sm join-item flex-1",
-                  data: {
-                    time_target: "field",
-                    action: "change->time#timeChanged input->time#timeChanged"
-                  } %>
-            <button type="button" class="btn btn-sm join-item" data-action="time#setNow">
-              <%= t(".now") %>
-            </button>
-          </div>
-          <p class="text-xs text-base-content/60 mt-1 min-h-4" data-time-target="readout" aria-live="polite"></p>
-          <% unless local_assigns[:hide_ongoing_badge] %>
-            <span class="badge badge-warning badge-xs mt-2" data-time-target="ongoingBadge">
-              <%= t(".ongoing") %>
-            </span>
-          <% end %>
-        </div>
+  <div class="panel grid grid-cols-1 gap-4 p-4 sm:grid-cols-2" data-controller="attack-times" data-action="change->attack-times#check click->attack-times#check">
+    <div data-controller="time" data-time-set-now-on-connect-value="<%= headache_log.new_record? && headache_log.errors.none? %>">
+      <%= form.label :start_time, t(".started"), class: "mb-1 block font-semibold" %>
+      <div class="flex gap-2">
+        <%= form.datetime_local_field :start_time, include_seconds: false, required: true, class: "input h-12 min-w-0 grow text-base",
+              data: { time_target: "field", attack_times_target: "start", action: "change->time#timeChanged input->time#timeChanged" } %>
+        <button type="button" class="btn btn-outlined h-12" data-action="time#setNow"><%= t(".now") %></button>
       </div>
+      <p class="mt-1 min-h-5 text-sm text-base-content/70" data-time-target="readout" aria-live="polite"></p>
+    </div>
 
-      <div class="bg-base-200/50 rounded-lg p-3" data-controller="intensity">
-        <h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
-          <%= heroicon "fire", variant: "mini", class: "w-4 h-4" %>
-          <%= t(".intensity") %>
-        </h3>
-
-        <div class="flex items-center gap-3">
-          <%= form.range_field :intensity,
-                in: 1..10,
-                class: "range range-sm flex-1",
-                value: form.object.intensity || 5,
-                data: {
-                  intensity_target: "slider",
-                  action: "input->intensity#slide"
-                } %>
-          <div class="relative">
-            <div class="radial-progress shadow-sm"
-                style="--size:2.5rem;"
-                data-intensity-target="badge">
-              <span class="text-base font-bold"
-                    data-intensity-target="value">
-                <%= form.object.intensity || 5 %>
-              </span>
-            </div>
-            <div class="absolute -inset-1 rounded-full opacity-30 blur-sm"
-                 data-intensity-target="glow"></div>
-          </div>
-        </div>
-
-        <div class="mt-2 text-xs text-base-content/60" data-intensity-target="preview"></div>
+    <div data-controller="time">
+      <%= form.label :end_time, t(".ended"), class: "mb-1 block font-semibold" %>
+      <div class="flex gap-2">
+        <%= form.datetime_local_field :end_time, include_seconds: false, class: "input h-12 min-w-0 grow text-base",
+              aria: { describedby: "end_time_hint" },
+              data: { time_target: "field", attack_times_target: "end", action: "change->time#timeChanged input->time#timeChanged" } %>
+        <button type="button" class="btn btn-outlined h-12" data-action="time#setNow"><%= t(".now") %></button>
       </div>
-
-      <%= render "headache_logs/medication_picker", form: form, headache_log: headache_log %>
-
-      <div class="bg-secondary/5 rounded-lg p-3">
-        <h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
-          <%= heroicon "bolt", variant: "mini", class: "w-4 h-4 text-secondary" %>
-          <%= t(".triggers") %>
-        </h3>
-        <span class="text-xs text-base-content/60 mb-2 block"><%= t(".separate_with_commas") %></span>
-        <%= form.text_field :triggers,
-          class: "input input-bordered input-sm w-full",
-          placeholder: t(".triggers_placeholder"),
-          list: "common-triggers" %>
-
-        <datalist id="common-triggers">
-          <% t(".trigger_suggestions").each do |trigger| %>
-            <option value="<%= trigger %>">
-          <% end %>
-        </datalist>
-      </div>
-
-      <div class="bg-info/5 rounded-lg p-3">
-        <h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
-          <%= heroicon "cloud", variant: "mini", class: "w-4 h-4 text-info" %>
-          <%= form.label :barometric_pressure, t("barometric_pressure.form.label") %>
-        </h3>
-        <span class="text-xs text-base-content/60 mb-2 block"><%= t("barometric_pressure.form.hint") %></span>
-        <label class="input input-bordered input-sm w-full flex items-center gap-2">
-          <%= form.number_field :barometric_pressure,
-                class: "grow",
-                min: HeadacheLog::BAROMETRIC_PRESSURE_RANGE.min,
-                max: HeadacheLog::BAROMETRIC_PRESSURE_RANGE.max,
-                step: 0.1,
-                inputmode: "decimal",
-                placeholder: t("barometric_pressure.form.placeholder") %>
-          <span class="text-base-content/60"><%= t("barometric_pressure.unit") %></span>
-        </label>
-      </div>
-
-      <%# Notes Field %>
-      <div class="bg-base-200 rounded-lg p-3">
-        <h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
-          <%= heroicon "document-text", variant: "mini", class: "w-4 h-4 text-base-content/60" %>
-          <%= t(".notes") %>
-        </h3>
-        <%= form.text_area :notes,
-              class: "textarea textarea-bordered textarea-sm h-20 w-full",
-              placeholder: t(".notes_placeholder") %>
-      </div>
-
-      <%= render "headache_logs/photo_fields", form: form, headache_log: headache_log %>
-
-      <%# Submit Button %>
-      <div class="form-control mt-4">
-        <%= form.submit class: "btn btn-primary w-full",
-              data: { bridge__form_target: "submit", bridge_title: headache_log.new_record? ? t(".create") : t(".update") } %>
-      </div>
-
-      <% if native_form_controls? && !bridge_component_supported?("form") %>
-        <% content_for :hotwire_button do %>
-          <div class="flex items-center gap-4"
-               data-controller="bridge--button"
-               data-bridge-title="<%= headache_log.new_record? ? t(".create") : t(".update") %>">
-            <%= form.submit headache_log.new_record? ? t(".create") : t(".update"), class: "btn", form: form.object_name %>
-          </div>
-        <% end %>
-      <% end %>
-    <% end %>
-
-    <% if headache_log.persisted? %>
-      <div class="form-control mt-2">
-        <%= button_to headache_log_path(headache_log),
-          method: :delete,
-          class: "btn btn-outline btn-error w-full",
-          data: { turbo_confirm: t("headache_logs.delete_confirmation") } do %>
-          <%= heroicon "trash", variant: "mini", class: "w-3 h-3" %>
-          <%= t(".delete") %>
-        <% end %>
-      </div>
-    <% end %>
+      <p class="mt-1 text-sm text-base-content/70 empty:hidden" data-time-target="readout" aria-live="polite"></p>
+      <p id="end_time_hint" class="mt-1 text-sm text-base-content/70"><%= t(".still_going") %></p>
+    </div>
   </div>
-</div>
+
+  <fieldset class="panel p-4" data-controller="intensity">
+    <legend class="contents text-lg font-bold"><%= t(".worst_pain") %></legend>
+    <div class="mt-3 grid grid-cols-5 gap-2">
+      <% (1..10).each do |level| %>
+        <label class="chip chip-level">
+          <%= form.radio_button :intensity, level, class: "sr-only", required: true, data: { intensity_target: "level", action: "intensity#describe" } %>
+          <%= level %>
+        </label>
+      <% end %>
+    </div>
+    <p class="mt-3 min-h-12 text-base-content/70" data-intensity-target="description" aria-live="polite"></p>
+  </fieldset>
+
+  <%= render "headache_logs/medication_picker", form: form, headache_log: headache_log %>
+  <%= render "headache_logs/side_field", form: form %>
+  <%= render "headache_logs/trigger_field", form: form, heading: t(".triggers") %>
+
+  <div class="panel p-4">
+    <%= form.label :notes, t(".notes"), class: "mb-2 block text-lg font-bold" %>
+    <%= form.text_area :notes, rows: 3, class: "textarea w-full text-base", placeholder: t(".notes_placeholder") %>
+  </div>
+
+  <%= render "headache_logs/photo_fields", form: form, headache_log: headache_log %>
+  <%= render "headache_logs/pressure_field", form: form, headache_log: headache_log %>
+
+  <%= form.submit t(".save_attack"), class: "btn btn-primary h-14 text-lg", data: { bridge__form_target: "submit", bridge_title: t(".save") } %>
+
+  <% if native_form_controls? && !bridge_component_supported?("form") %>
+    <% content_for :hotwire_button do %>
+      <div class="flex items-center gap-4" data-controller="bridge--button" data-bridge-title="<%= t(".save") %>">
+        <%= form.submit t(".save"), class: "btn", form: "headache_log" %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if headache_log.persisted? %>
+  <%= button_to headache_log_path(headache_log), method: :delete, form_class: "mx-auto mt-4 max-w-2xl",
+        class: "btn btn-outline btn-error h-14 w-full text-lg", data: { turbo_confirm: t("headache_logs.delete_confirmation") } do %>
+    <%= heroicon "trash", class: "size-5" %>
+    <%= t(".delete") %>
+  <% end %>
+<% end %>

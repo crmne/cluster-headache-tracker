@@ -1,0 +1,7 @@
+<%# locals: (name:, choices:, current:) %>
+<div class="flex flex-wrap gap-2">
+  <% choices.each do |value, label| %>
+    <%= button_to label, settings_preferences_path, method: :patch, params: { user: { name => value } }, form_class: "contents",
+          class: "chip", aria: { pressed: current.to_s == value } %>
+  <% end %>
+</div>

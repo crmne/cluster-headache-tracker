@@ -26,6 +26,10 @@ module ChartsHelper
     charts.by_length.map { |length, count| chart_bar count, label: t("charts.lengths.#{length}") }
   end
 
+  def side_tallies(charts)
+    charts.sides.map { |side, count| HeadacheLog::Charts::Tally.new(name: t("headache_logs.side_field.#{side}"), count: count) }
+  end
+
   def pressure_bars(charts)
     bands = charts.by_pressure
     label_every = bands.size.fdiv(MOST_LABELS).ceil

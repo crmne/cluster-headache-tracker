@@ -1,0 +1,153 @@
+it:
+  activerecord:
+    attributes:
+      headache_log:
+        side: "Lato"
+  date:
+    formats:
+      weekday_and_day: "%A %-d %B"
+  headache_logs:
+    form:
+      delete: "Elimina attacco"
+      ended: "Fine"
+      notes: "Note"
+      notes_placeholder: "Qualsiasi altra cosa da ricordare"
+      now: "Adesso"
+      save: "Salva"
+      save_attack: "Salva attacco"
+      started: "Inizio"
+      still_going: "Lascialo vuoto se è ancora in corso."
+      triggers: "Fattori scatenanti"
+      worst_pain: "Dolore massimo"
+    show:
+      sides:
+        both: "entrambi i lati"
+        left: "lato sinistro"
+        right: "lato destro"
+    side_field:
+      both: "Entrambi"
+      left: "Sinistro"
+      question: "Quale lato?"
+      right: "Destro"
+    trigger_field:
+      something_else: "Altro"
+      usual: [ "Alcol", "Sonno", "Odori forti", "Caldo" ]
+  medication_doses:
+    fields:
+      amount: "Quantità"
+      duration_minutes: "Durata (minuti)"
+      flow_rate: "Flusso (L/min)"
+      minutes_to_relief: "Minuti fino al sollievo"
+      now: "Adesso"
+      save: "Salva"
+      taken_at: "Assunto alle"
+    form:
+      an_hour_ago: "Un'ora fa"
+      did_it_help: "Ha aiutato?"
+      later: "Puoi rispondere più tardi."
+      save_dose: "Salva assunzione"
+      what: "Cosa hai preso?"
+      when: "Quando"
+    new:
+      title: "Registra un'assunzione"
+    picker:
+      another: "Altro"
+      title: "Preso"
+  pdf_reports:
+    sides:
+      both: "entrambi %{count}"
+      heading: "Lato della testa"
+      left: "sinistro %{count}"
+      right: "destro %{count}"
+      short:
+        both: "entrambi"
+        left: "sinistro"
+        right: "destro"
+  share_links:
+    show:
+      copied: "Copiato"
+      coverage: "%{from} – %{to}, %{attacks}"
+      create_link: "Crea un link"
+      custom_dates: "Altre date"
+      from: "Dal"
+      link: "Link"
+      link_explanation: "Mostra tutto quello che hai registrato e resta aggiornato, qualunque siano le date scelte sopra. Scade dopo 30 giorni e puoi disattivarlo in qualsiasi momento. Le foto non sono mai incluse."
+      pdf_explanation: "Da inviare o portare con te"
+      periods:
+        last_3_months: "Ultimi 3 mesi"
+        this_cycle: "Questo ciclo"
+        this_year: "Quest'anno"
+      print: "Stampa"
+      report: "Referto"
+      share: "Condividi"
+      share_text: "I miei attacchi di cefalea a grappolo e i grafici"
+      share_title: "I miei attacchi"
+      stops_in: "Scade tra %{time}"
+      title: "Condividi con il medico"
+      to: "Al"
+      turn_off: "Disattiva"
+      use_dates: "Usa queste date"
+      what_to_include: "Cosa includere"
+  timelines:
+    attack:
+      doses_during:
+        one: "1 assunzione durante questo attacco"
+        other: "%{count} assunzioni durante questo attacco"
+    show:
+      days: "%{from} – %{to}"
+      earlier: "Precedenti"
+      empty: "Ancora nessuna registrazione. Attacchi e assunzioni appariranno qui."
+      no_attack: "Nessun attacco registrato"
+      no_attack_so_far: "Nessun attacco registrato finora"
+      title: "Cronologia"
+      today: "Oggi"
+      yesterday: "Ieri"
+  users:
+    settings:
+      delete_account:
+        confirmation: "Eliminare l'account e tutti i tuoi dati? Non si può annullare."
+        explanation: "Cancella subito il tuo account e tutto ciò che contiene: registrazioni, foto, farmaci, assunzioni, link di condivisione e feedback. Non si può annullare, quindi se vuoi conservare le registrazioni esportale prima dal sito."
+        submit: "Elimina account"
+        title: "Elimina account"
+        wrong_password: "La password non è corretta, quindi non è stato cancellato nulla."
+      import:
+        choose: "Scegli un file CSV"
+        columns: "Va bene qualsiasi file CSV con queste colonne:"
+        import: "Importa"
+        other_files: "Importi da qualcos'altro?"
+        our_files: "Funzionano anche i file esportati da qui. Importa prima gli attacchi, poi le assunzioni."
+      password:
+        at_least: "Almeno %{count} caratteri"
+        new_password: "Nuova password"
+        repeat_password: "Ripeti la nuova password"
+        save: "Salva password"
+      show:
+        about: "Informazioni"
+        automatic: "Automatico"
+        automatic_language: "Automatico usa la lingua del tuo telefono o browser."
+        automatic_time: "Automatico segue la lingua."
+        contact: "Contattaci"
+        create_one: "Creane uno"
+        current_password: "Password attuale"
+        display: "Aspetto"
+        export_attacks: "Esporta attacchi"
+        export_doses: "Esporta assunzioni"
+        help: "Aiuto e domande"
+        import: "Importa"
+        imprint: "Note legali"
+        language: "Lingua"
+        password: "Password"
+        privacy_policy: "Informativa sulla privacy"
+        recovery_code: "Codice di recupero"
+        recovery_code_created: "Creato"
+        sign_out: "Esci"
+        time: "Orario"
+        title: "Account"
+        twelve_hour: "12 ore"
+        twenty_four_hour: "24 ore"
+        username: "Nome utente"
+        you: "Tu"
+        your_data: "I tuoi dati"
+      username:
+        new_username: "Nuovo nome utente"
+        save: "Salva nome utente"

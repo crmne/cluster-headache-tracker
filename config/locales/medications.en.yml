@@ -129,30 +129,12 @@ en:
     effectiveness:
       helped: "Helped"
       no_effect: "No effect"
-      made_worse: "Made worse"
+      made_worse: "Made it worse"
       unrated: "Not rated"
-    units:
-      minutes: "min"
     picker:
-      title: "Medication"
-      hint: "Tap to add a dose taken now"
-      new_medication: "New"
       add_new: "Add"
       remove: "Remove %{name}"
       previously_recorded: "Previously recorded: %{medication}"
-    fields:
-      medication: "Medication"
-      taken_at: "Taken at"
-      now: "Now"
-      amount: "Dose"
-      flow_rate: "Flow rate (L/min)"
-      amount_or_flow_rate: "Dose or flow rate"
-      duration_minutes: "Duration (minutes)"
-      oxygen_hint: "For oxygen, enter the flow rate in L/min and how long you breathed it."
-      effectiveness: "How did it work?"
-      minutes_to_relief: "Minutes until relief"
-      relief_placeholder: "Relief after"
-      save: "Save"
     quick:
       took_it: "Took it"
       took_it_aria: "Log a dose of %{name} taken now"
@@ -167,18 +149,11 @@ en:
         other: "%{count} min"
       thanks: "Thanks, saved."
       later: "Later"
-    new:
-      title: "Log Dose"
-      one_tap: "Tap what you took. It's logged at the current time."
-      details: "Different time or dose?"
     edit:
       title: "Edit %{name} dose"
     destroy:
       button: "Delete dose"
       confirm: "Delete this dose?"
-    export:
-      button: "Export medication doses"
-      import_hint: "To restore medication doses with their ratings, import the headache logs first, then the medication doses file."
     notices:
       created: "%{name} dose logged."
       updated: "%{name} dose updated."
@@ -187,15 +162,3 @@ en:
         one: "Successfully imported 1 medication dose."
         other: "Successfully imported %{count} medication doses."
 
-  timelines:
-    show:
-      title: "Timeline"
-      empty: "Nothing logged yet. Attacks and medication doses will appear here."
-      earlier: "Earlier"
-    attack:
-      title: "Attack · %{intensity}/10"
-      range: "%{from} – %{to}"
-      ongoing_since: "Ongoing since %{from}"
-      doses_during:
-        one: "1 dose during this attack"
-        other: "%{count} doses during this attack"

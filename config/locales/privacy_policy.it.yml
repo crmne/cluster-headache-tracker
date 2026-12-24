@@ -16,7 +16,7 @@ it:
         provided:
           heading: 3.1 Dati che ci fornisci
           account: Un nome utente e una password. Il nome utente non può essere un indirizzo email e non dovrebbe dire chi sei. Non chiediamo email, nome, numero di telefono né posizione. La tua password e il tuo codice di recupero, se ne crei uno, vengono conservati solo come hash non reversibili.
-          logs: 'Le tue registrazioni: inizio e fine degli attacchi, intensità, farmaci e dosi assunti, fattori scatenanti, note e, se la inserisci, la pressione atmosferica. Sono dati sanitari.'
+          logs: 'Le tue registrazioni: inizio e fine degli attacchi, intensità, farmaci e dosi assunti, il lato della testa colpito, fattori scatenanti, note e, se la inserisci, la pressione atmosferica. Sono dati sanitari.'
           medications: I farmaci che aggiungi, con dosi, unità e schemi di assunzione.
           photos: Le foto che scegli di allegare a una registrazione. La posizione e gli altri metadati vengono rimossi prima della visualizzazione.
           feedback: Le tue risposte se compili il questionario di feedback, insieme alla versione del tuo browser o della tua app.
@@ -25,7 +25,7 @@ it:
           heading: 3.2 Dati raccolti automaticamente
           technical: I dati tecnici che ogni dispositivo invia con una richiesta, come l'indirizzo IP e la versione del browser o dell'app. Li usiamo per mostrare le pagine e bloccare gli abusi (per esempio accessi falliti ripetuti).
           analytics: Le visualizzazioni delle pagine, contate da Plausible Analytics sul nostro server, senza cookie e senza conservare il tuo indirizzo IP. Ci dicono quali pagine vengono usate, non chi le usa.
-          errors: "Segnalazioni di errore quando il server incontra un problema, inviate al nostro sistema di monitoraggio degli errori sul nostro server in Germania. Una segnalazione contiene la richiesta non riuscita: l'indirizzo della pagina, ciò che è stato inviato con essa, la versione del browser o dell'app, i passi compiuti dal server subito prima, e il numero del tuo account. Se stavi salvando una registrazione, può includere dati sanitari come orari, intensità e dosi dell'attacco. Ciò che scrivi tu (farmaci, fattori scatenanti e note), le password, i cookie e gli indirizzi IP vengono esclusi. Solo il gestore può leggere le segnalazioni di errore."
+          errors: "Segnalazioni di errore quando il server incontra un problema, inviate al nostro sistema di monitoraggio degli errori sul nostro server in Germania. Una segnalazione contiene la richiesta non riuscita: l'indirizzo della pagina, ciò che è stato inviato con essa, la versione del browser o dell'app, i passi compiuti dal server subito prima, e il numero del tuo account. Se stavi salvando una registrazione, può includere dati sanitari come orari, intensità e dosi dell'attacco. Ciò che scrivi tu (farmaci, lato della testa, fattori scatenanti e note), le password, i cookie e gli indirizzi IP vengono esclusi. Solo il gestore può leggere le segnalazioni di errore."
       apps:
         heading: 4. Le app per iOS e Android
         on_device: Le app conservano sul telefono un breve riepilogo dello stato dei tuoi attacchi (se è in corso un attacco, quando è iniziato, i giorni senza attacchi e gli attacchi di oggi) per mostrare widget, scorciatoie e, su iPhone, l'attività in tempo reale. Non lascia mai il telefono e viene rimosso quando esci o cancelli l'account. Su Android è escluso dai backup del dispositivo.
@@ -57,7 +57,7 @@ it:
         location: Il tuo account, le registrazioni e le foto sono conservati su server in Germania.
         transit: Tutto viaggia cifrato (HTTPS) tra il tuo dispositivo e i nostri server.
         photos: Le foto sono cifrate sul disco.
-        encryption: "Il tuo nome utente, quello che scrivi sui tuoi attacchi (farmaci, fattori scatenanti e note), i nomi e le note di assunzione dei tuoi farmaci e le tue risposte al questionario di feedback sono anche cifrati nel database, ogni valore separatamente. Questo li protegge se una copia del database dovesse mai finire all'esterno, ma non da chi controlla il server, perché anche le chiavi sono conservate lì. Orari, intensità, dosi, valutazioni e pressione atmosferica degli attacchi non sono cifrati in questo modo, così l'app può ordinarli e mostrarli nei grafici."
+        encryption: "Il tuo nome utente, quello che scrivi sui tuoi attacchi (farmaci, lato della testa, fattori scatenanti e note), i nomi e le note di assunzione dei tuoi farmaci e le tue risposte al questionario di feedback sono anche cifrati nel database, ogni valore separatamente. Questo li protegge se una copia del database dovesse mai finire all'esterno, ma non da chi controlla il server, perché anche le chiavi sono conservate lì. Orari, intensità, dosi, valutazioni e pressione atmosferica degli attacchi non sono cifrati in questo modo, così l'app può ordinarli e mostrarli nei grafici."
         backups: "I backup sono cifrati, e i valori cifrati nel database restano cifrati al loro interno."
         access: Solo il gestore ha accesso ai server. I comandi digitati nella console del database vengono registrati, e la console mostra i dati cifrati solo dopo che è stato indicato un motivo.
       retention:

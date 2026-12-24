@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { formatDate, formatTime } from "i18n"
 
 export default class extends Controller {
-  static targets = ["field", "ongoingBadge", "readout"]
+  static targets = ["field", "readout"]
   static values = { setNowOnConnect: Boolean }
 
   connect() {
@@ -10,21 +10,17 @@ export default class extends Controller {
       this.setNow();
     }
 
-    // Show/hide ongoing badge based on initial end time value
-    if (this.hasOngoingBadgeTarget) {
-      this.toggleOngoingBadge(this.fieldTarget.value)
-    }
-
     this.updateReadout(this.fieldTarget.value)
   }
 
+  // "Now", or "An hour ago" with minutes to go back
   setNow(event) {
     if (event) {
       event.preventDefault();
     }
 
-    // Get current date in local timezone
-    const now = new Date();
+    const minutesAgo = event?.params?.minutesAgo || 0
+    const now = new Date(Date.now() - minutesAgo * 60_000);
 
     // Format date to local ISO string
     const year = now.getFullYear();
@@ -37,25 +33,12 @@ export default class extends Controller {
     const formattedDate = `${year}-${month}-${day}T${hours}:${minutes}`;
     this.fieldTarget.value = formattedDate;
 
-    // Update ongoing badge if this is the end time field
-    if (this.hasOngoingBadgeTarget) {
-      this.toggleOngoingBadge(formattedDate)
-    }
-
     this.updateReadout(formattedDate)
   }
 
   // Called when the time changes
   timeChanged(event) {
-    if (this.hasOngoingBadgeTarget) {
-      this.toggleOngoingBadge(event.target.value)
-    }
-
     this.updateReadout(event.target.value)
-  }
-
-  toggleOngoingBadge(value) {
-    this.ongoingBadgeTarget.classList.toggle('hidden', value !== '')
   }
 
   // Shows the chosen time in the user's language and 12h/24h preference,

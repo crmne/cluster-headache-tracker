@@ -131,28 +131,10 @@ de:
       no_effect: "Keine Wirkung"
       made_worse: "Verschlechtert"
       unrated: "Nicht bewertet"
-    units:
-      minutes: "Min."
     picker:
-      title: "Medikation"
-      hint: "Tippen, um eine Einnahme von jetzt hinzuzufügen"
-      new_medication: "Neu"
       add_new: "Hinzufügen"
       remove: "%{name} entfernen"
       previously_recorded: "Bisher erfasst: %{medication}"
-    fields:
-      medication: "Medikament"
-      taken_at: "Eingenommen um"
-      now: "Jetzt"
-      amount: "Dosis"
-      flow_rate: "Flussrate (L/min)"
-      amount_or_flow_rate: "Dosis oder Flussrate"
-      duration_minutes: "Dauer (Minuten)"
-      oxygen_hint: "Bei Sauerstoff die Flussrate in L/min und die Dauer der Inhalation eintragen."
-      effectiveness: "Wie hat es gewirkt?"
-      minutes_to_relief: "Minuten bis zur Linderung"
-      relief_placeholder: "Linderung nach"
-      save: "Speichern"
     quick:
       took_it: "Eingenommen"
       took_it_aria: "Einnahme von %{name} jetzt erfassen"
@@ -167,18 +149,11 @@ de:
         other: "%{count} Min."
       thanks: "Danke, gespeichert."
       later: "Später"
-    new:
-      title: "Einnahme erfassen"
-      one_tap: "Tippen Sie auf das, was Sie genommen haben. Es wird mit der aktuellen Uhrzeit erfasst."
-      details: "Andere Uhrzeit oder Dosis?"
     edit:
       title: "Einnahme von %{name} bearbeiten"
     destroy:
       button: "Einnahme löschen"
       confirm: "Diese Einnahme löschen?"
-    export:
-      button: "Medikamenten-Einnahmen exportieren"
-      import_hint: "Um Einnahmen samt Bewertungen wiederherzustellen, zuerst die Kopfschmerz-Einträge und danach die Datei mit den Einnahmen importieren."
     notices:
       created: "Einnahme von %{name} erfasst."
       updated: "Einnahme von %{name} aktualisiert."
@@ -187,15 +162,3 @@ de:
         one: "1 Einnahme erfolgreich importiert."
         other: "%{count} Einnahmen erfolgreich importiert."
 
-  timelines:
-    show:
-      title: "Verlauf"
-      empty: "Noch nichts erfasst. Attacken und Einnahmen erscheinen hier."
-      earlier: "Früher"
-    attack:
-      title: "Attacke · %{intensity}/10"
-      range: "%{from} – %{to}"
-      ongoing_since: "Andauernd seit %{from}"
-      doses_during:
-        one: "1 Einnahme während dieser Attacke"
-        other: "%{count} Einnahmen während dieser Attacke"

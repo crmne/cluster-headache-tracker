@@ -1,0 +1,9 @@
+<%# locals: (form:) %>
+<fieldset class="panel p-4">
+  <legend class="contents text-lg font-bold"><%= t(".question") %></legend>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <% { "left" => t(".left"), "right" => t(".right"), "both" => t(".both") }.each do |side, label| %>
+      <label class="chip"><%= form.radio_button :side, side, class: "sr-only" %><%= label %></label>
+    <% end %>
+  </div>
+</fieldset>

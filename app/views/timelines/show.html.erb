@@ -1,53 +1,43 @@
-<% content_for :title, t("timelines.show.title") %>
-<% content_for :navbar, t("timelines.show.title") %>
-<% content_for :web_button do %>
-  <%= link_to new_medication_dose_path, class: "btn btn-primary" do %>
-    <%= t("medications.navigation.log_dose") %>
-    <%= heroicon "plus", variant: "mini", class: "w-4 h-4" %>
-  <% end %>
-<% end %>
+<% content_for :title, t(".title") %>
+<% content_for :navbar, t("layout.bottom_navbar.logs") %>
 <% content_for :hotwire_button do %>
-  <%= link_to new_medication_dose_path, class: "btn btn-primary",
-      data: { controller: "bridge--button", bridge_title: t("medications.navigation.log_dose") } do %>
-    <%= t("medications.navigation.log_dose") %>
-  <% end %>
+  <%= link_to t("medications.navigation.log_dose"), new_medication_dose_path, class: "btn btn-primary",
+        data: { controller: "bridge--button", bridge_title: t("medications.navigation.log_dose") } %>
 <% end %>
 
-<div class="mb-4 flex flex-col gap-4">
+<div class="mb-6 flex flex-col gap-4">
   <%= render "headache_logs/toolbar" %>
 </div>
 
 <% if @timeline.entries.any? %>
-  <ol class="space-y-6" id="timeline">
-    <% @timeline.days.each do |day| %>
-      <li>
-        <h2 class="text-sm font-semibold text-base-content/70 mb-2 sticky top-16 z-10 bg-base-200/90 backdrop-blur py-1">
-          <%= l(day.date, format: :timeline_day) %>
-        </h2>
-        <ol class="border-l-2 border-base-300 ml-2 space-y-3">
-          <% day.entries.each do |entry| %>
-            <li class="relative pl-5">
-              <% if entry.is_a?(HeadacheLog) %>
-                <%= render "timelines/attack", headache_log: entry %>
-              <% else %>
-                <%= render "timelines/dose", dose: entry %>
-              <% end %>
-            </li>
+  <ol id="timeline" class="flex flex-col gap-6">
+    <% @timeline.stretches.each do |stretch| %>
+      <% if stretch.is_a?(Timeline::QuietDays) %>
+        <li class="px-1 text-base-content/70">
+          <h2 class="font-bold text-base-content"><%= quiet_days_label(stretch) %></h2>
+          <p><%= t(".no_attack") %></p>
+        </li>
+      <% else %>
+        <li>
+          <h2 class="mb-2 px-1 font-bold"><%= timeline_day_label(stretch.date) %></h2>
+          <% if stretch.attacks.none? %>
+            <p class="px-1 text-base-content/70"><%= stretch.date == Current.today ? t(".no_attack_so_far") : t(".no_attack") %></p>
           <% end %>
-        </ol>
-      </li>
+          <ol class="flex flex-col gap-2">
+            <% stretch.entries.each do |entry| %>
+              <li><%= entry.is_a?(HeadacheLog) ? render("timelines/attack", headache_log: entry) : render("timelines/dose", dose: entry) %></li>
+            <% end %>
+          </ol>
+        </li>
+      <% end %>
     <% end %>
   </ol>
 
   <% if @timeline.next_before %>
-    <div class="text-center mt-6">
-      <%= link_to t("timelines.show.earlier"), timeline_path(before: @timeline.next_before), class: "btn btn-outline" %>
+    <div class="mt-6 text-center">
+      <%= link_to t(".earlier"), timeline_path(before: @timeline.next_before), class: "btn btn-outlined h-12" %>
     </div>
   <% end %>
 <% else %>
-  <div class="card bg-base-100 shadow-md">
-    <div class="card-body items-center text-center">
-      <p class="text-base-content/70"><%= t("timelines.show.empty") %></p>
-    </div>
-  </div>
+  <p class="panel p-6 text-center text-lg text-base-content/70"><%= t(".empty") %></p>
 <% end %>

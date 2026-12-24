@@ -14,6 +14,7 @@
     <% elsif medication_insights.nil? && charts.medications.any? %>
       <%= render "charts/tallies", id: "medications_chart", heading: t(".taken"), tallies: charts.medications, total: charts.attacks %>
     <% end %>
+    <%= render "charts/tallies", id: "sides_chart", heading: t("headache_logs.side_field.question"), tallies: side_tallies(charts), total: charts.attacks if charts.sides.any? %>
     <%= render "charts/tallies", id: "triggers_chart", heading: t(".triggers"), tallies: charts.triggers, total: charts.attacks if charts.triggers.any? %>
     <%= render "charts/bars", id: "pressure_chart", heading: t(".pressure"), bars: pressure_bars(charts) if charts.by_pressure %>
   </div>

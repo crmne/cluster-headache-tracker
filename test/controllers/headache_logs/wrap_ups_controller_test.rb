@@ -18,15 +18,15 @@ class HeadacheLogs::WrapUpsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "keeps the triggers picked and typed, and the notes" do
-    patch headache_log_wrap_up_url(@attack), params: { wrap_up: { triggers: [ "Sleeping", "Alcohol" ], other_triggers: "Heat", notes: "Paced around" } }
+    patch headache_log_wrap_up_url(@attack), params: { headache_log: { trigger_list: [ "Sleeping", "Alcohol", "Heat" ], side: "left", notes: "Paced around" } }
 
     assert_redirected_to headache_logs_url
     assert_equal [ "Sleeping", "Alcohol", "Heat" ], @attack.reload.trigger_list
-    assert_equal "Paced around", @attack.notes
+    assert_equal [ "left", "Paced around" ], [ @attack.side, @attack.notes ]
   end
 
   test "nothing picked leaves no trigger" do
-    patch headache_log_wrap_up_url(@attack), params: { wrap_up: { other_triggers: "", notes: "" } }
+    patch headache_log_wrap_up_url(@attack), params: { headache_log: { trigger_list: [ "" ], notes: "" } }
 
     assert_empty @attack.reload.trigger_list
   end

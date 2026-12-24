@@ -63,6 +63,13 @@ class HeadacheLog::ChartsTest < ActiveSupport::TestCase
     assert_nil HeadacheLog::Charts.new([ attack("2026-03-01 01:00") ]).by_pressure
   end
 
+  test "counts the sides that were noted, most frequent first" do
+    logs = [ "left", "right", "right", nil ].map { |side| attack("2026-03-01 01:00", side: side) }
+
+    assert_equal [ [ "right", 2 ], [ "left", 1 ] ], HeadacheLog::Charts.new(logs).sides.to_a
+    assert_empty HeadacheLog::Charts.new([ attack("2026-03-01 01:00") ]).sides
+  end
+
   test "has nothing to draw without attacks" do
     assert_not HeadacheLog::Charts.new([]).any?
   end

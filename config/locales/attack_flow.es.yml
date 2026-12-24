@@ -72,7 +72,6 @@ es:
         done: "Listo"
         later: "Terminar más tarde"
         notes: "Notas"
-        other_triggers: "Otra cosa"
         summary: "De %{start} a %{end}, dolor máximo %{intensity}."
         title: "Ataque guardado"
       update:

@@ -72,7 +72,6 @@ de:
         done: "Fertig"
         later: "Später ergänzen"
         notes: "Notizen"
-        other_triggers: "Etwas anderes"
         summary: "%{start} bis %{end}, stärkster Schmerz %{intensity}."
         title: "Attacke gespeichert"
       update:

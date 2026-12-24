@@ -31,7 +31,7 @@
       </h1>
       <p class="text-base-content/70">
         <% if @headache_log.end_time %>
-          <%= t(".length_and_pain", length: duration_label(@headache_log.duration_in_minutes), intensity: @headache_log.intensity) %>
+          <%= t(".length_and_pain", length: duration_label(@headache_log.duration_in_minutes), intensity: @headache_log.intensity) %><%= ", #{t(".sides.#{@headache_log.side}")}" if @headache_log.side %>
         <% else %>
           <%= t("headache_logs.row.#{@headache_log.forgotten? ? "still_open" : "in_progress"}") %>
         <% end %>

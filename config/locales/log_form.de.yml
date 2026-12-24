@@ -1,0 +1,153 @@
+de:
+  activerecord:
+    attributes:
+      headache_log:
+        side: "Seite"
+  date:
+    formats:
+      weekday_and_day: "%A, %-d. %B"
+  headache_logs:
+    form:
+      delete: "Attacke löschen"
+      ended: "Ende"
+      notes: "Notizen"
+      notes_placeholder: "Was Sie sich sonst noch merken möchten"
+      now: "Jetzt"
+      save: "Speichern"
+      save_attack: "Attacke speichern"
+      started: "Beginn"
+      still_going: "Leer lassen, wenn sie noch andauert."
+      triggers: "Auslöser"
+      worst_pain: "Stärkster Schmerz"
+    show:
+      sides:
+        both: "beide Seiten"
+        left: "linke Seite"
+        right: "rechte Seite"
+    side_field:
+      both: "Beide"
+      left: "Links"
+      question: "Welche Seite?"
+      right: "Rechts"
+    trigger_field:
+      something_else: "Etwas anderes"
+      usual: [ "Alkohol", "Schlaf", "Starke Gerüche", "Hitze" ]
+  medication_doses:
+    fields:
+      amount: "Menge"
+      duration_minutes: "Dauer (Minuten)"
+      flow_rate: "Flussrate (L/min)"
+      minutes_to_relief: "Minuten bis zur Linderung"
+      now: "Jetzt"
+      save: "Speichern"
+      taken_at: "Eingenommen um"
+    form:
+      an_hour_ago: "Vor einer Stunde"
+      did_it_help: "Hat es geholfen?"
+      later: "Das können Sie auch später beantworten."
+      save_dose: "Einnahme speichern"
+      what: "Was haben Sie eingenommen?"
+      when: "Wann"
+    new:
+      title: "Einnahme eintragen"
+    picker:
+      another: "Anderes"
+      title: "Eingenommen"
+  pdf_reports:
+    sides:
+      both: "beide %{count}"
+      heading: "Kopfseite"
+      left: "links %{count}"
+      right: "rechts %{count}"
+      short:
+        both: "beide Seiten"
+        left: "links"
+        right: "rechts"
+  share_links:
+    show:
+      copied: "Kopiert"
+      coverage: "%{from} bis %{to}, %{attacks}"
+      create_link: "Link erstellen"
+      custom_dates: "Anderer Zeitraum"
+      from: "Von"
+      link: "Link"
+      link_explanation: "Zeigt alles, was Sie eingetragen haben, und bleibt aktuell, unabhängig vom oben gewählten Zeitraum. Der Link endet nach 30 Tagen, und Sie können ihn jederzeit abschalten. Fotos sind nie enthalten."
+      pdf_explanation: "Zum Verschicken oder Mitnehmen"
+      periods:
+        last_3_months: "Letzte 3 Monate"
+        this_cycle: "Diese Episode"
+        this_year: "Dieses Jahr"
+      print: "Drucken"
+      report: "Bericht"
+      share: "Teilen"
+      share_text: "Meine Clusterkopfschmerz-Attacken und Diagramme"
+      share_title: "Meine Attacken"
+      stops_in: "Endet in %{time}"
+      title: "Mit Ärztin oder Arzt teilen"
+      to: "Bis"
+      turn_off: "Abschalten"
+      use_dates: "Zeitraum übernehmen"
+      what_to_include: "Was enthalten sein soll"
+  timelines:
+    attack:
+      doses_during:
+        one: "1 Einnahme während dieser Attacke"
+        other: "%{count} Einnahmen während dieser Attacke"
+    show:
+      days: "%{from} bis %{to}"
+      earlier: "Früher"
+      empty: "Noch nichts eingetragen. Attacken und Einnahmen erscheinen hier."
+      no_attack: "Keine Attacke eingetragen"
+      no_attack_so_far: "Bisher keine Attacke eingetragen"
+      title: "Zeitleiste"
+      today: "Heute"
+      yesterday: "Gestern"
+  users:
+    settings:
+      delete_account:
+        confirmation: "Ihr Konto und alle Ihre Daten löschen? Das lässt sich nicht rückgängig machen."
+        explanation: "Löscht Ihr Konto mit allen Daten sofort: Einträge, Fotos, Medikamente, Einnahmen, Freigabelinks und Feedback. Das lässt sich nicht rückgängig machen. Exportieren Sie Ihre Einträge vorher auf der Website, wenn Sie sie behalten möchten."
+        submit: "Konto löschen"
+        title: "Konto löschen"
+        wrong_password: "Das Passwort stimmt nicht, daher wurde nichts gelöscht."
+      import:
+        choose: "CSV-Datei auswählen"
+        columns: "Jede CSV-Datei mit diesen Spalten funktioniert:"
+        import: "Importieren"
+        other_files: "Import aus einer anderen Quelle?"
+        our_files: "Auch hier exportierte Dateien funktionieren. Importieren Sie zuerst Ihre Attacken, dann Ihre Einnahmen."
+      password:
+        at_least: "Mindestens %{count} Zeichen"
+        new_password: "Neues Passwort"
+        repeat_password: "Neues Passwort wiederholen"
+        save: "Passwort speichern"
+      show:
+        about: "Über die App"
+        automatic: "Automatisch"
+        automatic_language: "Automatisch übernimmt die Sprache Ihres Telefons oder Browsers."
+        automatic_time: "Automatisch richtet sich nach der Sprache."
+        contact: "Kontakt"
+        create_one: "Erstellen"
+        current_password: "Aktuelles Passwort"
+        display: "Anzeige"
+        export_attacks: "Attacken exportieren"
+        export_doses: "Einnahmen exportieren"
+        help: "Hilfe und Fragen"
+        import: "Importieren"
+        imprint: "Impressum"
+        language: "Sprache"
+        password: "Passwort"
+        privacy_policy: "Datenschutzerklärung"
+        recovery_code: "Wiederherstellungscode"
+        recovery_code_created: "Erstellt"
+        sign_out: "Abmelden"
+        time: "Uhrzeit"
+        title: "Konto"
+        twelve_hour: "12 Stunden"
+        twenty_four_hour: "24 Stunden"
+        username: "Benutzername"
+        you: "Sie"
+        your_data: "Ihre Daten"
+      username:
+        new_username: "Neuer Benutzername"
+        save: "Benutzernamen speichern"

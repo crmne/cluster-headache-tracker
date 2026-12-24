@@ -72,7 +72,6 @@ it:
         done: "Fatto"
         later: "Completa più tardi"
         notes: "Note"
-        other_triggers: "Altro"
         summary: "Dalle %{start} alle %{end}, dolore massimo %{intensity}."
         title: "Attacco salvato"
       update:

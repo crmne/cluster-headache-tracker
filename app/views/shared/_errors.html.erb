@@ -1,0 +1,11 @@
+<%# locals: (record:) %>
+<% if record.errors.any? %>
+  <div class="alert alert-error" role="alert">
+    <%= heroicon "x-circle", variant: "mini", class: "size-5" %>
+    <ul>
+      <% record.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

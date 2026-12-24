@@ -48,6 +48,10 @@ class HeadacheLog::Report
     headache_logs.map(&:intensity).max
   end
 
+  def sides
+    headache_logs.filter_map(&:side).tally.sort_by { |_, count| -count }.to_h
+  end
+
   def average_duration
     average_duration_of(headache_logs)
   end

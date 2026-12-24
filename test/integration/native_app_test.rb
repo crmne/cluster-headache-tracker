@@ -15,7 +15,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     follow_redirect! headers: native_headers
 
     assert_select "#flash-messages[hidden]" do
-      assert_select "[data-controller='bridge--toast'][data-bridge-message='Headache log was successfully updated.']"
+      assert_select "[data-controller='bridge--toast'][data-bridge-message='Attack saved.']"
       assert_select "[data-controller='bridge--haptic'][data-bridge-feedback='success']"
     end
     assert_select ".alert-success", count: 0

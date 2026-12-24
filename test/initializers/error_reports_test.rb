@@ -6,7 +6,7 @@ class ErrorReportsTest < ActiveSupport::TestCase
     event = report_for Rack::MockRequest.env_for(
       "https://clusterheadachetracker.com/headache_logs?page=2&token=abc",
       method: "POST",
-      params: { headache_log: { intensity: "8", notes: "Woke me at 3am" }, user: { password: "hunter2" } },
+      params: { headache_log: { intensity: "8", notes: "Woke me at 3am", side: "left", trigger_list: [ "Alcohol" ] }, medication_dose: { medication_name: "Lithium" }, user: { password: "hunter2" } },
       "HTTP_USER_AGENT" => "Cluster Headache Tracker iOS",
       "HTTP_AUTHORIZATION" => "Bearer secret",
       "HTTP_COOKIE" => "_session=abc",
@@ -20,6 +20,9 @@ class ErrorReportsTest < ActiveSupport::TestCase
     assert_equal "[FILTERED]", request.query_string["token"].upcase
     assert_equal "8", request.data.dig("headache_log", "intensity")
     assert_equal "[FILTERED]", request.data.dig("headache_log", "notes")
+    assert_equal "[FILTERED]", request.data.dig("headache_log", "side")
+    assert_equal "[FILTERED]", request.data.dig("headache_log", "trigger_list")
+    assert_equal "[FILTERED]", request.data.dig("medication_dose", "medication_name")
     assert_equal "[FILTERED]", request.data.dig("user", "password").upcase
     assert_equal "Cluster Headache Tracker iOS", request.headers["User-Agent"]
     assert_includes [ nil, "[Filtered]" ], request.headers["Authorization"]

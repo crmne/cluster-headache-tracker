@@ -1,4 +1,21 @@
 module TimelinesHelper
+  # "Today", "Yesterday", "Tuesday, December 22"
+  def timeline_day_label(date)
+    case date
+    when Current.today then t("timelines.show.today")
+    when Current.today.yesterday then t("timelines.show.yesterday")
+    else l(date, format: date.year == Current.today.year ? :weekday_and_day : :timeline_day)
+    end
+  end
+
+  def quiet_days_label(quiet)
+    if quiet.from == quiet.to
+      timeline_day_label(quiet.from)
+    else
+      t("timelines.show.days", from: day_label(quiet.from), to: day_label(quiet.to))
+    end
+  end
+
   # Where each dose falls along the attack, as a percentage of its length,
   # so the timeline shows medication -> attack -> relief at a glance. An
   # ongoing attack is drawn up to its latest dose.

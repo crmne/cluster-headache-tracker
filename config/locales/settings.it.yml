@@ -12,57 +12,6 @@ it:
     preferences:
       update:
         updated: Le impostazioni di lingua e orario sono state salvate.
-    settings:
-      show:
-        about:
-          contact: "Contattaci"
-          help: "Aiuto e FAQ"
-          imprint: "Note legali"
-          privacy_policy: "Informativa sulla privacy"
-          title: "Informazioni"
-        delete_account:
-          confirmation: "Eliminare l'account e tutti i tuoi dati? Non si può annullare."
-          explanation: "Cancella subito il tuo account e tutto ciò che contiene: registrazioni, foto, farmaci, assunzioni, link di condivisione e feedback. Non si può annullare, quindi se vuoi conservare le registrazioni esportale prima dal sito."
-          submit: "Elimina account"
-          title: "Elimina account"
-          wrong_password: "La password non è corretta, quindi non è stato cancellato nulla."
-        account:
-          confirm_new_password: Conferma nuova password
-          current_password: Password attuale
-          minimum_password_length:
-            one: "(almeno %{count} carattere)"
-            other: "(almeno %{count} caratteri)"
-          new_password: Nuova password
-          new_username: Nuovo nome utente
-          required: "(obbligatoria)"
-          title: Gestione account
-          update_password: Aggiorna password
-          update_username: Aggiorna nome utente
-        data_management:
-          export: Esporta CSV
-          import: Importa CSV
-          title: Gestione dati
-        import:
-          cancel: Annulla
-          close: chiudi
-          exported_files_work: Funziona qualsiasi file CSV esportato da Cluster Headache Tracker.
-          format_description: 'Il file CSV deve avere il seguente formato:'
-          format_title: Formato CSV
-          select_file: Seleziona file
-          submit: Importa
-          title: Importa registrazioni
-        preferences:
-          automatic_language: Automatica (lingua del dispositivo)
-          automatic_language_hint: In automatico viene usata la lingua del tuo telefono o browser.
-          automatic_time_format: Automatico (in base alla lingua)
-          language: Lingua
-          save: Salva
-          time_format: Formato orario
-          title: Lingua e orario
-          twelve_hour: 12 ore (%{example})
-          twenty_four_hour: 24 ore (%{example})
-        sign_out: Esci
-        title: Impostazioni account
     usernames:
       update:
         updated: Il nome utente è stato aggiornato.

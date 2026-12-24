@@ -106,6 +106,7 @@ class DemoAccount
         start_time: start_time,
         end_time: start_time + minutes.minutes,
         intensity: intensity,
+        side: "right",
         triggers: trigger_for(at),
         notes: I18n.t("headache_log_samples.notes.#{NOTES.sample(random: random)}", locale: :en)
       )

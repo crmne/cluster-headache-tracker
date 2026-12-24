@@ -131,28 +131,10 @@ it:
       no_effect: "Nessun effetto"
       made_worse: "Ha peggiorato"
       unrated: "Non valutato"
-    units:
-      minutes: "min"
     picker:
-      title: "Farmaci"
-      hint: "Tocca per aggiungere un'assunzione adesso"
-      new_medication: "Nuovo"
       add_new: "Aggiungi"
       remove: "Rimuovi %{name}"
       previously_recorded: "Registrato in precedenza: %{medication}"
-    fields:
-      medication: "Farmaco"
-      taken_at: "Assunto alle"
-      now: "Adesso"
-      amount: "Dose"
-      flow_rate: "Flusso (L/min)"
-      amount_or_flow_rate: "Dose o flusso"
-      duration_minutes: "Durata (minuti)"
-      oxygen_hint: "Per l'ossigeno inserisci il flusso in L/min e per quanto tempo l'hai respirato."
-      effectiveness: "Come ha funzionato?"
-      minutes_to_relief: "Minuti al sollievo"
-      relief_placeholder: "Sollievo dopo"
-      save: "Salva"
     quick:
       took_it: "Preso"
       took_it_aria: "Registra un'assunzione di %{name} adesso"
@@ -167,18 +149,11 @@ it:
         other: "%{count} min"
       thanks: "Grazie, salvato."
       later: "Più tardi"
-    new:
-      title: "Registra assunzione"
-      one_tap: "Tocca ciò che hai preso. Viene registrato con l'ora attuale."
-      details: "Orario o dose diversi?"
     edit:
       title: "Modifica assunzione di %{name}"
     destroy:
       button: "Elimina assunzione"
       confirm: "Eliminare questa assunzione?"
-    export:
-      button: "Esporta le assunzioni"
-      import_hint: "Per ripristinare le assunzioni con le valutazioni, importa prima i registri del mal di testa e poi il file delle assunzioni."
     notices:
       created: "Assunzione di %{name} registrata."
       updated: "Assunzione di %{name} aggiornata."
@@ -187,15 +162,3 @@ it:
         one: "1 assunzione importata correttamente."
         other: "%{count} assunzioni importate correttamente."
 
-  timelines:
-    show:
-      title: "Cronologia"
-      empty: "Ancora niente di registrato. Qui compariranno attacchi e assunzioni."
-      earlier: "Precedenti"
-    attack:
-      title: "Attacco · %{intensity}/10"
-      range: "%{from} – %{to}"
-      ongoing_since: "In corso dalle %{from}"
-      doses_during:
-        one: "1 assunzione durante questo attacco"
-        other: "%{count} assunzioni durante questo attacco"

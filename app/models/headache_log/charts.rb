@@ -75,6 +75,13 @@ class HeadacheLog::Charts
     named.values.map { |names| Tally.new(name: names.first.upcase_first, count: names.size) }.sort_by { |trigger| -trigger.count }.first(MOST_TRIGGERS)
   end
 
+  # Attacks by the side of the head, for those logged with one
+  def sides
+    counts = @headache_logs.filter_map(&:side).tally
+
+    HeadacheLog::SIDES.filter_map { |side| [ side, counts[side] ] if counts[side] }.sort_by { |_, count| -count }.to_h
+  end
+
   def medications
     @headache_logs.flat_map(&:medication_names).tally.map { |name, count| Tally.new(name: name.upcase_first, count: count) }.sort_by { |medication| -medication.count }
   end

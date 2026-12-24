@@ -17,11 +17,12 @@ class HeadacheLogsTest < ApplicationSystemTestCase
   end
 
 
-
   test "logging barometric pressure" do
     visit new_headache_log_url
+    choose_pain 6
+    find("summary", text: "Barometric pressure").click
     fill_in "Barometric pressure", with: "1004.6"
-    click_button "Create Headache log"
+    click_button "Save attack"
 
     page.document.synchronize do
       raise Capybara::ExpectationNotMet unless @user.headache_logs.exists?(barometric_pressure: 1004.6)
@@ -35,7 +36,7 @@ class HeadacheLogsTest < ApplicationSystemTestCase
     visit headache_logs_url
     click_link "Share with your doctor"
 
-    within("#share_link") { click_button "Download PDF" }
+    within("#report") { click_button "Download PDF" }
 
     within("dialog#pdf_report_modal[open]") do
       fill_in "Name shown on the report", with: "Alex Smith"
@@ -63,7 +64,7 @@ class HeadacheLogsTest < ApplicationSystemTestCase
     fill_in "headache_log[end_time]", with: end_time
 
     # Submit the form and wait for the update
-    click_button "Update Headache log"
+    click_button "Save attack"
 
     assert_no_selector "#ongoing_headache_alert"
     assert_selector "a#headache_log_#{log.id}", text: /1 h 59 min|2 h/
@@ -82,13 +83,13 @@ class HeadacheLogsTest < ApplicationSystemTestCase
     @user.update!(locale: "de", time_format: "24h")
 
     visit new_headache_log_url
-    assert_selector "h3", text: "Beginn"
+    assert_selector "label", text: "Beginn"
 
     fill_in "headache_log[start_time]", with: Time.zone.parse("2026-03-14 19:05")
     assert_selector "[data-time-target=readout]", text: /14\. März? · 19:05/
     assert_no_selector "[data-time-target=readout]", text: /PM/
 
-    find("input[type=range]").set(9)
+    choose_pain 9
     assert_text "als würde das Auge gleich platzen"
   end
 
@@ -99,4 +100,41 @@ class HeadacheLogsTest < ApplicationSystemTestCase
     fill_in "headache_log[start_time]", with: Time.zone.parse("2026-03-14 19:05")
     assert_selector "[data-time-target=readout]", text: /7:05[[:space:]]PM/
   end
+
+  test "an attack can't end before it started" do
+    visit new_headache_log_url
+    fill_in "headache_log[start_time]", with: Time.zone.parse("2026-03-14 19:05")
+    fill_in "headache_log[end_time]", with: Time.zone.parse("2026-03-14 18:05")
+    choose_pain 7
+    click_button "Save attack"
+
+    assert_current_path new_headache_log_path
+    assert_not @user.headache_logs.exists?(intensity: 7, start_time: Time.zone.parse("2026-03-14 19:05"))
+
+    fill_in "headache_log[end_time]", with: Time.zone.parse("2026-03-14 20:05")
+    find("label", text: "Right", exact_text: true).click
+    find("label", text: "Alcohol", exact_text: true).click if page.has_selector?("label", text: "Alcohol", exact_text: true, wait: 0)
+    fill_in "Something else", with: "Heat, Red wine"
+    click_button "Save attack"
+
+    assert_text "Attack saved."
+    attack = @user.headache_logs.find_by!(start_time: Time.zone.parse("2026-03-14 19:05"))
+    assert_equal "right", attack.side
+    assert_equal [ "Heat", "Red wine" ], attack.trigger_list.last(2)
+  end
+
+  test "sharing a link and turning it off" do
+    visit share_link_url
+    click_button "Create a link"
+    assert_field "Link", with: /shared_logs/
+
+    click_button "Turn off"
+    assert_button "Create a link"
+    assert_empty @user.share_tokens.reload
+  end
+
+  private
+    def choose_pain(level)
+      find(".chip-level", text: level, exact_text: true).click
+    end
 end

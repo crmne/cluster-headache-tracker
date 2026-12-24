@@ -1,0 +1,9 @@
+<%# locals: (label:, value: nil, open: false) %>
+<%= tag.details class: "group", open: open do %>
+  <summary class="flex min-h-13 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-base-200 [&::-webkit-details-marker]:hidden">
+    <span class="shrink-0 font-medium"><%= label %></span>
+    <span class="min-w-0 grow truncate text-right text-base-content/70"><%= value %></span>
+    <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0 transition-transform group-open:rotate-90" %>
+  </summary>
+  <div class="px-4 pb-4 pt-1"><%= yield %></div>
+<% end %>

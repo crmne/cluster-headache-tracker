@@ -5,5 +5,7 @@
 # See the ActiveSupport::ParameterFilter documentation for supported notations and behaviors.
 Rails.application.config.filter_parameters += [
   :passw, :email, :secret, :token, :_key, :crypt, :salt, :certificate, :otp, :ssn,
-  :recovery_code
+  :recovery_code,
+  # What people log, under the names forms send it by. Encrypted columns are added by Rails.
+  :trigger_list, :medication_name
 ]

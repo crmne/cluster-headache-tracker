@@ -27,7 +27,7 @@ class MedicationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "counts doses from before the medication was added, like imported ones" do
-    verapamil = @user.medications.create!(name: "Verapamil", kind: "preventive", default_dose: 240, unit: "mg", frequency: "daily")
+    verapamil = @user.medications.create!(name: "Verapamil", kind: "preventive", default_dose: 240, unit: "mg", frequency: "once_daily")
     [ 3, 2, 1, 0 ].each { |days| @user.medication_doses.create!(medication: verapamil, taken_at: days.days.ago, amount: 240) }
 
     get medication_url(verapamil)

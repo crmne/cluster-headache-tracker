@@ -131,28 +131,10 @@ es:
       no_effect: "Sin efecto"
       made_worse: "Empeoró"
       unrated: "Sin valorar"
-    units:
-      minutes: "min"
     picker:
-      title: "Medicación"
-      hint: "Toca para añadir una toma de ahora"
-      new_medication: "Nuevo"
       add_new: "Añadir"
       remove: "Quitar %{name}"
       previously_recorded: "Registrado antes: %{medication}"
-    fields:
-      medication: "Medicamento"
-      taken_at: "Tomado a las"
-      now: "Ahora"
-      amount: "Dosis"
-      flow_rate: "Flujo (L/min)"
-      amount_or_flow_rate: "Dosis o flujo"
-      duration_minutes: "Duración (minutos)"
-      oxygen_hint: "Para el oxígeno, indica el flujo en L/min y durante cuánto tiempo lo respiraste."
-      effectiveness: "¿Qué tal funcionó?"
-      minutes_to_relief: "Minutos hasta el alivio"
-      relief_placeholder: "Alivio tras"
-      save: "Guardar"
     quick:
       took_it: "Tomado"
       took_it_aria: "Registrar una toma de %{name} ahora"
@@ -167,18 +149,11 @@ es:
         other: "%{count} min"
       thanks: "Gracias, guardado."
       later: "Más tarde"
-    new:
-      title: "Registrar toma"
-      one_tap: "Toca lo que has tomado. Se registra con la hora actual."
-      details: "¿Otra hora u otra dosis?"
     edit:
       title: "Editar toma de %{name}"
     destroy:
       button: "Eliminar toma"
       confirm: "¿Eliminar esta toma?"
-    export:
-      button: "Exportar tomas de medicación"
-      import_hint: "Para restaurar las tomas con sus valoraciones, importa primero los registros de cefalea y después el archivo de tomas."
     notices:
       created: "Toma de %{name} registrada."
       updated: "Toma de %{name} actualizada."
@@ -187,15 +162,3 @@ es:
         one: "Se ha importado 1 toma de medicación."
         other: "Se han importado %{count} tomas de medicación."
 
-  timelines:
-    show:
-      title: "Cronología"
-      empty: "Aún no hay nada registrado. Aquí aparecerán las crisis y las tomas."
-      earlier: "Anteriores"
-    attack:
-      title: "Crisis · %{intensity}/10"
-      range: "%{from} – %{to}"
-      ongoing_since: "En curso desde las %{from}"
-      doses_during:
-        one: "1 toma durante esta crisis"
-        other: "%{count} tomas durante esta crisis"

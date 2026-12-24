@@ -4,7 +4,8 @@ class MedicationDosesController < ApplicationController
 
   def new
     @medications = current_user.medications.active.by_recent_use
-    @medication_dose = current_user.medication_doses.new(medication: current_user.medications.active.find_by(id: params[:medication_id]))
+    medication = current_user.medications.active.find_by(id: params[:medication_id])
+    @medication_dose = current_user.medication_doses.new(medication: medication, amount: medication&.default_dose, unit: medication&.unit)
   end
 
   def edit
@@ -14,7 +15,7 @@ class MedicationDosesController < ApplicationController
     @medication_dose = current_user.medication_doses.new(medication_dose_params)
 
     if @medication_dose.save
-      redirect_back_or_to timeline_path, notice: t("medication_doses.notices.created", name: @medication_dose.medication.name), status: :see_other
+      redirect_to after_logging_url, notice: t("medication_doses.notices.created", name: @medication_dose.medication.name), status: :see_other
     else
       @medications = current_user.medications.active.by_recent_use
       render :new, status: :unprocessable_entity
@@ -41,6 +42,12 @@ class MedicationDosesController < ApplicationController
   private
     def set_medication_dose
       @medication_dose = current_user.medication_doses.find(params[:id])
+    end
+
+    # Back to where "Took it" was tapped, but not to the form that was just saved
+    def after_logging_url
+      back = url_from(request.referer)
+      back && URI(back).path != new_medication_dose_path ? back : timeline_path
     end
 
     def medication_dose_params

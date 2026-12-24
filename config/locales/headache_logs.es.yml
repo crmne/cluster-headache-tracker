@@ -3,7 +3,7 @@ es:
     attributes:
       headache_log:
         end_time: Hora de fin
-        intensity: Intensidad
+        intensity: "Dolor máximo"
         medication: Medicación
         notes: Notas
         start_time: Hora de inicio
@@ -19,32 +19,12 @@ es:
       missing_file: Selecciona un archivo CSV para importar.
   headache_logs:
     create:
-      created: El registro se guardó correctamente.
-    delete_confirmation: "¿Seguro que quieres eliminar este registro?"
+      created: "Ataque guardado."
+    delete_confirmation: "¿Eliminar este ataque?"
     destroy:
-      deleted: El registro se eliminó correctamente.
+      deleted: "Ataque eliminado."
     edit:
-      title: Editar registro
-    form:
-      create: Guardar
-      delete: Eliminar
-      end_time: Fin
-      intensity: Intensidad del dolor
-      notes: Notas
-      notes_placeholder: Otras observaciones o detalles…
-      now: Ahora
-      ongoing: EN CURSO
-      separate_with_commas: Separa varios con comas
-      start_time: Inicio
-      trigger_suggestions:
-        - Sueño
-        - Desconocido
-        - Cansancio
-        - Al despertar
-        - Al acostarme
-      triggers: Desencadenantes
-      triggers_placeholder: p. ej., sueño, cansancio
-      update: Guardar
+      title: "Editar ataque"
     index:
       new: Nuevo
       title: Registro de crisis
@@ -52,21 +32,11 @@ es:
       clear_filters: Quitar filtros
       no_matches: No hay crisis que coincidan con tus filtros
     new:
-      title: Nueva crisis
-    share_link:
-      copied: "¡Copiado!"
-      expire: Desactivar enlace para compartir
-      expires_in: Caduca en %{time}
-      generate: Crear enlace para compartir
-      print: Imprimir
-      share: Compartir
-      share_text: Consulta mi historial de cefalea
-      share_title: Mi diario de cefalea
-      title: Compartir con tu médico
+      title: "Registrar un ataque pasado"
     show:
       delete: Eliminar
       edit: Editar
-      title: Registro
+      title: "Ataque"
     table:
       actions: Acciones
       calculating: calculando…
@@ -83,7 +53,7 @@ es:
       started_at: Empezó a las %{time}
       triggers: Desencadenantes
     update:
-      updated: El registro se actualizó correctamente.
+      updated: "Ataque guardado."
   js:
     intensity:
       level_1: Leve presión en el ojo, apenas perceptible.
@@ -112,6 +82,6 @@ es:
         other: "%{count} min"
   share_links:
     create:
-      generated: Se creó el enlace para compartir.
+      generated: "Tu enlace está listo para compartir."
     destroy:
-      expired: Se desactivó el enlace para compartir.
+      expired: "El enlace está desactivado. Ya nadie puede abrirlo."

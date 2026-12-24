@@ -102,7 +102,18 @@ class HeadacheLog::Report::Pdf
       end
 
       move_cursor_to top - 58
+      if report.sides.any?
+        move_down 10
+        text sides_noted, size: 9
+      end
       move_down 18
+    end
+
+    # "Side of the head: right 21, left 2"
+    def sides_noted
+      counts = report.sides.map { |side, count| report_t("sides.#{side}", count: count) }
+
+      "#{report_t("sides.heading")}: #{counts.join(", ")}"
     end
 
     def summary_figures
@@ -196,7 +207,7 @@ class HeadacheLog::Report::Pdf
       section report_t("attacks.heading"), keep_with: 60
 
       rows = report.headache_logs.map do |log|
-        [ l(log.start_time.to_date), attack_time(log), duration(log.duration), "#{log.intensity}/10", printable(log.medication), printable(log.triggers), printable(log.notes) ]
+        [ l(log.start_time.to_date), attack_time(log), duration(log.duration), pain_and_side(log), printable(log.medication), printable(log.triggers), printable(log.notes) ]
       end
 
       headings = %w[ date time duration intensity medication triggers notes ].map { |column| report_t("attacks.#{column}") }
@@ -206,6 +217,10 @@ class HeadacheLog::Report::Pdf
         table.row(0).font_style = :bold
         table.row(0).background_color = PANEL
       end
+    end
+
+    def pain_and_side(log)
+      [ "#{log.intensity}/10", (report_t("sides.short.#{log.side}") if log.side) ].compact.join("\n")
     end
 
     def attack_time(log)

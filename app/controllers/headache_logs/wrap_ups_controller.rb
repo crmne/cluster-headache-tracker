@@ -4,11 +4,10 @@ class HeadacheLogs::WrapUpsController < ApplicationController
   allow_with_identifying_username
 
   def show
-    @triggers = @headache_log.trigger_list | current_user.common_triggers
   end
 
   def update
-    @headache_log.update!(wrap_up_attributes)
+    @headache_log.update!(wrap_up_params)
 
     redirect_to headache_logs_url, notice: t(".saved"), status: :see_other
   end
@@ -18,9 +17,7 @@ class HeadacheLogs::WrapUpsController < ApplicationController
       @headache_log = current_user.headache_logs.find(params[:headache_log_id])
     end
 
-    def wrap_up_attributes
-      wrap_up = params.expect(wrap_up: [ :other_triggers, :notes, triggers: [] ])
-
-      { triggers: [ *wrap_up[:triggers], wrap_up[:other_triggers] ].compact_blank.join(", "), notes: wrap_up[:notes] }
+    def wrap_up_params
+      params.expect(headache_log: [ :side, :notes, trigger_list: [] ])
     end
 end

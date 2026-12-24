@@ -72,7 +72,6 @@ en:
         done: "Done"
         later: "Finish this later"
         notes: "Notes"
-        other_triggers: "Something else"
         summary: "%{start} to %{end}, worst pain %{intensity}."
         title: "Attack saved"
       update:

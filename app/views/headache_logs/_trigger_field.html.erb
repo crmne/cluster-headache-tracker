@@ -1,0 +1,14 @@
+<%# locals: (form:, heading:) %>
+<fieldset class="panel p-4">
+  <legend class="contents text-lg font-bold"><%= heading %></legend>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <% trigger_choices(form.object).each do |trigger| %>
+      <label class="chip">
+        <%= check_box_tag form.field_name(:trigger_list, multiple: true), trigger, form.object.trigger_list.include?(trigger), id: nil, class: "sr-only" %>
+        <%= trigger %>
+      </label>
+    <% end %>
+  </div>
+  <%= label_tag form.field_id(:trigger_list, :other), t(".something_else"), class: "mb-1 mt-4 block font-semibold" %>
+  <%= text_field_tag form.field_name(:trigger_list, multiple: true), nil, id: form.field_id(:trigger_list, :other), class: "input h-12 w-full text-base", autocomplete: "off" %>
+</fieldset>

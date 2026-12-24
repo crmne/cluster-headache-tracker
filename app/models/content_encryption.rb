@@ -12,7 +12,7 @@
 # support_unencrypted_data can be turned off.
 module ContentEncryption
   RECORDS = {
-    "HeadacheLog" => %i[ medication triggers notes ],
+    "HeadacheLog" => %i[ medication triggers notes side ],
     "Medication" => %i[ name schedule_note ],
     "FeedbackSurvey" => %i[ additional_features change_suggestion impact promotion_suggestions ],
     "User" => %i[ username ]

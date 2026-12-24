@@ -50,6 +50,29 @@ module HeadacheLogsHelper
     { this_cycle: (summary.cycle.start_on if summary.day_of_cycle), last_30_days: Current.today - 29, this_year: Current.today.beginning_of_year }.compact
   end
 
+  def report_periods(summary)
+    { this_cycle: (summary.cycle.start_on if summary.day_of_cycle), last_3_months: Current.today - 3.months, this_year: Current.today.beginning_of_year }.compact
+  end
+
+  # "November 29 to December 24, 24 attacks"
+  def report_coverage(filters, headache_logs)
+    from = HeadacheLog.filter_date(filters[:start_time]) || headache_logs.minimum(:start_time)&.to_date || Current.today
+    to = HeadacheLog.filter_date(filters[:end_time]) || Current.today
+
+    t("share_links.show.coverage", from: day_label(from), to: day_label(to), attacks: t("headache_logs.weeks.attacks", count: headache_logs.count))
+  end
+
+  # What to offer for "What set it off?": theirs, or the usual ones for someone new
+  def trigger_choices(headache_log)
+    headache_log.trigger_list | (headache_log.user.common_triggers.presence || t("headache_logs.trigger_field.usual"))
+  end
+
+  # The field stays folded away for people who never fill it in
+  def records_air_pressure?(headache_log)
+    headache_log.barometric_pressure.present? || headache_log.errors.include?(:barometric_pressure) ||
+      headache_log.user.headache_logs.recent_first.pick(:barometric_pressure).present?
+  end
+
   def filtering_logs?
     params.values_at(:start_time, :end_time, :triggers, :medication).any?(&:present?)
   end

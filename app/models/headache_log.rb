@@ -6,7 +6,8 @@ class HeadacheLog < ApplicationRecord
   include PainTracked
   include Photographed
 
-  CSV_HEADERS = %w[ start_time end_time intensity medication triggers notes barometric_pressure ].freeze
+  CSV_HEADERS = %w[ start_time end_time intensity medication triggers notes barometric_pressure side ].freeze
+  SIDES = %w[ left right both ].freeze
   BAROMETRIC_PRESSURE_RANGE = 870..1085
   PRESSURE_BAND_WIDTH = 5
 
@@ -14,14 +15,16 @@ class HeadacheLog < ApplicationRecord
 
   validates :start_time, :intensity, presence: true
   validates :intensity, numericality: { greater_than_or_equal_to: 1, less_than_or_equal_to: 10 }
+  validates :side, inclusion: { in: SIDES }, allow_nil: true
   validates :barometric_pressure, numericality: { in: BAROMETRIC_PRESSURE_RANGE }, allow_nil: true
 
   # What people write about an attack is health data, encrypted at rest, so
   # the database never filters or sorts by it: filters match in Ruby.
-  encrypts :medication, :triggers, :notes
+  encrypts :medication, :triggers, :notes, :side
 
   normalizes :medication, with: ->(value) { value.downcase.split(",").map(&:strip).reject(&:blank?).join(", ") }
   normalizes :triggers, with: ->(value) { value.split(",").map(&:strip).reject(&:blank?).join(", ") }
+  normalizes :side, with: ->(value) { value.strip.downcase.presence }
 
   after_commit :broadcast_changes
 
@@ -92,7 +95,8 @@ class HeadacheLog < ApplicationRecord
             log.medication_text,
             log.triggers.to_s,
             log.notes.to_s,
-            log.barometric_pressure&.to_s("F")
+            log.barometric_pressure&.to_s("F"),
+            log.side
           ]
         end
       end
@@ -167,7 +171,8 @@ class HeadacheLog < ApplicationRecord
           medication: row[:medication],
           triggers: row[:triggers],
           notes: row[:notes],
-          barometric_pressure: row[:barometric_pressure]
+          barometric_pressure: row[:barometric_pressure],
+          side: (row[:side] if SIDES.include?(row[:side].to_s.strip.downcase))
         }
       end
 
@@ -205,6 +210,10 @@ class HeadacheLog < ApplicationRecord
 
   def medication_list = medication.to_s.split(",").map(&:strip)
   def trigger_list = triggers.to_s.split(",").map(&:strip)
+
+  def trigger_list=(names)
+    self.triggers = Array(names).join(",")
+  end
 
   private
     # Logs and Charts are fetched again by the pages showing them, which keeps
