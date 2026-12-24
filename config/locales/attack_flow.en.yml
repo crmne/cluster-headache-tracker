@@ -2,6 +2,7 @@ en:
   date:
     formats:
       attack_day: "%a, %B %-d"
+      day_and_month: "%B %-d"
   time:
     formats:
       attack_row_12h: "%a, %b %-d, %-I:%M %p"
@@ -10,6 +11,8 @@ en:
     index:
       for_attacks: "For attacks"
       scheduled: "On a schedule"
+    status:
+      taken_once_today: "Taken today"
     never_taken: "Not taken yet"
   medication_doses:
     outcome:

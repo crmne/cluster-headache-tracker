@@ -145,12 +145,6 @@
     border-color: var(--color-warning);
   }
 
-  /* Darker than the theme's red, so its white label reads at a glance */
-  .btn-end {
-    --btn-color: #c62828;
-    --btn-fg: #ffffff;
-  }
-
   /* Pain levels: a tint and an ink that keep 4.5:1 in light and dark */
   .pain {
     background-color: var(--pain-tint);
@@ -187,6 +181,24 @@
     }
   }
 }
+
+/* Darker than the theme's red, so its white label reads at a glance. Outside
+   the layers, since daisyUI's own button colors would win over it. */
+.btn-end {
+  --btn-color: #c62828;
+  --btn-fg: #ffffff;
+}
+
+/* Buttons in the page's own color, outlined clearly enough to find at night */
+.btn-outlined {
+  --btn-color: var(--color-base-100);
+  --btn-fg: var(--color-base-content);
+  border-color: color-mix(in oklab, var(--color-base-content) 35%, transparent);
+}
+
+.btn-pain-mild { --btn-color: #10b981; --btn-fg: #04261a; }
+.btn-pain-moderate { --btn-color: #f59e0b; --btn-fg: #331f00; }
+.btn-pain-strong { --btn-color: #f26b6b; --btn-fg: #2e0505; }
 
 /* Flash message animations */
 @layer components {

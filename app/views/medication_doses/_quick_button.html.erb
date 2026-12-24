@@ -6,7 +6,7 @@
   <%= form.hidden_field :taken_at, value: nil, id: nil, data: { taken_now_target: "field" } %>
   <%= form.hidden_field :amount, value: medication.default_dose, id: nil %>
   <%= form.button type: "submit",
-        class: large ? "btn btn-lg h-auto min-h-16 w-full justify-start gap-3 py-3" : "btn min-h-12 bg-base-100 text-base",
+        class: large ? "btn btn-lg h-auto min-h-16 w-full justify-start gap-3 py-3" : "btn btn-outlined min-h-12 flex-nowrap whitespace-nowrap text-base",
         aria: { label: t("medication_doses.quick.took_it_aria", name: medication.name) } do %>
     <% if large %>
       <%= medication_tag medication, size: :lg %>

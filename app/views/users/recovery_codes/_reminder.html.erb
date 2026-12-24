@@ -1,9 +1,7 @@
-<div id="recovery_code_reminder" class="card bg-base-100 shadow-md mb-4 print:hidden" data-controller="dismissible" data-dismissible-key-value="recovery_code_reminder">
-  <div class="card-body p-3 sm:p-4 gap-3 sm:flex-row sm:items-center">
-    <p class="text-sm grow"><strong><%= t(".heading") %></strong> <%= t(".explanation") %></p>
-    <div class="flex gap-2">
-      <%= link_to t("users.recovery_codes.show.create"), recovery_code_path, class: "btn btn-primary btn-sm" %>
-      <button type="button" class="btn btn-ghost btn-sm" data-action="dismissible#dismiss"><%= t("users.recovery_codes.show.later") %></button>
-    </div>
+<section id="recovery_code_reminder" class="panel p-4 print:hidden" data-controller="dismissible" data-action="turbo:morph-element->dismissible#hideIfDismissed" data-dismissible-key-value="recovery_code_reminder">
+  <p><strong><%= t(".heading") %></strong> <%= t(".explanation") %></p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <%= link_to t("users.recovery_codes.show.create"), recovery_code_path, class: "btn btn-primary min-h-11" %>
+    <button type="button" class="btn btn-ghost min-h-11" data-action="dismissible#dismiss"><%= t("users.recovery_codes.show.later") %></button>
   </div>
-</div>
+</section>

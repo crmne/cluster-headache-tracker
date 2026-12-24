@@ -20,6 +20,9 @@ class QuickLogTest < ApplicationSystemTestCase
     attack = @user.headache_logs.ongoing.sole
     assert_equal 8, attack.intensity
 
+    within("#current_attack_panel li", text: "Oxygen") { click_on "Log a dose of Oxygen taken now" }
+    within("#current_attack_panel li", text: "Oxygen") { assert_text "Taken at" }
+
     find("#pain_now button[value='10']").click
     assert_selector "#pain_now button[aria-pressed=true]", text: "10"
     assert_equal 10, attack.reload.intensity

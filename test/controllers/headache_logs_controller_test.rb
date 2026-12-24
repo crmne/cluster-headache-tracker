@@ -504,7 +504,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_select "#logs_summary h2", "2 days since your last attack"
-    assert_select "#logs_summary", /Day 26 of this cycle, since November 29, 2026/
+    assert_select "#logs_summary", /Day 26 of this cycle, since November 29\s+This week/
     assert_equal %w[ 1 2 3 ], css_select("#logs_summary dd").map(&:text)
   end
 

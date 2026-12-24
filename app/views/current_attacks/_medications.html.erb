@@ -28,7 +28,7 @@
                 <%= heroicon "check", class: "size-6 text-success-ink" %>
                 <%= form.button t(".again"), type: "submit", class: "btn btn-ghost min-h-12", aria: { label: t(".again_aria", name: medication.name) } %>
               <% else %>
-                <%= form.button t("medication_doses.quick.took_it"), type: "submit", class: "btn min-h-12", aria: { label: t("medication_doses.quick.took_it_aria", name: medication.name) } %>
+                <%= form.button t("medication_doses.quick.took_it"), type: "submit", class: "btn btn-outlined min-h-12", aria: { label: t("medication_doses.quick.took_it_aria", name: medication.name) } %>
               <% end %>
             </div>
           <% end %>

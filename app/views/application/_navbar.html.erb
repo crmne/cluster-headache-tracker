@@ -69,10 +69,10 @@
       <% end %>
 
       <% if user_signed_in? && !hotwire_native_app? && !static_page? %>
-        <ul class="menu menu-horizontal hidden lg:flex ml-2 px-0 gap-1 text-base font-semibold">
+        <ul class="menu menu-horizontal hidden flex-nowrap lg:flex ml-2 px-0 gap-1 text-base font-semibold">
           <% { headache_logs_path => t("layout.bottom_navbar.logs"), charts_path => t("layout.bottom_navbar.charts"),
                medications_path => t("medications.navigation.medications"), settings_path => t("layout.bottom_navbar.account") }.each do |path, label| %>
-            <li><%= link_to label, path, class: ("menu-active" if current_page?(path)), aria: { current: ("page" if current_page?(path)) } %></li>
+            <li><%= link_to label, path, class: ("bg-primary/10 text-primary" if current_page?(path)), aria: { current: ("page" if current_page?(path)) } %></li>
           <% end %>
         </ul>
       <% end %>
@@ -93,7 +93,7 @@
     </div>
   </div>
 
-  <div class="navbar-center">
+  <div class="navbar-center <%= "lg:hidden" if user_signed_in? && !static_page? && !hotwire_native_app? %>">
     <span class="font-black text-lg"><%= content_for(:navbar) %></span>
   </div>
 
@@ -105,18 +105,14 @@
     <% elsif user_signed_in? and hotwire_native_app? %>
       <%= yield :hotwire_button %>
     <% elsif user_signed_in? and not hotwire_native_app? %>
-      <% if content_for? :web_button %>
+      <% if content_for? :focused %>
+      <% elsif content_for? :web_button %>
         <%= yield :web_button %>
       <% else %>
-        <div class="flex items-center gap-3">
-          <%= link_to settings_path, class: "hidden md:flex items-center gap-2 hover:opacity-80 transition-opacity" do %>
-            <span class="text-sm font-semibold"><%= current_user.username %></span>
-          <% end %>
-          <%= link_to current_attack_path, class: "btn btn-primary" do %>
-            <%= t("layout.navbar.new") %>
-            <%= heroicon "plus", variant: "mini", class: "w-4 h-4" %>
-          <% end %>
-        </div>
+        <%= link_to current_attack_path, class: "btn btn-primary hidden lg:inline-flex" do %>
+          <%= heroicon "plus", variant: "mini", class: "w-4 h-4" %>
+          <%= t("headache_logs.index.start_attack") %>
+        <% end %>
       <% end %>
     <% else %>
       <div class="flex items-center gap-3">

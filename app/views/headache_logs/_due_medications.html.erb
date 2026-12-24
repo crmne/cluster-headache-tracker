@@ -5,7 +5,7 @@
       <%= medication_dot medication %>
       <%= link_to medication_path(medication), class: "min-w-0 grow" do %>
         <span class="block font-semibold"><%= [ medication.name, medication.default_dose_label ].compact.join(", ") %></span>
-        <span class="block text-sm text-base-content/70"><%= [ medication_status(medication), medication.schedule_note.presence ].compact.join(", ") %></span>
+        <span class="block text-sm text-base-content/70"><%= [ medication_status(medication), medication.schedule_note.presence ].compact.join(" · ") %></span>
       <% end %>
       <%= render "medication_doses/quick_button", medication: medication %>
     </div>

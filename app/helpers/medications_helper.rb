@@ -78,7 +78,9 @@ module MedicationsHelper
   end
 
   def medication_status(medication)
-    if medication.daily?
+    if medication.daily? && medication.doses_per_day == 1
+      medication.doses_taken_today.positive? ? t("medications.status.taken_once_today") : t("medications.status.due_in", count: 0)
+    elsif medication.daily?
       t("medications.status.taken_today", taken: medication.doses_taken_today, expected: medication.doses_per_day)
     elsif next_due = medication.next_due_at
       days = (next_due.to_date - Date.current).to_i

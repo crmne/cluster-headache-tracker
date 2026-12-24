@@ -11,7 +11,7 @@ class HeadacheLogsTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit headache_logs_url
-    assert_selector "div.navbar-center", text: "Logs"
+    assert_selector "#page_title", text: "Logs"
     assert_selector "#logs_summary"
     assert_selector "#headache_logs li a", count: 2
   end

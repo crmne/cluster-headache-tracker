@@ -3,9 +3,9 @@
   <h2 id="logs_summary_heading" class="text-xl font-bold"><%= t(".since_last_attack", count: summary.days_since_last_attack) %></h2>
   <p class="text-base-content/70">
     <% if summary.day_of_cycle %>
-      <%= t(".in_cycle", day: summary.day_of_cycle, date: l(summary.cycle.start_on, format: :long_date)) %>
+      <%= t(".in_cycle", day: summary.day_of_cycle, date: day_label(summary.cycle.start_on)) %>
     <% else %>
-      <%= t(".between_cycles", date: l(summary.cycle.end_on, format: :long_date)) %>
+      <%= t(".between_cycles", date: day_label(summary.cycle.end_on)) %>
     <% end %>
   </p>
 

@@ -22,7 +22,7 @@ class PhotosTest < ApplicationSystemTestCase
     assert_photos_loaded
 
     find("img[alt^='Photo 2 from the attack']").click
-    assert_selector "div.navbar-center", text: "Photo"
+    assert_selector "#page_title", text: "Photo"
     assert_photos_loaded
 
     accept_confirm { click_button "Remove photo" }

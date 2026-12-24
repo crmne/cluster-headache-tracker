@@ -199,6 +199,14 @@ class CurrentAttacksControllerTest < ActionDispatch::IntegrationTest
     assert_select "#current_attack_panel li", /Oxygen\s+Taken at/
   end
 
+  test "the attack screen leaves out the tabs, so nothing covers its buttons" do
+    get current_attack_url
+    assert_select ".dock", count: 0
+
+    get headache_logs_url
+    assert_select ".dock", count: 1
+  end
+
   test "destroy with nothing ongoing changes nothing" do
     assert_no_changes -> { @user.headache_logs.pluck(:end_time) } do
       delete current_attack_url

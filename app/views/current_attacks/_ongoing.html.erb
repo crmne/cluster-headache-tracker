@@ -1,5 +1,5 @@
 <%# locals: (attack:) %>
-<section class="flex flex-col gap-8" aria-labelledby="ongoing_attack_heading">
+<section class="flex flex-col gap-6" aria-labelledby="ongoing_attack_heading">
   <header class="text-center">
     <h1 id="ongoing_attack_heading" class="text-2xl font-bold"><%= t(".heading") %></h1>
     <p class="mt-1 text-lg text-base-content/70"><%= t(".since", time: format_time(attack.start_time)) %></p>
@@ -21,7 +21,7 @@
           <%= form.button level,
                 name: "intensity",
                 value: level,
-                class: "btn #{"btn-neutral dark:bg-white dark:text-black" if current} h-16 text-2xl font-bold rounded-box shadow-none",
+                class: "btn #{current ? "btn-neutral dark:bg-white dark:text-black" : "btn-outlined"} h-16 text-2xl font-bold rounded-box shadow-none",
                 aria: { label: t(".pain_level", intensity: level), pressed: current } %>
         <% end %>
       </div>
@@ -30,13 +30,11 @@
 
   <%= render "current_attacks/medications", attack: attack %>
 
-  <div class="flex flex-col items-center gap-4">
-    <%= button_to current_attack_path, method: :delete,
-          form: { class: "w-full", id: "end_attack" },
-          class: "btn btn-end h-28 w-full rounded-box text-3xl font-bold" do %>
-      <%= t(".end") %>
-    <% end %>
+  <%= link_to t(".add_details"), edit_headache_log_path(attack), class: "btn btn-ghost btn-lg self-center text-primary" %>
 
-    <%= link_to t(".add_details"), edit_headache_log_path(attack), class: "btn btn-ghost btn-lg text-primary" %>
+  <div class="sticky bottom-0 -mx-4 bg-base-200 px-4 pt-2 pb-safe-offset-4">
+    <%= button_to t(".end"), current_attack_path, method: :delete,
+          form: { class: "w-full", id: "end_attack" },
+          class: "btn btn-end h-24 w-full rounded-box text-3xl font-bold" %>
   </div>
 </section>

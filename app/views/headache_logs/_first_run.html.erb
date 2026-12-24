@@ -7,7 +7,7 @@
   </div>
 </section>
 
-<section class="panel p-4 flex items-center gap-3">
+<section class="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
   <div class="grow">
     <h2 class="font-bold"><%= t(".import_heading") %></h2>
     <p class="text-sm text-base-content/70"><%= t(".import_explanation") %></p>
@@ -15,7 +15,7 @@
   <%= link_to t(".import"), settings_path, class: "btn min-h-12" %>
 </section>
 
-<section class="panel p-4 flex items-center gap-3">
+<section class="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
   <div class="grow">
     <h2 class="font-bold"><%= t(".preventive_heading") %></h2>
     <p class="text-sm text-base-content/70"><%= t(".preventive_explanation") %></p>
