@@ -69,7 +69,7 @@ class MedicationDoseTest < ActiveSupport::TestCase
   test "a dose long after a forgotten ongoing attack began stays on its own" do
     @user.headache_logs.create!(start_time: 2.days.ago, intensity: 8)
 
-    assert_nil @user.medication_doses.create!(medication: medications(:oxygen), taken_at: 1.minute.ago).headache_log
+    assert_nil @user.medication_doses.create!(medication: medications(:oxygen), taken_at: 1.hour.ago).headache_log
   end
 
   test "changing or removing a dose keeps its attack's text in sync" do
