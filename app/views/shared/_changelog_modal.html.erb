@@ -1,90 +1,57 @@
-<%
-  entry = ChangelogEntry.current
-  should_show = user_signed_in? && !mobile_app_update_required? && !entry.seen_by?(current_user)
-%>
+<% entry = ChangelogEntry.current %>
 
-<% if should_show %>
-  <dialog id="changelogModal"
-          class="modal"
-          data-controller="changelog share-link bridge--share"
-          >
-    <div class="modal-box max-w-md">
-      <div class="text-center mb-4">
-        <h3 class="text-xl font-bold mb-1"><%= entry.title %></h3>
-        <p class="text-sm text-base-content/70"><%= entry.version_label %></p>
-      </div>
+<% if user_signed_in? && !mobile_app_update_required? && !current_user.current_attack && !entry.seen_by?(current_user) %>
+  <dialog id="changelogModal" class="modal" data-controller="changelog share-link bridge--share" aria-labelledby="changelog_heading">
+    <div class="modal-box max-w-md p-6">
+      <h2 id="changelog_heading" class="text-2xl font-bold"><%= entry.title %></h2>
+      <p class="mt-1 text-base-content/70"><%= entry.introduction %></p>
 
-      <div class="space-y-3 mb-4">
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <%= heroicon entry.highlight_icon, variant: "mini", class: "w-4 h-4 text-primary" %>
-          </div>
-          <div>
-            <h4 class="font-semibold"><%= entry.highlight_title %></h4>
-            <p class="text-xs text-base-content/70"><%= entry.highlight_description %></p>
-          </div>
-        </div>
-      </div>
+      <ul class="mt-5 flex flex-col gap-4">
+        <% entry.points.reject { |point| point.website_only && hotwire_native_app? }.each do |point| %>
+          <li class="flex items-start gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-ink"><%= heroicon point.icon, variant: "mini", class: "size-5" %></span>
+            <span><span class="block font-bold"><%= point.title %></span><span class="block text-base-content/70"><%= point.body %></span></span>
+          </li>
+        <% end %>
+      </ul>
 
-      <div class="bg-primary/5 rounded-lg p-3 text-center">
-        <p class="text-xs mb-2 leading-relaxed">
-          <span class="font-semibold"><%= entry.note_title %></span><br>
-          <span class="text-base-content/70"><%= entry.note_body %></span>
-        </p>
-        <div class="flex flex-col gap-2">
-          <%# Hidden templates for button states %>
-          <template data-share-link-target="shareTemplate">
-            <%= heroicon "share", variant: "mini", class: "w-4 h-4" %>
-            <%= entry.share_label %>
-          </template>
-          <template data-share-link-target="copiedTemplate">
-            <%= heroicon "check", variant: "mini", class: "w-4 h-4" %>
-            <%= t("layout.changelog_modal.copied") %>
-          </template>
-
-          <%# Hidden input for URL copying %>
-          <input type="hidden" data-share-link-target="input" value="<%= entry.share_url %>">
-
-          <button data-share-link-target="shareButton"
-                  data-bridge--share-target="shareButton"
-                  data-action="click->bridge--share#shareViaBridge click->share-link#share"
-                  data-share-url="<%= entry.share_url %>"
-                  data-share-title="<%= entry.share_title %>"
-                  data-share-text="<%= entry.share_text %>"
-                  class="btn btn-primary w-full">
-            <%= heroicon "share", variant: "mini", class: "w-4 h-4" %>
-            <%= entry.share_label %>
-          </button>
-          <% if sponsor_links? %>
-          <a href="<%= entry.support_url %>"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="btn btn-secondary btn-sm w-full">
-            <%= entry.support_label %>
-            <%= heroicon "heart", variant: "mini", class: "w-4 h-4" %>
-          </a>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="modal-action justify-center mt-4">
-        <%= form_with url: settings_changelog_acknowledgement_path,
-            method: :post,
-            local: true,
+      <%= form_with url: settings_changelog_acknowledgement_path, class: "mt-6",
             data: { changelog_target: "dismissForm", turbo: false } do %>
-          <%= hidden_field_tag :key, entry.key %>
-          <button class="btn btn-ghost btn-sm" type="submit">
-            <%= t("layout.changelog_modal.continue") %>
-          </button>
+        <%= hidden_field_tag :key, entry.key, id: nil %>
+        <button class="btn btn-primary h-14 w-full text-lg" type="submit"><%= t("layout.changelog_modal.continue") %></button>
+      <% end %>
+
+      <template data-share-link-target="shareTemplate">
+        <%= heroicon "share", variant: "mini", class: "size-4" %>
+        <%= t("layout.changelog_modal.share") %>
+      </template>
+      <template data-share-link-target="copiedTemplate">
+        <%= heroicon "check", variant: "mini", class: "size-4" %>
+        <%= t("layout.changelog_modal.copied") %>
+      </template>
+      <input type="hidden" data-share-link-target="input" value="<%= entry.share_url %>">
+
+      <div class="mt-2 flex flex-wrap justify-center gap-2">
+        <button type="button" class="btn btn-ghost h-12"
+                data-share-link-target="shareButton"
+                data-bridge--share-target="shareButton"
+                data-action="click->bridge--share#shareViaBridge click->share-link#share"
+                data-share-url="<%= entry.share_url %>"
+                data-share-title="Cluster Headache Tracker"
+                data-share-text="<%= entry.share_text %>">
+          <%= heroicon "share", variant: "mini", class: "size-4" %>
+          <%= t("layout.changelog_modal.share") %>
+        </button>
+        <% if sponsor_links? %>
+          <%= link_to entry.support_url, target: "_blank", rel: "noopener noreferrer", class: "btn btn-ghost h-12" do %>
+            <%= heroicon "heart", variant: "mini", class: "size-4" %>
+            <%= t("layout.changelog_modal.sponsor") %>
+          <% end %>
         <% end %>
       </div>
     </div>
-    <%= form_with url: settings_changelog_acknowledgement_path,
-        method: :post,
-        local: true,
-        class: "modal-backdrop",
-        data: { turbo: false } do %>
-      <%= hidden_field_tag :key, entry.key %>
+    <%= form_with url: settings_changelog_acknowledgement_path, class: "modal-backdrop", data: { turbo: false } do %>
+      <%= hidden_field_tag :key, entry.key, id: nil %>
       <button><%= t("layout.modal.close") %></button>
     <% end %>
   </dialog>

@@ -21,8 +21,10 @@ en:
       charts: "Charts"
       logs: "Logs"
     changelog_modal:
-      continue: "Continue to app"
+      continue: "Got it"
       copied: "Copied!"
+      share: "Share with friends"
+      sponsor: "Sponsor"
     flash:
       close: "Close"
     footer:

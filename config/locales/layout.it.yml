@@ -21,8 +21,10 @@ it:
       charts: "Grafici"
       logs: "Registro"
     changelog_modal:
-      continue: "Continua nell'app"
+      continue: "Ho capito"
       copied: "Copiato!"
+      share: "Condividi con gli amici"
+      sponsor: "Sostieni"
     flash:
       close: "Chiudi"
     footer:

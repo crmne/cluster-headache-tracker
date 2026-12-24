@@ -12,7 +12,7 @@ class ChangelogModalTest < ApplicationSystemTestCase
 
     assert_selector "dialog#changelogModal", visible: :all
 
-    click_button "Continue to app"
+    click_button "Got it"
 
     assert_no_selector "dialog#changelogModal", visible: :all
     assert_equal ChangelogEntry.current.key, @user.reload.last_seen_changelog

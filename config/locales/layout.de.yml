@@ -21,8 +21,10 @@ de:
       charts: "Diagramme"
       logs: "Einträge"
     changelog_modal:
-      continue: "Weiter zur App"
+      continue: "Verstanden"
       copied: "Kopiert!"
+      share: "Mit Freunden teilen"
+      sponsor: "Unterstützen"
     flash:
       close: "Schließen"
     footer:

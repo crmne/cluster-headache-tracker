@@ -1,8 +1,7 @@
 class ChangelogEntry
-  attr_reader :highlight_description, :highlight_icon, :highlight_title, :key,
-    :legacy_keys, :note_body, :note_title, :share_label, :share_text,
-    :share_title, :share_url, :support_label, :support_url, :title,
-    :version_label
+  Point = Data.define(:title, :body, :icon, :website_only)
+
+  attr_reader :key, :points, :share_url, :support_url
 
   def self.current
     find(AppConstants::CHANGELOG_KEY)
@@ -14,34 +13,40 @@ class ChangelogEntry
 
   def initialize(key:, attributes:)
     @key = key
-    @legacy_keys = Array(attributes["legacy_keys"])
-    @title = attributes.fetch("title")
-    @version_label = attributes.fetch("version_label")
-    @highlight_icon = attributes.fetch("highlight_icon")
-    @highlight_title = attributes.fetch("highlight_title")
-    @highlight_description = attributes.fetch("highlight_description")
-    @note_title = attributes.fetch("note_title")
-    @note_body = attributes.fetch("note_body")
+    @points = attributes.fetch("points").map { |point| build_point(**point.symbolize_keys) }
     @share_url = attributes.fetch("share_url")
-    @share_title = attributes.fetch("share_title")
-    @share_text = attributes.fetch("share_text")
-    @share_label = attributes.fetch("share_label")
     @support_url = attributes.fetch("support_url")
-    @support_label = attributes.fetch("support_label")
+  end
+
+  def title
+    text "title"
+  end
+
+  def introduction
+    text "introduction"
+  end
+
+  def share_text
+    text "share_text"
   end
 
   def seen_by?(user)
-    user.last_seen_changelog.in?(seen_keys)
+    user.last_seen_changelog == key
   end
 
-  def seen_keys
-    [ key ] + legacy_keys
-  end
+  private
+    def build_point(name:, icon:, website_only: false)
+      Point.new(title: text("points.#{name}.title"), body: text("points.#{name}.body"), icon:, website_only:)
+    end
+
+    def text(name)
+      I18n.t(name, scope: [ :changelog_entries, key ])
+    end
 
   class << self
     private
       def entries
-        @entries ||= YAML.safe_load(Rails.root.join("config/changelog_entries.yml").read, aliases: true).fetch("entries")
+        @entries ||= YAML.safe_load(Rails.root.join("config/changelog_entries.yml").read).fetch("entries")
       end
   end
 end

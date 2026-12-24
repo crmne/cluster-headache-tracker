@@ -1,0 +1,19 @@
+es:
+  changelog_entries:
+    2026-12-redesign:
+      introduction: "Todo lo que has registrado sigue aquí."
+      points:
+        moved:
+          body: "Opinión está ahora en Cuenta."
+          title: "Los medicamentos tienen su propia pestaña"
+        pain:
+          body: "Toca el nuevo nivel durante el ataque."
+          title: "Cuando cambia el dolor"
+        shadows:
+          body: "Un toque, en la misma pantalla. Las sombras nunca cuentan como ataques."
+          title: "Anota una sombra"
+        start:
+          body: "Toca lo fuerte que es y el tiempo empieza a contar. Lo demás puede esperar a que termine."
+          title: "Empieza un ataque con +"
+      share_text: "Uso esta app gratuita para registrar mis cefaleas en racimos."
+      title: "La app tiene un nuevo aspecto"
