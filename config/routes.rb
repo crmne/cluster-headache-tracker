@@ -106,6 +106,8 @@ Rails.application.routes.draw do
     resource :changelog_acknowledgement, only: :create
     resource :welcome_acknowledgement, only: :create
     resource :review_prompt, only: :create
+    resources :reminders, only: :update, param: :kind
+    resource :push_subscription, only: :create
     resource :account, only: :destroy
   end
 

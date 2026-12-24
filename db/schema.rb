@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_185003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_195616) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -171,6 +171,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_185003) do
     t.index ["headache_log_id"], name: "index_pain_readings_on_headache_log_id"
   end
 
+  create_table "push_subscriptions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.text "endpoint", null: false
+    t.string "endpoint_digest", null: false
+    t.string "p256dh_key", null: false
+    t.string "auth_key", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["endpoint_digest"], name: "index_push_subscriptions_on_endpoint_digest", unique: true
+    t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
+  end
+
+  create_table "reminders", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "kind", null: false
+    t.string "time_of_day", null: false
+    t.date "last_sent_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "kind"], name: "index_reminders_on_user_id_and_kind", unique: true
+  end
+
   create_table "shadows", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "noticed_at", null: false
@@ -205,6 +228,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_185003) do
     t.datetime "username_notice_sent_at"
     t.string "recovery_code_digest"
     t.string "appearance"
+    t.string "time_zone"
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
@@ -217,6 +241,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_185003) do
   add_foreign_key "medication_doses", "users"
   add_foreign_key "medications", "users"
   add_foreign_key "pain_readings", "headache_logs"
+  add_foreign_key "push_subscriptions", "users"
+  add_foreign_key "reminders", "users"
   add_foreign_key "shadows", "users"
   add_foreign_key "share_tokens", "users"
 end

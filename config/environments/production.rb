@@ -4,6 +4,9 @@ Rails.application.configure do
   # The help chat's inbox in our Chatwoot (HelpChat): its website_token and hmac_token
   config.x.help_chat = Rails.application.credentials.chatwoot
 
+  # What signs the reminders browsers show (PushSubscription): a public_key and private_key
+  config.x.web_push = Rails.application.credentials.web_push
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.

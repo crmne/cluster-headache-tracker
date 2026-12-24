@@ -1,0 +1,23 @@
+es:
+  reminders:
+    allow_here: "Mostrarlos aquí"
+    blocked: "Tu navegador bloquea las notificaciones de este sitio. Permítelas en los ajustes e inténtalo de nuevo."
+    check_in:
+      explanation: "Por la noche, solo durante un ciclo y solo si ese día no has registrado ningún ataque."
+      label: "¿Ataques hoy?"
+      push_body: "Toca para anotar lo que falte."
+      push_title: "¿Qué tal el día?"
+    elsewhere: "Tus recordatorios aún no aparecen en este dispositivo."
+    heading: "Recordatorios"
+    turned_off: "Desactivado"
+    preventives:
+      explanation: "Una vez al día, salvo que ya la hayas registrado. Solo para preventivos con una pauta en Medicamentos."
+      label: "Tomar tu preventivo"
+      push_body: "¿Ya lo has tomado hoy?"
+      push_title: "Tu recordatorio"
+    unsupported: "Este navegador no puede mostrar recordatorios. En un iPhone o iPad, añade la app a la pantalla de inicio y ábrela desde ahí."
+  users:
+    reminders:
+      update:
+        failed: "No se pudo guardar el recordatorio."
+        updated: "Recordatorio guardado."

@@ -29,6 +29,7 @@ de:
           medications: "Die Medikamente, die Sie anlegen, mit Dosen, Einheiten und Einnahmeplänen."
           photos: "Fotos, die Sie freiwillig an einen Eintrag anhängen. Standort- und andere Metadaten werden vor der Anzeige entfernt."
           preferences: "Ihre Sprache und Ihr Zeitformat sowie welche Hinweise Sie bereits gesehen haben."
+          reminders: "Wenn Sie Erinnerungen einschalten: deren Uhrzeiten, Ihre Zeitzone und die Adresse, an die wir sie auf Wunsch Ihres Browsers schicken."
       contact:
         body: "Wenn Sie Fragen zu dieser Erklärung oder zu Ihren Daten haben, erreichen Sie uns unter:"
         heading: "14. Kontakt"
@@ -77,6 +78,7 @@ de:
         heading: "7. Weitergabe"
         legal: "Wir können Daten offenlegen, wenn dies gesetzlich vorgeschrieben ist oder zum Schutz unserer Rechte, unseres Eigentums oder unserer Sicherheit erforderlich ist."
         no_sale: "Wir verkaufen, tauschen oder vermieten Ihre Daten an niemanden."
+        reminders: "Erinnerungen erreichen Ihren Browser über die Server seines Herstellers: Google, Apple, Mozilla oder Microsoft, auch außerhalb der EU. Diese sehen, dass und wann eine Nachricht an Ihren Browser geht, aber nicht, was darin steht: Sie ist verschlüsselt und erwähnt weder Kopfschmerzen noch Medikamente. Erinnerungen sind aus, bis Sie sie einschalten, und mit dem Abmelden enden sie in diesem Browser."
         share_links: "Sie entscheiden, was Sie teilen. Ein von Ihnen erstellter Freigabelink zeigt allen, die ihn haben, Ihre Einträge und Diagramme, nur zum Lesen und ohne Fotos, bis Sie ihn widerrufen oder er nach 30 Tagen abläuft."
       storage:
         access: "Nur der Betreiber hat Zugriff auf die Server. Befehle in der Datenbankkonsole dort werden aufgezeichnet, und sie zeigt verschlüsselte Daten erst nach Angabe eines Grundes."

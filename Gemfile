@@ -116,3 +116,4 @@ gem "rack-attack", "~> 6.7"
 
 # Records what is typed in a production console, and keeps encrypted data hidden in it
 gem "console1984"
+gem "web-push"

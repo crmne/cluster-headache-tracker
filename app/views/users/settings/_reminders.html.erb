@@ -1,0 +1,16 @@
+<div data-controller="reminders" data-reminders-key-value="<%= PushSubscription.public_key %>" data-reminders-url-value="<%= settings_push_subscription_path %>"
+     data-reminders-active-value="<%= current_user.reminders.any? %>">
+  <%= render "users/settings/section", id: "reminders", heading: t("reminders.heading") do %>
+    <div data-reminders-target="unsupported" hidden class="px-4 py-3 text-base-content/70"><%= t("reminders.unsupported") %></div>
+    <div data-reminders-target="blocked" hidden class="px-4 py-3" role="alert"><%= t("reminders.blocked") %></div>
+    <div data-reminders-target="elsewhere" hidden class="flex flex-wrap items-center gap-3 px-4 py-3">
+      <span class="grow"><%= t("reminders.elsewhere") %></span>
+      <button type="button" class="btn btn-outlined" data-action="reminders#allowHere"><%= t("reminders.allow_here") %></button>
+    </div>
+    <div data-reminders-target="choices" class="divide-y divide-base-content/10">
+      <% Reminder::KINDS.each do |kind| %>
+        <%= render "users/settings/reminder", kind: kind %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

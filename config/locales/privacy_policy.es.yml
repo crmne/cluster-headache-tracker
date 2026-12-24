@@ -29,6 +29,7 @@ es:
           medications: "Los medicamentos que añades, con sus dosis, unidades y pautas."
           photos: "Las fotos que decides adjuntar a un registro. La ubicación y otros metadatos se eliminan antes de mostrarlas."
           preferences: "Tu idioma y formato de hora, y qué avisos ya has visto."
+          reminders: "Si activas los recordatorios: sus horas, tu zona horaria y la dirección que nos da tu navegador para enviártelos."
       contact:
         body: "Si tienes preguntas sobre esta política o sobre tus datos, escríbenos a:"
         heading: "14. Contacto"
@@ -77,6 +78,7 @@ es:
         heading: "7. Compartir"
         legal: "Podemos revelar información si lo exige la ley o para proteger nuestros derechos, bienes o seguridad."
         no_sale: "No vendemos, intercambiamos ni alquilamos tus datos a nadie."
+        reminders: "Los recordatorios llegan a tu navegador a través de los servidores de su fabricante: Google, Apple, Mozilla o Microsoft, que pueden estar fuera de la UE. Ven que se envía un mensaje a tu navegador y cuándo, pero no lo que dice: va cifrado y no menciona cefaleas ni medicamentos. Los recordatorios están desactivados hasta que los activas, y al cerrar sesión dejan de llegar a ese navegador."
         share_links: "Tú decides qué compartir. Un enlace para compartir que crees permite a cualquiera que lo tenga ver tus registros y gráficos, solo lectura y sin fotos, hasta que lo revoques o caduque a los 30 días."
       storage:
         access: "Solo el responsable del servicio tiene acceso a los servidores. Los comandos escritos en la consola de la base de datos quedan registrados, y esta solo muestra datos cifrados después de indicar un motivo."

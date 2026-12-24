@@ -1,0 +1,23 @@
+de:
+  reminders:
+    allow_here: "Hier anzeigen"
+    blocked: "Ihr Browser blockiert Mitteilungen dieser Website. Erlauben Sie sie in den Einstellungen und versuchen Sie es noch einmal."
+    check_in:
+      explanation: "Abends, nur während einer Episode und nur, wenn Sie an dem Tag noch keine Attacke eingetragen haben."
+      label: "Attacken heute?"
+      push_body: "Tippen Sie hier, um etwas nachzutragen."
+      push_title: "Wie war Ihr Tag?"
+    elsewhere: "Auf diesem Gerät erscheinen Ihre Erinnerungen noch nicht."
+    heading: "Erinnerungen"
+    turned_off: "Aus"
+    preventives:
+      explanation: "Einmal am Tag, außer Sie haben die Einnahme schon eingetragen. Nur für vorbeugende Mittel mit einem Einnahmeplan unter „Medikamente“."
+      label: "Vorbeugung nehmen"
+      push_body: "Schon genommen heute?"
+      push_title: "Ihre Erinnerung"
+    unsupported: "Dieser Browser kann keine Erinnerungen anzeigen. Fügen Sie die App auf iPhone oder iPad zum Home-Bildschirm hinzu und öffnen Sie sie von dort."
+  users:
+    reminders:
+      update:
+        failed: "Die Erinnerung konnte nicht gespeichert werden."
+        updated: "Erinnerung gespeichert."

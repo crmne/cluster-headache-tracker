@@ -29,6 +29,7 @@ en:
           medications: "The medications you add, with their doses, units and schedules."
           photos: "Photos you choose to attach to a log. Location and other metadata are removed before they're shown."
           preferences: "Your language and time format, and which notices you've already seen."
+          reminders: "If you turn on reminders: their times, your time zone, and the address your browser gives us to send them to."
       contact:
         body: "If you have any questions about this policy or your data, please contact us at:"
         heading: "14. Contact"
@@ -77,6 +78,7 @@ en:
         heading: "7. Sharing"
         legal: "We may disclose information if required by law or to protect our rights, property, or safety."
         no_sale: "We do not sell, trade, or rent your data to anyone."
+        reminders: "Reminders reach your browser through its maker's servers: Google's, Apple's, Mozilla's or Microsoft's, which can be outside the EU. They see that a message is sent to your browser and when, but not what it says: it's encrypted, and doesn't mention headaches or medications. Reminders are off until you turn them on, and signing out stops them on that browser."
         share_links: "You decide what to share. A share link you create lets anyone who has it see your logs and charts, read-only and without photos, until you revoke it or it expires after 30 days."
       storage:
         access: "Only the maintainer can access the servers. Commands typed in the database console there are recorded, and it shows encrypted data only after a reason is given."

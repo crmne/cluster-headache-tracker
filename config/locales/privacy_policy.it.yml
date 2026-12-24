@@ -29,6 +29,7 @@ it:
           medications: "I farmaci che aggiungi, con dosi, unità e schemi di assunzione."
           photos: "Le foto che scegli di allegare a una registrazione. La posizione e gli altri metadati vengono rimossi prima della visualizzazione."
           preferences: "La lingua e il formato dell'ora, e quali avvisi hai già visto."
+          reminders: "Se attivi i promemoria: gli orari, il tuo fuso orario e l'indirizzo che il browser ci dà per inviarteli."
       contact:
         body: "Per domande su questa informativa o sui tuoi dati, scrivici a:"
         heading: "14. Contatti"
@@ -77,6 +78,7 @@ it:
         heading: "7. Condivisione"
         legal: "Potremmo divulgare informazioni se richiesto dalla legge o per proteggere i nostri diritti, beni o la nostra sicurezza."
         no_sale: "Non vendiamo, scambiamo né affittiamo i tuoi dati a nessuno."
+        reminders: "I promemoria arrivano al tuo browser attraverso i server di chi lo produce: Google, Apple, Mozilla o Microsoft, che possono trovarsi fuori dall'UE. Vedono che viene inviato un messaggio al tuo browser e quando, ma non cosa dice: è cifrato e non parla di cefalee né di farmaci. I promemoria sono disattivati finché non li attivi, e se esci dall'account smettono di arrivare a quel browser."
         share_links: "Decidi tu cosa condividere. Un link di condivisione che crei permette a chiunque lo abbia di vedere le tue registrazioni e i grafici, in sola lettura e senza foto, finché non lo revochi o scade dopo 30 giorni."
       storage:
         access: "Solo il gestore ha accesso ai server. I comandi digitati nella console del database vengono registrati, e la console mostra i dati cifrati solo dopo che è stato indicato un motivo."

@@ -1,0 +1,23 @@
+en:
+  reminders:
+    allow_here: "Show them here"
+    blocked: "Your browser is blocking notifications from this site. Allow them in its settings, then try again."
+    check_in:
+      explanation: "In the evening, only during a cycle and only if you haven't logged an attack that day."
+      label: "Any attacks today?"
+      push_body: "Tap to note anything you haven't yet."
+      push_title: "How was today?"
+    elsewhere: "Your reminders don't show on this device yet."
+    heading: "Reminders"
+    turned_off: "Off"
+    preventives:
+      explanation: "Once a day, unless you've already logged it. Only for preventives with a schedule in Medications."
+      label: "Take your preventive"
+      push_body: "Have you taken it today?"
+      push_title: "Your reminder"
+    unsupported: "This browser can't show reminders. On an iPhone or iPad, add the app to your Home Screen and open it from there."
+  users:
+    reminders:
+      update:
+        failed: "That reminder couldn't be saved."
+        updated: "Reminder saved."

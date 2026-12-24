@@ -17,6 +17,10 @@
     <%= render "users/settings/link", label: t("users.settings.show.recovery_code"), path: recovery_code_path, value: current_user.recovery_code? ? t("users.settings.show.recovery_code_created") : t("users.settings.show.create_one") %>
   <% end %>
 
+  <% if PushSubscription.available? && !hotwire_native_app? %>
+    <%= render "users/settings/reminders" %>
+  <% end %>
+
   <%= render "users/settings/section", id: "preferences", heading: t("users.settings.show.display") do %>
     <%= render "users/settings/setting", label: t("users.settings.show.language"), value: current_user.locale_in_database ? language_name(current_user.locale_in_database) : t("users.settings.show.automatic") do %>
       <%= render "users/settings/choices", name: :locale, current: current_user.locale,

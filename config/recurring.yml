@@ -28,3 +28,8 @@ production:
     class: CheckHelpChatScriptJob
     queue: default
     schedule: every day at 6am
+
+  deliver_reminders:
+    class: DeliverRemindersJob
+    queue: default
+    schedule: every 10 minutes
