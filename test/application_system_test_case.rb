@@ -1,5 +1,18 @@
 require "test_helper"
 
+# Capybara 3.40 resets the browser by clearing the storage of origin "*", which
+# Chrome 159 no longer takes: clear the one origin the tests visit instead.
+Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
+  private
+    def execute_cdp(command, params = {})
+      if params[:origin] == "*"
+        super(command, params.merge(origin: Capybara.current_session.server.base_url))
+      else
+        super
+      end
+    end
+end)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
 
