@@ -116,10 +116,9 @@ class DemoAccount
     def trigger_for(hour)
       key = if hour.between?(0, 5) then "sleep_disruption"
       elsif random.rand < 0.3 then "alcohol"
-      else "none_noted"
       end
 
-      I18n.t("headache_log_samples.triggers.#{key}", locale: :en)
+      I18n.t("headache_log_samples.triggers.#{key}", locale: :en) if key
     end
 
     def treat(log, intensity:, minutes:)

@@ -116,14 +116,14 @@ class HeadacheLogPrintsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#medication_insights li", text: /Oxygen/
-    assert_select "#headache_log_entries .medication-tag", text: /Sumatriptan · 6 mg/
+    assert_select "#headache_log_entries li li", text: /Sumatriptan\s.*· 6 mg/m
   end
 
   test "filters the report by medication" do
     get headache_log_print_url(medication: "zolmi")
 
     assert_response :success
-    assert_select "#headache_log_entries .medication-tag", text: /Zolmitriptan/
-    assert_select "#headache_log_entries .medication-tag", text: /Sumatriptan/, count: 0
+    assert_select "#headache_log_entries li li", text: /Zolmitriptan/
+    assert_select "#headache_log_entries li li", text: /Sumatriptan/, count: 0
   end
 end

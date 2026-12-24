@@ -108,7 +108,7 @@ class SharedLogsControllerTest < ActionDispatch::IntegrationTest
     get shared_logs_url(token: @share_token.token)
 
     assert_select "#medication_insights li", text: /Sumatriptan/
-    assert_select "#headache_log_entries .medication-tag", text: /Oxygen/
+    assert_select "#headache_log_entries li li", text: /Oxygen/
   end
 
   test "pauses the link while its owner hasn't consented to health data processing" do
