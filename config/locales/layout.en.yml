@@ -87,7 +87,7 @@ en:
       start_free_tracking: Start Free Tracking
       template: Template
     welcome_modal:
-      password_warning_html: "<strong>Write down your password.</strong> No email = real privacy, but also no password resets. That's the trade-off."
+      password_warning_html: "<strong>Write down your recovery code.</strong> No email = real privacy, but it also means that code is the only way back in if you forget your password. Create one in Settings."
       start: Start Tracking
       step_1_body: One tap when the beast arrives.
       step_1_title: Hit the New button when it hits

@@ -44,7 +44,7 @@ it:
         already_have_account: Hai già un account?
         no_email_html: "<strong>Nessuna email richiesta</strong>: scegli un nome utente e inizia."
         privacy_title: La privacy prima di tutto
-        remember_password_html: "<strong>Ricorda la tua password</strong>: se la perdi, è persa per sempre. Non possiamo recuperarla perché non conserviamo la tua email."
+        remember_password_html: "<strong>Annota un codice di recupero</strong> dopo l'accesso. Senza, una password dimenticata non si può cambiare, perché non abbiamo la tua email."
         submit: Inizia gratis
         subtitle: Crea un account privato, solo con nome utente
         title: Inizia gratis

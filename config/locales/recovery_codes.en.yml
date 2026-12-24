@@ -1,0 +1,37 @@
+en:
+  activerecord:
+    errors:
+      models:
+        user:
+          wrong_recovery_code: "That username and recovery code don't belong together."
+  users:
+    password_recoveries:
+      create:
+        recovered: "Your new password is set. That recovery code is used up, so create a new one."
+      new:
+        confirm_new_password: "Repeat the new password"
+        explanation: "Use the recovery code you wrote down to set a new one."
+        new_password: "New password"
+        no_code: "No recovery code? Then we can't let you back in, because we don't know who you are. That's what keeps your diary private. You can create a new account."
+        recovery_code: "Recovery code"
+        submit: "Set the new password"
+        title: "Forgot your password?"
+    recovery_codes:
+      create:
+        done: "I've written it down"
+        explanation: "We only show it once. Keep it with your username, %{username}, somewhere only you can find."
+        heading: "Write this down now"
+      reminder:
+        explanation: "Write down a recovery code to be safe."
+        heading: "Forgetting your password would lock you out."
+      show:
+        create: "Create my code"
+        create_another: "Create a new code"
+        explanation: "We don't have your email address, so a forgotten password can only be replaced with a recovery code. Write it down and keep it somewhere safe."
+        heading: "Get a recovery code"
+        later: "Not now"
+        replaces: "You already have one. Creating another makes the old one stop working."
+        title: "Recovery code"
+    sessions:
+      create:
+        new_username: "We replaced your email address with a made-up username, %{username}. Use it from now on, or change it in Settings."

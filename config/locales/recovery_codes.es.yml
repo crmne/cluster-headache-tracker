@@ -1,0 +1,37 @@
+es:
+  activerecord:
+    errors:
+      models:
+        user:
+          wrong_recovery_code: "Ese nombre de usuario y ese código de recuperación no van juntos."
+  users:
+    password_recoveries:
+      create:
+        recovered: "Tu nueva contraseña está guardada. Ese código de recuperación ya no sirve, así que crea otro."
+      new:
+        confirm_new_password: "Repite la nueva contraseña"
+        explanation: "Usa el código de recuperación que anotaste para elegir otra."
+        new_password: "Nueva contraseña"
+        no_code: "¿No tienes código de recuperación? Entonces no podemos dejarte entrar, porque no sabemos quién eres. Eso es lo que mantiene privado tu diario. Puedes crear una cuenta nueva."
+        recovery_code: "Código de recuperación"
+        submit: "Guardar la nueva contraseña"
+        title: "¿Has olvidado tu contraseña?"
+    recovery_codes:
+      create:
+        done: "Ya lo he anotado"
+        explanation: "Solo lo mostramos una vez. Guárdalo con tu nombre de usuario, %{username}, donde solo tú puedas encontrarlo."
+        heading: "Anótalo ahora"
+      reminder:
+        explanation: "Anota un código de recuperación por si acaso."
+        heading: "Si olvidas tu contraseña, no podrás entrar."
+      show:
+        create: "Crear mi código"
+        create_another: "Crear otro código"
+        explanation: "No tenemos tu correo, así que una contraseña olvidada solo se puede cambiar con un código de recuperación. Anótalo y guárdalo en un lugar seguro."
+        heading: "Consigue un código de recuperación"
+        later: "Ahora no"
+        replaces: "Ya tienes uno. Si creas otro, el anterior dejará de funcionar."
+        title: "Código de recuperación"
+    sessions:
+      create:
+        new_username: "Hemos cambiado tu correo por un nombre de usuario inventado: %{username}. Úsalo a partir de ahora o cámbialo en Configuración."

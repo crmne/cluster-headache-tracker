@@ -85,6 +85,8 @@ Rails.application.routes.draw do
 
   resource :health_data_consent, only: %i[ show create ], path: "consent", controller: "users/health_data_consents"
 
+  resource :recovery_code, only: %i[ show create ], path: "recovery-code", controller: "users/recovery_codes"
+  resource :password_recovery, only: %i[ new create ], path: "forgot-password", path_names: { new: "" }, controller: "users/password_recoveries"
   resource :private_username, only: %i[ show update ], path: "choose-username", controller: "users/private_usernames"
 
   resource :settings, only: :show, controller: "users/settings"

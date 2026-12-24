@@ -44,7 +44,7 @@ en:
         already_have_account: Already have an account?
         no_email_html: "<strong>No email required</strong> - just choose a username to get started."
         privacy_title: Privacy-First Design
-        remember_password_html: "<strong>Remember your password</strong> - if you lose it, it's gone forever. We can't recover it because we don't store your email."
+        remember_password_html: "<strong>Write down a recovery code</strong> once you're in. Without one, a forgotten password can't be replaced, because we don't have your email address."
         submit: Start Free Tracking
         subtitle: Create a private username-only account
         title: Start Free Tracking

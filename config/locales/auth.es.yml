@@ -44,7 +44,7 @@ es:
         already_have_account: "¿Ya tienes una cuenta?"
         no_email_html: "<strong>Sin correo electrónico</strong>: solo elige un nombre de usuario para empezar."
         privacy_title: Privacidad desde el diseño
-        remember_password_html: "<strong>Recuerda tu contraseña</strong>: si la pierdes, se pierde para siempre. No podemos recuperarla porque no guardamos tu correo."
+        remember_password_html: "<strong>Anota un código de recuperación</strong> cuando entres. Sin él no se puede cambiar una contraseña olvidada, porque no tenemos tu correo."
         submit: Empieza gratis
         subtitle: Crea una cuenta privada, solo con nombre de usuario
         title: Empieza gratis

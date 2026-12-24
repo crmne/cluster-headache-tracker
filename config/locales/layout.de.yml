@@ -87,7 +87,7 @@ de:
       start_free_tracking: Kostenlos starten
       template: Vorlage
     welcome_modal:
-      password_warning_html: "<strong>Notieren Sie sich Ihr Passwort.</strong> Keine E-Mail-Adresse bedeutet echte Privatsphäre – aber auch, dass sich das Passwort nicht zurücksetzen lässt."
+      password_warning_html: "<strong>Notieren Sie sich Ihren Wiederherstellungscode.</strong> Keine E-Mail-Adresse bedeutet echte Privatsphäre – aber auch, dass Sie nach einem vergessenen Passwort nur mit diesem Code wieder hineinkommen. Erstellen Sie ihn in den Einstellungen."
       start: Loslegen
       step_1_body: Ein Tipp, sobald die Attacke beginnt.
       step_1_title: Bei einer Attacke auf „Neu“ tippen

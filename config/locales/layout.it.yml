@@ -87,7 +87,7 @@ it:
       start_free_tracking: Inizia gratis
       template: Modello
     welcome_modal:
-      password_warning_html: "<strong>Annota la tua password.</strong> Niente email significa vera privacy, ma anche nessun recupero della password. È questo il compromesso."
+      password_warning_html: "<strong>Annota il tuo codice di recupero.</strong> Niente email significa vera privacy, ma quel codice è anche l'unico modo per rientrare se dimentichi la password. Crealo nelle Impostazioni."
       start: Inizia
       step_1_body: Un tocco appena arriva l'attacco.
       step_1_title: Tocca "Nuovo" quando inizia l'attacco

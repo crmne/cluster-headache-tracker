@@ -79,7 +79,7 @@ it:
           question: Posso esportare i miei dati?
         heading: "🔒 Privacy e sicurezza"
         no_email:
-          answer: Perché quando alle 3 di notte sei disperato non ti serve un altro reset della password. Scegli un nome utente e inizia. Password dimenticata? Mi dispiace, è il prezzo di una privacy vera.
+          answer: Perché quando alle 3 di notte sei disperato non ti serve un altro reset della password. Scegli un nome utente e inizia. Annota il tuo codice di recupero, perché è l'unico modo per rientrare se dimentichi la password. È il prezzo di una privacy vera.
           question: Perché non serve l'email per registrarsi?
         private:
           answer: Sì. Nessuna email richiesta, nessuna pubblicità, nessuna vendita di dati. Le pagine pubbliche usano statistiche aggregate rispettose della privacy, ma le tue registrazioni restano private e sono conservate in Germania. L'ho creato per noi, non per raccogliere dati.

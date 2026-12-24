@@ -79,7 +79,7 @@ es:
           question: "¿Puedo exportar mis datos?"
         heading: "🔒 Privacidad y seguridad"
         no_email:
-          answer: Porque a las 3 de la madrugada, desesperado, no necesitas otro restablecimiento de contraseña. Elige un nombre de usuario y empieza. ¿Olvidaste la contraseña? Lo siento, es el precio de una privacidad real.
+          answer: Porque a las 3 de la madrugada, desesperado, no necesitas otro restablecimiento de contraseña. Elige un nombre de usuario y empieza. Anota tu código de recuperación, porque es la única forma de volver a entrar si olvidas la contraseña. Es el precio de una privacidad real.
           question: "¿Por qué no hace falta correo electrónico?"
         private:
           answer: Sí. Sin correo electrónico, sin anuncios y sin venta de datos. Las páginas públicas usan estadísticas agregadas que respetan la privacidad, pero tus registros de cefalea son privados y se almacenan en Alemania. Lo creé para nosotros, no para recopilar datos.

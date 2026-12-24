@@ -44,7 +44,7 @@ de:
         already_have_account: Sie haben bereits ein Konto?
         no_email_html: "<strong>Keine E-Mail-Adresse nötig</strong> – wählen Sie einfach einen Benutzernamen."
         privacy_title: Datenschutz von Anfang an
-        remember_password_html: "<strong>Merken Sie sich Ihr Passwort</strong> – wenn Sie es verlieren, ist es für immer weg. Wir können es nicht wiederherstellen, weil wir Ihre E-Mail-Adresse nicht speichern."
+        remember_password_html: "<strong>Notieren Sie sich einen Wiederherstellungscode</strong>, sobald Sie angemeldet sind. Ohne ihn lässt sich ein vergessenes Passwort nicht ersetzen, denn wir haben Ihre E-Mail-Adresse nicht."
         submit: Kostenlos starten
         subtitle: Erstellen Sie ein privates Konto – nur mit Benutzernamen
         title: Kostenlos starten

@@ -14,7 +14,7 @@ class HealthDataConsentTest < ApplicationSystemTestCase
     check "health_data_consent"
     click_button "Start Free Tracking"
 
-    assert_current_path headache_logs_path
+    assert_current_path recovery_code_path
     assert User.find_by(username: "newpatient").consented?
   end
 

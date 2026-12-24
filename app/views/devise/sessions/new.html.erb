@@ -40,6 +40,7 @@
           </div>
 
           <%= f.submit t("auth.shared.sign_in"), class: "btn btn-primary w-full mt-4" %>
+          <p class="text-center"><%= link_to t("users.password_recoveries.new.title"), new_password_recovery_path, class: "link" %></p>
         </div>
       <% end %>
 

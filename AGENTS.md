@@ -72,6 +72,7 @@ This app is user-scoped and intentionally simple:
 
 - `User` authenticates with Devise using username/password.
 - Nothing in an account may say who the person is, since it holds health data. Usernames can't be email addresses (`User::PrivateUsername`), and are encrypted deterministically, so look one up by its exact value and search in Ruby. People with one from before are asked for another when they open a page (`PrivateUsernameRequired`, at `/choose-username`), never during an attack; `bin/rails usernames:count` says how many are left. `bin/rails usernames:notify` writes to them, and `ReplaceIdentifyingUsernamesJob` gives those who haven't changed it 30 days later a made-up one (`User::MadeUpUsername`, a keyed digest of the address, so signing in with the address still finds the account). Never add an email field.
+- A forgotten password is replaced with a recovery code (`User::RecoveryCode`), shown once at `/recovery-code` and stored as a hash; `/forgot-password` takes it.
 - `email_required?` is disabled, so email is not part of the product model.
 - Admin access is currently a simple username check: `current_user.admin?` is true only for `username == "carmine"`.
 - Custom Devise controllers redirect native-app logins back into the Hotwire Native flow.

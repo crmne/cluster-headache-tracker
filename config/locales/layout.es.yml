@@ -87,7 +87,7 @@ es:
       start_free_tracking: Empieza gratis
       template: Plantilla
     welcome_modal:
-      password_warning_html: "<strong>Anota tu contraseña.</strong> Sin correo electrónico hay privacidad real, pero tampoco se puede restablecer la contraseña. Ese es el precio."
+      password_warning_html: "<strong>Anota tu código de recuperación.</strong> Sin correo electrónico hay privacidad real, pero ese código es también la única forma de volver a entrar si olvidas la contraseña. Créalo en Configuración."
       start: Empezar
       step_1_body: Un toque en cuanto llegue la crisis.
       step_1_title: Pulsa «Nueva» cuando empiece

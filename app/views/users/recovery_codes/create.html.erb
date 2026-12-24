@@ -1,0 +1,12 @@
+<% content_for :title, t("users.recovery_codes.show.title") %>
+
+<div class="flex items-center justify-center min-h-[60vh]">
+  <div class="card bg-base-100 shadow-md w-full max-w-md mx-4">
+    <div class="card-body">
+      <h2 class="text-2xl font-bold"><%= t(".heading") %></h2>
+      <p id="recovery_code" class="my-4 rounded-box bg-base-200 p-4 text-center font-mono text-2xl font-bold break-words select-all"><%= @recovery_code %></p>
+      <p class="text-base-content/70"><%= t(".explanation", username: current_user.username) %></p>
+      <%= link_to t(".done"), headache_logs_path, class: "btn btn-primary w-full mt-4" %>
+    </div>
+  </div>
+</div>

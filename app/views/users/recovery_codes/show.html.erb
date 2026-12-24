@@ -1,0 +1,17 @@
+<% content_for :title, t(".title") %>
+
+<div class="flex items-center justify-center min-h-[60vh]">
+  <div class="card bg-base-100 shadow-md w-full max-w-md mx-4">
+    <div class="card-body">
+      <h2 class="text-2xl font-bold"><%= t(".heading") %></h2>
+      <p class="text-base-content/70"><%= t(".explanation") %></p>
+      <% if current_user.recovery_code? %>
+        <p class="text-base-content/70"><%= t(".replaces") %></p>
+      <% end %>
+      <%#- Shown once in the response, never at an address that can be opened again %>
+      <%= button_to current_user.recovery_code? ? t(".create_another") : t(".create"), recovery_code_path,
+            form: { data: { turbo: false }, class: "mt-4" }, class: "btn btn-primary w-full" %>
+      <%= link_to t(".later"), headache_logs_path, class: "btn btn-ghost w-full" %>
+    </div>
+  </div>
+</div>

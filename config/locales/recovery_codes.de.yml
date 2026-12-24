@@ -1,0 +1,37 @@
+de:
+  activerecord:
+    errors:
+      models:
+        user:
+          wrong_recovery_code: "Dieser Benutzername und dieser Wiederherstellungscode gehören nicht zusammen."
+  users:
+    password_recoveries:
+      create:
+        recovered: "Ihr neues Passwort ist gespeichert. Der Wiederherstellungscode ist damit verbraucht, erstellen Sie also einen neuen."
+      new:
+        confirm_new_password: "Neues Passwort wiederholen"
+        explanation: "Mit dem Wiederherstellungscode, den Sie sich notiert haben, legen Sie ein neues fest."
+        new_password: "Neues Passwort"
+        no_code: "Kein Wiederherstellungscode? Dann können wir Sie nicht wieder hereinlassen, denn wir wissen nicht, wer Sie sind. Genau das hält Ihr Tagebuch privat. Sie können ein neues Konto erstellen."
+        recovery_code: "Wiederherstellungscode"
+        submit: "Neues Passwort festlegen"
+        title: "Passwort vergessen?"
+    recovery_codes:
+      create:
+        done: "Ich habe ihn notiert"
+        explanation: "Wir zeigen ihn nur einmal. Bewahren Sie ihn zusammen mit Ihrem Benutzernamen, %{username}, an einem Ort auf, den nur Sie kennen."
+        heading: "Notieren Sie das jetzt"
+      reminder:
+        explanation: "Notieren Sie sich zur Sicherheit einen Wiederherstellungscode."
+        heading: "Ein vergessenes Passwort würde Sie aussperren."
+      show:
+        create: "Code erstellen"
+        create_another: "Neuen Code erstellen"
+        explanation: "Wir haben Ihre E-Mail-Adresse nicht. Ein vergessenes Passwort lässt sich deshalb nur mit einem Wiederherstellungscode ersetzen. Notieren Sie ihn und bewahren Sie ihn sicher auf."
+        heading: "Holen Sie sich einen Wiederherstellungscode"
+        later: "Jetzt nicht"
+        replaces: "Sie haben schon einen. Wenn Sie einen neuen erstellen, gilt der alte nicht mehr."
+        title: "Wiederherstellungscode"
+    sessions:
+      create:
+        new_username: "Wir haben Ihre E-Mail-Adresse durch einen erfundenen Benutzernamen ersetzt: %{username}. Verwenden Sie ab jetzt diesen, oder ändern Sie ihn in den Einstellungen."

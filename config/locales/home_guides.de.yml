@@ -79,7 +79,7 @@ de:
           question: Kann ich meine Daten exportieren?
         heading: "🔒 Datenschutz & Sicherheit"
         no_email:
-          answer: Weil Sie um 3 Uhr nachts in größter Not nicht noch ein Passwort zurücksetzen wollen. Benutzernamen wählen, loslegen. Passwort vergessen? Tut mir leid – das ist der Preis für echten Datenschutz.
+          answer: Weil Sie um 3 Uhr nachts in größter Not nicht noch ein Passwort zurücksetzen wollen. Benutzernamen wählen, loslegen. Notieren Sie sich Ihren Wiederherstellungscode, denn nur damit kommen Sie nach einem vergessenen Passwort wieder hinein. Das ist der Preis für echten Datenschutz.
           question: Warum keine Anmeldung per E-Mail?
         private:
           answer: Ja. Keine E-Mail-Adresse nötig, keine Werbung, kein Verkauf von Daten. Die öffentlichen Seiten nutzen datenschutzfreundliche, zusammengefasste Statistiken, aber Ihre Kopfschmerzeinträge bleiben privat und werden in Deutschland gespeichert. Ich habe das für uns gebaut, nicht um Daten zu sammeln.

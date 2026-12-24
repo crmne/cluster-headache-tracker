@@ -1,0 +1,37 @@
+it:
+  activerecord:
+    errors:
+      models:
+        user:
+          wrong_recovery_code: "Questo nome utente e questo codice di recupero non corrispondono."
+  users:
+    password_recoveries:
+      create:
+        recovered: "La nuova password è salvata. Quel codice di recupero non vale più, quindi creane uno nuovo."
+      new:
+        confirm_new_password: "Ripeti la nuova password"
+        explanation: "Usa il codice di recupero che hai annotato per sceglierne una nuova."
+        new_password: "Nuova password"
+        no_code: "Non hai un codice di recupero? Allora non possiamo farti rientrare, perché non sappiamo chi sei. È questo che tiene privato il tuo diario. Puoi creare un nuovo account."
+        recovery_code: "Codice di recupero"
+        submit: "Salva la nuova password"
+        title: "Password dimenticata?"
+    recovery_codes:
+      create:
+        done: "L'ho annotato"
+        explanation: "Lo mostriamo una volta sola. Conservalo con il tuo nome utente, %{username}, dove puoi trovarlo solo tu."
+        heading: "Annotalo adesso"
+      reminder:
+        explanation: "Per sicurezza, annota un codice di recupero."
+        heading: "Se dimentichi la password, resti fuori."
+      show:
+        create: "Crea il mio codice"
+        create_another: "Crea un nuovo codice"
+        explanation: "Non abbiamo la tua email, quindi una password dimenticata si può cambiare solo con un codice di recupero. Annotalo e conservalo in un posto sicuro."
+        heading: "Crea un codice di recupero"
+        later: "Non ora"
+        replaces: "Ne hai già uno. Se ne crei un altro, quello vecchio smette di funzionare."
+        title: "Codice di recupero"
+    sessions:
+      create:
+        new_username: "Abbiamo sostituito la tua email con un nome utente inventato: %{username}. Usa questo da ora in poi, oppure cambialo nelle Impostazioni."

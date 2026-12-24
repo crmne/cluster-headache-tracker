@@ -79,7 +79,7 @@ en:
           question: Can I export my data?
         heading: "🔒 Privacy & Security"
         no_email:
-          answer: Because when you're desperate at 3 AM, you don't need another password reset. Pick a username, start tracking. Lost password? Sorry, that's the price of real privacy.
+          answer: Because when you're desperate at 3 AM, you don't need another password reset. Pick a username, start tracking. Write down your recovery code, because it's the only way back in if you forget your password. That's the price of real privacy.
           question: Why no email signup?
         private:
           answer: Yes. No email required, no ads, no selling data. Public pages use privacy-friendly aggregate analytics, but your headache logs stay private and stored in Germany. I built this for us, not to harvest data.

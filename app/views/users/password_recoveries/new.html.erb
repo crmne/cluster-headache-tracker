@@ -1,0 +1,39 @@
+<% content_for :title, t(".title") %>
+
+<div class="flex items-center justify-center min-h-[60vh]">
+  <div class="card bg-base-100 shadow-md w-full max-w-md mx-4">
+    <div class="card-body">
+      <h2 class="text-2xl font-bold"><%= t(".title") %></h2>
+      <p class="text-base-content/70 mb-4"><%= t(".explanation") %></p>
+
+      <% if @user.errors.any? %>
+        <div class="alert alert-error mb-4" role="alert">
+          <%= heroicon "x-circle", variant: "mini", class: "w-5 h-5" %>
+          <span><%= @user.errors.full_messages.to_sentence %></span>
+        </div>
+      <% end %>
+
+      <%= form_with scope: :user, url: password_recovery_path, data: { turbo: false }, class: "space-y-4" do |form| %>
+        <div>
+          <%= form.label :username, t("auth.shared.username"), class: "text-sm font-semibold mb-2 block" %>
+          <%= form.text_field :username, value: params.dig(:user, :username), required: true, autocomplete: "username", autocapitalize: "none", spellcheck: false, class: "input input-bordered w-full" %>
+        </div>
+        <div>
+          <%= form.label :recovery_code, t(".recovery_code"), class: "text-sm font-semibold mb-2 block" %>
+          <%= form.text_field :recovery_code, required: true, autocomplete: "off", autocapitalize: "characters", spellcheck: false, placeholder: "XXXX-XXXX-XXXX-XXXX", class: "input input-bordered w-full font-mono" %>
+        </div>
+        <div>
+          <%= form.label :password, t(".new_password"), class: "text-sm font-semibold mb-2 block" %>
+          <%= form.password_field :password, required: true, autocomplete: "new-password", class: "input input-bordered w-full" %>
+        </div>
+        <div>
+          <%= form.label :password_confirmation, t(".confirm_new_password"), class: "text-sm font-semibold mb-2 block" %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "input input-bordered w-full" %>
+        </div>
+        <%= form.submit t(".submit"), class: "btn btn-primary w-full" %>
+      <% end %>
+
+      <p class="text-sm text-base-content/70 mt-4"><%= t(".no_code") %></p>
+    </div>
+  </div>
+</div>
