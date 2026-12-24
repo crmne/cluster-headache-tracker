@@ -5,13 +5,13 @@ de:
         deleted: "Ihr Konto und alle zugehörigen Daten wurden gelöscht."
     changelog_acknowledgements:
       create:
-        failed: Die Neuigkeiten konnten nicht ausgeblendet werden.
+        failed: "Die Neuigkeiten konnten nicht ausgeblendet werden."
     passwords:
       update:
-        updated: Ihr Passwort wurde geändert.
+        updated: "Ihr Passwort wurde geändert."
     preferences:
       update:
-        updated: Ihre Sprach- und Zeiteinstellungen wurden gespeichert.
+        updated: "Gespeichert."
     usernames:
       update:
-        updated: Ihr Benutzername wurde geändert.
+        updated: "Ihr Benutzername wurde geändert."

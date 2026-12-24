@@ -13,12 +13,14 @@ class User < ApplicationRecord
          :rememberable, :validatable
 
   TIME_FORMATS = %w[ 12h 24h ].freeze
+  APPEARANCES = %w[ light dark ].freeze
 
   validates :username, presence: true, uniqueness: true
   validates :locale, inclusion: { in: -> { I18n.available_locales.map(&:to_s) } }, allow_nil: true
   validates :time_format, inclusion: { in: TIME_FORMATS }, allow_nil: true
+  validates :appearance, inclusion: { in: APPEARANCES }, allow_nil: true
 
-  normalizes :locale, :time_format, with: ->(value) { value.presence }, apply_to_nil: true
+  normalizes :locale, :time_format, :appearance, with: ->(value) { value.presence }, apply_to_nil: true
 
   # Devise's lookup at sign-in
   def self.find_for_database_authentication(conditions)

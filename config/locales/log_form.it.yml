@@ -123,6 +123,11 @@ it:
         save: "Salva password"
       show:
         about: "Informazioni"
+        appearance: "Aspetto"
+        appearances:
+          automatic: "Come il dispositivo"
+          dark: "Scuro"
+          light: "Chiaro"
         automatic: "Automatico"
         automatic_language: "Automatico usa la lingua del tuo telefono o browser."
         automatic_time: "Automatico segue la lingua."

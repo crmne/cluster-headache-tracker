@@ -64,7 +64,7 @@ export default class extends Controller {
   }
 
   start() {
-    window.chatwootSettings = { position: "right", type: "standard", darkMode: "auto", locale: this.localeValue, showUnreadMessagesDialog: false }
+    window.chatwootSettings = { position: "right", type: "standard", darkMode: document.body.dataset.appearance || "auto", locale: this.localeValue, showUnreadMessagesDialog: false }
 
     return new Promise((resolve, reject) => {
       const script = document.createElement("script")

@@ -123,6 +123,11 @@ de:
         save: "Passwort speichern"
       show:
         about: "Über die App"
+        appearance: "Erscheinungsbild"
+        appearances:
+          automatic: "Wie auf dem Gerät"
+          dark: "Dunkel"
+          light: "Hell"
         automatic: "Automatisch"
         automatic_language: "Automatisch übernimmt die Sprache Ihres Telefons oder Browsers."
         automatic_time: "Automatisch richtet sich nach der Sprache."

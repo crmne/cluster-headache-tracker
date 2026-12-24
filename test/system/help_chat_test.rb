@@ -4,6 +4,7 @@ class HelpChatSystemTest < ApplicationSystemTestCase
   setup do
     @app = Capybara.app
     Capybara.app = ChatwootStandIn.new(@app)
+    users(:one).update!(welcome_seen_at: Time.current, last_seen_changelog: ChangelogEntry.current.key)
     sign_in users(:one)
   end
 

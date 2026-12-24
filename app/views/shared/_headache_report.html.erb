@@ -7,8 +7,8 @@
 <% generated_on = local_assigns.fetch(:generated_on) { Current.today } %>
 
 <% if show_filters %>
-  <div class="print:hidden join join-vertical w-full mb-4">
-    <%= render "shared/filter_form", user: user %>
+  <div class="mb-4 print:hidden">
+    <%= render "shared/filter_form", url: request.path, user: user %>
   </div>
 <% end %>
 

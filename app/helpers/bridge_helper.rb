@@ -14,6 +14,7 @@ module BridgeHelper
     if hotwire_native_app?
       tag.attributes data: {
         controller: token_list("bridge--theme", "bridge--alert": native_form_controls?),
+        bridge__theme_theme_value: current_appearance,
         bridge__alert_confirm_value: t("bridge.alert.confirm"),
         bridge__alert_destructive_confirm_value: t("bridge.alert.destructive_confirm"),
         bridge__alert_dismiss_value: t("bridge.alert.dismiss")

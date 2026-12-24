@@ -1,13 +1,16 @@
-<details class="collapse bg-base-100 collapse-arrow shadow join-item print:hidden" data-accordion="filters">
-  <summary class="collapse-title text-sm sm:text-base font-medium py-3 sm:py-4">
-    <%= heroicon "funnel", class: "w-5 h-5 mr-2 inline-block" %>
-    <%= t(".title") %>
-    <% active_filters = [params[:start_time], params[:end_time], params[:triggers], params[:medication]].compact.count { |p| p.present? } %>
-    <% if active_filters > 0 %>
-      <span class="badge badge-primary badge-sm ml-2"><%= t(".active", count: active_filters) %></span>
-    <% end %>
+<%# locals: (url:, user:) %>
+<% active_filters = params.values_at(:start_time, :end_time, :triggers, :medication).count(&:present?) %>
+<details class="panel collapse collapse-arrow print:hidden" data-accordion="filters">
+  <summary class="collapse-title font-semibold">
+    <span class="flex items-center gap-2">
+      <%= heroicon "funnel", class: "size-5" %>
+      <%= t(".title") %>
+      <% if active_filters.positive? %>
+        <span class="badge badge-primary"><%= t(".active", count: active_filters) %></span>
+      <% end %>
+    </span>
   </summary>
-  <div class="collapse-content pt-2">
-    <%= render "shared/filter_fields", url: local_assigns[:url], user: local_assigns[:user] || current_user %>
+  <div class="collapse-content">
+    <%= render "shared/filter_fields", url: url, user: user %>
   </div>
 </details>

@@ -14,7 +14,6 @@ en:
       clear: "Clear Filters"
       date_range: "Date Range"
       end: "End"
-      keywords: "Search Keywords"
       medication: "Medication"
       medication_placeholder: "e.g., Oxygen, Sumatriptan"
       start: "Start"

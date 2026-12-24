@@ -1,5 +1,4 @@
 module MedicationsHelper
-  EFFECTIVENESS_EMOJI = { "helped" => "👍", "no_effect" => "➡️", "made_worse" => "👎" }.freeze
   KIND_ICONS = { "abortive" => "bolt", "oxygen" => "cloud", "preventive" => "shield-check", "other" => "beaker" }.freeze
   SUGGESTED_MEDICATIONS = { "Oxygen" => "oxygen", "Sumatriptan" => "abortive", "Zolmitriptan" => "abortive" }.freeze
 
@@ -32,28 +31,6 @@ module MedicationsHelper
 
   def medication_dot(medication)
     tag.span aria: { hidden: true }, class: "inline-block size-2.5 shrink-0 rounded-full", style: "background-color: #{medication.display_color};"
-  end
-
-  # A GitHub-label-like pill in the medication's own color, so a name reads
-  # as a thing that was picked, not free text.
-  def medication_tag(medication, label = medication.name, size: :sm, **options)
-    color = medication.display_color
-
-    tag.span label, **options.except(:class),
-      class: [ "medication-tag inline-block rounded-full font-semibold leading-tight whitespace-normal",
-        size == :lg ? "px-3 py-1.5 text-sm" : "px-2 py-0.5 text-xs", options[:class] ],
-      style: "background-color: #{color}; color: #{readable_text_color(color)};"
-  end
-
-  def effectiveness_emoji(effectiveness)
-    EFFECTIVENESS_EMOJI[effectiveness.to_s]
-  end
-
-  def effectiveness_badge(dose)
-    if dose.effectiveness
-      tag.span effectiveness_emoji(dose.effectiveness), title: t("medication_doses.effectiveness.#{dose.effectiveness}"),
-        aria: { label: t("medication_doses.effectiveness.#{dose.effectiveness}") }
-    end
   end
 
   # "Helped after 12 min", "No effect"
@@ -99,12 +76,5 @@ module MedicationsHelper
 
   def dose_time(time)
     l(time, format: :medication_dose)
-  end
-
-  def readable_text_color(hex)
-    red, green, blue = hex.delete_prefix("#").scan(/../).map { |channel| channel.to_i(16) }
-    luminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255
-
-    luminance > 0.6 ? "#1f2937" : "#ffffff"
   end
 end

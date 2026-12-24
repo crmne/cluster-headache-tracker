@@ -123,6 +123,11 @@ es:
         save: "Guardar contraseña"
       show:
         about: "Acerca de"
+        appearance: "Apariencia"
+        appearances:
+          automatic: "Como el dispositivo"
+          dark: "Oscuro"
+          light: "Claro"
         automatic: "Automático"
         automatic_language: "Automático usa el idioma de tu teléfono o navegador."
         automatic_time: "Automático sigue el idioma."

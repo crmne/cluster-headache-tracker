@@ -6,7 +6,7 @@
       <span class="medication-name block text-lg font-bold leading-tight"><%= medication.name %></span>
       <span class="block text-base-content/70"><%= [ medication.default_dose_label, (medication_schedule_label(medication) if medication.scheduled? || medication.schedule_note.present?) ].compact.join(", ") %></span>
     </span>
-    <%= heroicon "chevron-right", variant: "mini", class: "size-5 text-base-content/60" %>
+    <%= heroicon "chevron-right", variant: "mini", class: "size-5 text-base-content/70" %>
   <% end %>
 
   <div class="mt-3 flex items-center justify-between gap-3">

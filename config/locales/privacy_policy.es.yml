@@ -6,7 +6,7 @@ es:
         crash_reports: "Si una app se cierra de golpe, se bloquea o tiene un error, envía un informe a nuestro propio sistema de seguimiento de errores en nuestro servidor en Alemania: en qué punto del código de la app ocurrió, la versión de la app y del sistema, y el modelo y la memoria de tu teléfono. Se dejan fuera tu nombre de usuario, lo que registras, lo que había en pantalla y tu dirección IP. Como un informe de fallo no dice de quién es, no podemos buscar ni borrar los de una sola persona. Si lo permites en los ajustes de tu teléfono, Apple o Google también pueden compartir con nosotros informes anónimos de fallos."
         heading: "4. Las apps para iOS y Android"
         nothing_else: "Las apps no contienen publicidad, ni herramientas de análisis o seguimiento de terceros, ni notificaciones push."
-        on_device: "Las apps guardan en tu teléfono un breve resumen del estado de tus crisis (si hay una en curso, cuándo empezó, los días sin crisis y las crisis de hoy) para mostrar widgets, accesos directos y, en iPhone, la actividad en directo. Nunca sale de tu teléfono y se borra al cerrar sesión o eliminar tu cuenta. En Android queda fuera de las copias de seguridad del dispositivo."
+        on_device: "Las apps guardan en tu teléfono un breve resumen del estado de tus ataques (si hay uno en curso, cuándo empezó, los días sin ataques y los ataques de hoy) para mostrar widgets, accesos directos y, en iPhone, la actividad en directo. Nunca sale de tu teléfono y se borra al cerrar sesión o eliminar tu cuenta. En Android queda fuera de las copias de seguridad del dispositivo."
       changes:
         body: "Podemos actualizar esta política de vez en cuando. Publicaremos la nueva versión en esta página y actualizaremos la fecha de \"Última actualización\"."
         heading: "13. Cambios en esta política"
@@ -25,7 +25,7 @@ es:
           feedback: "Tus respuestas si rellenas la encuesta de opinión, junto con la versión de tu navegador o app."
           heading: "3.1 Lo que nos das"
           help_chat: "Lo que escribes en el chat de ayuda, junto con la página desde la que escribes, el idioma, y la app y versión que usas. El chat te conoce por un código, no por tu nombre de usuario, así que una conversación no muestra de quién es el diario. No incluyas tu nombre ni datos de salud que no quieras compartir."
-          logs: "Tus registros: cuándo empiezan y terminan las crisis, su intensidad, los medicamentos y dosis que tomas, el lado de la cabeza que duele, desencadenantes, notas y, si la introduces, la presión atmosférica. Son datos de salud."
+          logs: "Tus registros: cuándo empiezan y terminan los ataques, su intensidad, los medicamentos y dosis que tomas, el lado de la cabeza que duele, desencadenantes, notas y, si la introduces, la presión atmosférica. Son datos de salud."
           medications: "Los medicamentos que añades, con sus dosis, unidades y pautas."
           photos: "Las fotos que decides adjuntar a un registro. La ubicación y otros metadatos se eliminan antes de mostrarlas."
           preferences: "Tu idioma y formato de hora, y qué avisos ya has visto."
@@ -91,7 +91,7 @@ es:
       use:
         heading: "5. Cómo usamos tus datos"
         improve: "entender qué funciones se usan y corregir problemas"
-        insights: "mostrarte patrones en tus crisis"
+        insights: "mostrarte patrones en tus ataques"
         intro: "Usamos tus datos solo para:"
         no_ads: "Nunca usamos tus datos para publicidad, nunca los vendemos y nunca los usamos para entrenar modelos de inteligencia artificial."
         provide: "prestar el servicio, incluidos tus registros, gráficos, informes y enlaces para compartir"

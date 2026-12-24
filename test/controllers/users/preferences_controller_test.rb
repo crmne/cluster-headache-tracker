@@ -20,7 +20,30 @@ class Users::PreferencesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to settings_url
     assert_equal "de", @user.reload.locale
     assert_equal "12h", @user.time_format
-    assert_equal "Ihre Sprach- und Zeiteinstellungen wurden gespeichert.", flash[:notice]
+    assert_equal "Gespeichert.", flash[:notice]
+  end
+
+  test "light or dark follows the device until someone picks one" do
+    get settings_url
+    assert_select "html:not([data-theme])"
+    assert_select "meta[name=theme-color][media]", count: 2
+
+    patch settings_preferences_url, params: { user: { appearance: "dark" } }
+    get settings_url
+    assert_select "html[data-theme=dark]"
+    assert_select "body[data-appearance=dark]"
+    assert_select "meta[name=theme-color][content='#111827']:not([media])", count: 1
+
+    patch settings_preferences_url, params: { user: { appearance: "" } }
+    assert_nil @user.reload.appearance
+  end
+
+  test "the apps match their bars to the appearance" do
+    @user.update!(appearance: "light")
+
+    get settings_url, headers: { "User-Agent" => "ClusterHeadacheTracker; platform=ios; version=2.2.0; build=20200; Hotwire Native iOS; bridge-components: [theme]" }
+
+    assert_select "body[data-bridge--theme-theme-value=light]"
   end
 
   test "blank choices go back to automatic" do

@@ -1,14 +1,23 @@
 de:
-  time:
-    formats:
-      medication_dose: "%d.%m.%Y · %H:%M"
-      medication_dose_time: "%H:%M"
-  date:
-    formats:
-      timeline_day: "%d.%m.%Y"
-      medication_date: "%d.%m."
-
   activerecord:
+    attributes:
+      medication:
+        color: "Farbe"
+        default_dose: "Übliche Dosis"
+        frequency: "Wie oft"
+        kind: "Art"
+        name: "Name"
+        schedule_note: "Hinweis zum Einnahmeplan"
+        unit: "Einheit"
+      medication_dose:
+        amount: "Dosis"
+        duration_minutes: "Dauer"
+        effectiveness: "Wirkung"
+        headache_log: "Attacke"
+        medication: "Medikament"
+        minutes_to_relief: "Zeit bis zur Linderung"
+        taken_at: "Eingenommen um"
+        unit: "Einheit"
     models:
       medication:
         one: "Medikament"
@@ -16,149 +25,136 @@ de:
       medication_dose:
         one: "Einnahme"
         other: "Einnahmen"
-    attributes:
-      medication:
-        name: "Name"
-        kind: "Art"
-        default_dose: "Übliche Dosis"
-        unit: "Einheit"
-        frequency: "Wie oft"
-        schedule_note: "Hinweis zum Einnahmeplan"
-        color: "Farbe"
-      medication_dose:
-        medication: "Medikament"
-        taken_at: "Eingenommen um"
-        amount: "Dosis"
-        unit: "Einheit"
-        duration_minutes: "Dauer"
-        effectiveness: "Wirkung"
-        minutes_to_relief: "Zeit bis zur Linderung"
-        headache_log: "Attacke"
-
+  date:
+    formats:
+      medication_date: "%d.%m."
+      timeline_day: "%d.%m.%Y"
+  medication_doses:
+    destroy:
+      button: "Einnahme löschen"
+      confirm: "Diese Einnahme löschen?"
+    edit:
+      title: "Einnahme von %{name} bearbeiten"
+    effectiveness:
+      helped: "Geholfen"
+      made_worse: "Verschlechtert"
+      no_effect: "Keine Wirkung"
+      unrated: "Nicht bewertet"
+    notices:
+      created: "Einnahme von %{name} erfasst."
+      destroyed: "Einnahme von %{name} gelöscht."
+      imported:
+        one: "1 Einnahme erfolgreich importiert."
+        other: "%{count} Einnahmen erfolgreich importiert."
+      updated: "Einnahme von %{name} aktualisiert."
+    picker:
+      add_new: "Hinzufügen"
+      previously_recorded: "Bisher erfasst: %{medication}"
+      remove: "%{name} entfernen"
+    quick:
+      took_it: "Eingenommen"
+      took_it_aria: "Einnahme von %{name} jetzt erfassen"
+    review:
+      attack: "Attacke am %{time} · %{intensity}/10"
+      how_did_it_work: "Wie hat %{medication} gewirkt?"
+      how_long: "Wie lange hat es gedauert, bis %{medication} geholfen hat?"
+      later: "Später"
+      minutes:
+        one: "1 Min."
+        other: "%{count} Min."
+      question: "Wie hat %{name} gewirkt?"
+      thanks: "Danke, gespeichert."
+      title: "Wie hat es gewirkt?"
   medications:
-    archived: "Abgesetzt"
-    last_taken: "Zuletzt eingenommen: %{time}"
     actions:
       edit: "Bearbeiten"
-    kinds:
-      abortive: "Akutmedikation"
-      oxygen: "Sauerstoff"
-      preventive: "Prophylaxe"
-      other: "Sonstiges"
-    kind_hints:
-      abortive: "Beendet eine Attacke, z. B. Sumatriptan"
-      oxygen: "High-Flow-Sauerstoff, mit Flussrate und Dauer erfasst"
-      preventive: "Nach Plan eingenommen, z. B. Verapamil, Lithium, Emgality"
-      other: "Alles andere"
-    frequencies:
-      as_needed: "Bei Bedarf"
-      once_daily: "Einmal täglich"
-      twice_daily: "Zweimal täglich"
-      three_times_daily: "Dreimal täglich"
-      weekly: "Einmal pro Woche"
-      monthly: "Einmal im Monat"
-      quarterly: "Alle drei Monate"
-    status:
-      taken_today: "Heute %{taken} von %{expected}"
-      due_in:
-        zero: "Heute fällig"
-        one: "Morgen fällig"
-        other: "Fällig in %{count} Tagen"
-      overdue:
-        one: "Seit 1 Tag überfällig"
-        other: "Seit %{count} Tagen überfällig"
+    archived: "Abgesetzt"
+    destroy:
+      button: "Medikament löschen"
+      confirm: "%{name} mit allen Einnahmen löschen? Um den Verlauf zu behalten, markiere es stattdessen als abgesetzt."
     due:
       title: "Fällige Prophylaxe"
+    edit:
+      title: "%{name} bearbeiten"
+    form:
+      archived: "Ich nehme das nicht mehr"
+      archived_hint: "Blendet es in der Auswahl aus. Die Einnahmen bleiben in Ihrem Verlauf und Ihren Berichten."
+      color: "Farbe des Etiketts"
+      default_dose: "Übliche Dosis"
+      default_dose_hint: "Wird beim Erfassen einer Einnahme vorausgefüllt, sodass ein Tippen genügt. Bei Sauerstoff die Flussrate eintragen."
+      frequency: "Wie oft"
+      frequency_hint: "Geplante Prophylaxe erscheint auf Ihrer Übersicht, wenn eine Einnahme fällig ist, und im Diagramm zur Therapietreue."
+      kind: "Art"
+      name: "Name"
+      name_placeholder: "z. B. Sauerstoff, Sumatriptan, Verapamil"
+      save: "Speichern"
+      schedule_note: "Hinweis zum Einnahmeplan"
+      schedule_note_placeholder: "z. B. morgens und abends, zum Essen"
+      unit: "Einheit"
+      unit_placeholder: "mg, L/min, …"
+    frequencies:
+      as_needed: "Bei Bedarf"
+      monthly: "Einmal im Monat"
+      once_daily: "Einmal täglich"
+      quarterly: "Alle drei Monate"
+      three_times_daily: "Dreimal täglich"
+      twice_daily: "Zweimal täglich"
+      weekly: "Einmal pro Woche"
+    index:
+      archived:
+        one: "1 abgesetztes Medikament"
+        other: "%{count} abgesetzte Medikamente"
+      details: "Details"
+      empty: "Noch keine Medikamente. Fügen Sie hinzu, was Sie nehmen, oder wählen Sie es beim Erfassen einer Attacke aus."
+      new: "Neu"
+      title: "Medikamente"
+      took_it_hint: "Tippen Sie auf ein Medikament, um eine Einnahme zum aktuellen Zeitpunkt zu erfassen."
+    insights:
+      not_rated: "noch nicht bewertet"
+      percentage: "%{value} %"
+    kind_hints:
+      abortive: "Beendet eine Attacke, z. B. Sumatriptan"
+      other: "Alles andere"
+      oxygen: "High-Flow-Sauerstoff, mit Flussrate und Dauer erfasst"
+      preventive: "Nach Plan eingenommen, z. B. Verapamil, Lithium, Emgality"
+    kinds:
+      abortive: "Akutmedikation"
+      other: "Sonstiges"
+      oxygen: "Sauerstoff"
+      preventive: "Prophylaxe"
+    last_taken: "Zuletzt eingenommen: %{time}"
+    merge:
+      confirm: "Alle Einnahmen von %{name} verschieben und %{name} löschen?"
+      hint: "Dasselbe Medikament doppelt angelegt? Verschiebe alle Einnahmen von %{name} zu einem anderen Medikament und lösche %{name}."
+      submit: "Zusammenführen"
+      target: "Zusammenführen mit"
+      title: "Doppelte Einträge zusammenführen"
     navigation:
       label: "Medikation"
       log_dose: "Einnahme erfassen"
       medications: "Medikamente"
       timeline: "Verlauf"
-    index:
-      title: "Medikamente"
-      new: "Neu"
-      took_it_hint: "Tippen Sie auf ein Medikament, um eine Einnahme zum aktuellen Zeitpunkt zu erfassen."
-      empty: "Noch keine Medikamente. Fügen Sie hinzu, was Sie nehmen, oder wählen Sie es beim Erfassen einer Attacke aus."
-      details: "Details"
-      archived:
-        one: "1 abgesetztes Medikament"
-        other: "%{count} abgesetzte Medikamente"
-    show:
-      history: "Einnahmen"
-      no_doses: "Noch keine Einnahmen erfasst."
-      during_attack: "Während einer Attacke · %{intensity}/10"
     new:
       title: "Neues Medikament"
-    edit:
-      title: "%{name} bearbeiten"
-    form:
-      name: "Name"
-      name_placeholder: "z. B. Sauerstoff, Sumatriptan, Verapamil"
-      kind: "Art"
-      default_dose: "Übliche Dosis"
-      default_dose_hint: "Wird beim Erfassen einer Einnahme vorausgefüllt, sodass ein Tippen genügt. Bei Sauerstoff die Flussrate eintragen."
-      unit: "Einheit"
-      unit_placeholder: "mg, L/min, …"
-      frequency: "Wie oft"
-      frequency_hint: "Geplante Prophylaxe erscheint auf Ihrer Übersicht, wenn eine Einnahme fällig ist, und im Diagramm zur Therapietreue."
-      schedule_note: "Hinweis zum Einnahmeplan"
-      schedule_note_placeholder: "z. B. morgens und abends, zum Essen"
-      color: "Farbe des Etiketts"
-      archived: "Ich nehme das nicht mehr"
-      archived_hint: "Blendet es in der Auswahl aus. Die Einnahmen bleiben in Ihrem Verlauf und Ihren Berichten."
-      save: "Speichern"
-    merge:
-      title: "Doppelte Einträge zusammenführen"
-      hint: "Dasselbe Medikament doppelt angelegt? Verschiebe alle Einnahmen von %{name} zu einem anderen Medikament und lösche %{name}."
-      target: "Zusammenführen mit"
-      submit: "Zusammenführen"
-      confirm: "Alle Einnahmen von %{name} verschieben und %{name} löschen?"
-    destroy:
-      button: "Medikament löschen"
-      confirm: "%{name} mit allen Einnahmen löschen? Um den Verlauf zu behalten, markiere es stattdessen als abgesetzt."
     notices:
       created: "%{name} wurde hinzugefügt."
-      updated: "%{name} wurde aktualisiert."
       destroyed: "%{name} wurde gelöscht."
       merged: "%{name} wurde mit %{target} zusammengeführt."
-    insights:
-      percentage: "%{value} %"
-      not_rated: "noch nicht bewertet"
-
-  medication_doses:
-    effectiveness:
-      helped: "Geholfen"
-      no_effect: "Keine Wirkung"
-      made_worse: "Verschlechtert"
-      unrated: "Nicht bewertet"
-    picker:
-      add_new: "Hinzufügen"
-      remove: "%{name} entfernen"
-      previously_recorded: "Bisher erfasst: %{medication}"
-    quick:
-      took_it: "Eingenommen"
-      took_it_aria: "Einnahme von %{name} jetzt erfassen"
-    review:
-      title: "Wie hat es gewirkt?"
-      attack: "Attacke am %{time} · %{intensity}/10"
-      question: "Wie hat %{name} gewirkt?"
-      how_did_it_work_html: "Wie hat %{medication} gewirkt?"
-      how_long_html: "Wie lange hat es gedauert, bis %{medication} geholfen hat?"
-      minutes:
-        one: "1 Min."
-        other: "%{count} Min."
-      thanks: "Danke, gespeichert."
-      later: "Später"
-    edit:
-      title: "Einnahme von %{name} bearbeiten"
-    destroy:
-      button: "Einnahme löschen"
-      confirm: "Diese Einnahme löschen?"
-    notices:
-      created: "Einnahme von %{name} erfasst."
-      updated: "Einnahme von %{name} aktualisiert."
-      destroyed: "Einnahme von %{name} gelöscht."
-      imported:
-        one: "1 Einnahme erfolgreich importiert."
-        other: "%{count} Einnahmen erfolgreich importiert."
-
+      updated: "%{name} wurde aktualisiert."
+    show:
+      during_attack: "Während einer Attacke · %{intensity}/10"
+      history: "Einnahmen"
+      no_doses: "Noch keine Einnahmen erfasst."
+    status:
+      due_in:
+        one: "Morgen fällig"
+        other: "Fällig in %{count} Tagen"
+        zero: "Heute fällig"
+      overdue:
+        one: "Seit 1 Tag überfällig"
+        other: "Seit %{count} Tagen überfällig"
+      taken_today: "Heute %{taken} von %{expected}"
+  time:
+    formats:
+      medication_dose: "%d.%m.%Y · %H:%M"
+      medication_dose_time: "%H:%M"

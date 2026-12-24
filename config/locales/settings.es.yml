@@ -5,13 +5,13 @@ es:
         deleted: "Tu cuenta y todos sus datos se han eliminado."
     changelog_acknowledgements:
       create:
-        failed: No se pudieron ocultar las novedades.
+        failed: "No se pudieron ocultar las novedades."
     passwords:
       update:
-        updated: Tu contraseña se ha actualizado.
+        updated: "Tu contraseña se ha actualizado."
     preferences:
       update:
-        updated: Se guardaron tus ajustes de idioma y hora.
+        updated: "Guardado."
     usernames:
       update:
-        updated: Tu nombre de usuario se ha actualizado.
+        updated: "Tu nombre de usuario se ha actualizado."

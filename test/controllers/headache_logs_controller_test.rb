@@ -354,7 +354,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     file = fixture_file_upload("test/fixtures/files/sample_logs.csv", "text/csv")
 
     post headache_log_import_url, params: { file: file }
-    assert_includes flash[:notice], "Se importaron 3 crisis."
+    assert_includes flash[:notice], "Se importaron 3 ataques."
   end
 
   test "new log offers recent attack medications before preventives in the picker" do

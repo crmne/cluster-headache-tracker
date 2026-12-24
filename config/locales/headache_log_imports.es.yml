@@ -6,14 +6,14 @@ es:
     create:
       detected: "Detectado: %{source}."
       imported:
-        zero: "No se importó ninguna crisis nueva."
-        one: "Se importó 1 crisis."
-        other: "Se importaron %{count} crisis."
+        zero: "No se importó ningún ataque nuevo."
+        one: "Se importó 1 ataque."
+        other: "Se importaron %{count} ataques."
       skipped_duplicates:
-        one: "Se omitió 1 crisis que ya estaba registrada."
-        other: "Se omitieron %{count} crisis que ya estaban registradas."
+        one: "Se omitió 1 ataque que ya estaba registrado."
+        other: "Se omitieron %{count} ataques que ya estaban registrados."
       skipped_invalid:
         one: "Se omitió 1 fila que no se pudo leer."
         other: "Se omitieron %{count} filas que no se pudieron leer."
     modal:
-      migraine_buddy: "Las exportaciones CSV de Migraine Buddy se reconocen automáticamente. Se convierten el inicio, la duración, la intensidad del dolor, los desencadenantes y la medicación, y todo lo demás pasa a las notas. Las crisis ya registradas se omiten."
+      migraine_buddy: "Las exportaciones CSV de Migraine Buddy se reconocen automáticamente. Se convierten el inicio, la duración, la intensidad del dolor, los desencadenantes y la medicación, y todo lo demás pasa a las notas. Los ataques ya registrados se omiten."

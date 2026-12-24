@@ -36,9 +36,9 @@ es:
       errors_title: "Completa lo siguiente:"
       features:
         export: "Exportar los datos"
-        logging: "Registrar las crisis"
+        logging: "Registrar los ataques"
         medication: "Llevar el control de la medicación"
-        patterns: "Visualizar los patrones de las crisis"
+        patterns: "Visualizar los patrones de los ataques"
         reports: "Generar informes para el médico"
         triggers: "Identificar desencadenantes"
       heading: "Ayúdanos a mejorar"

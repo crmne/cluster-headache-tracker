@@ -41,8 +41,9 @@
     <summary class="collapse-title text-sm font-medium"><%= t("medications.index.archived", count: @archived_medications.size) %></summary>
     <div class="collapse-content flex flex-wrap gap-2">
       <% @archived_medications.each do |medication| %>
-        <%= link_to medication_path(medication) do %>
-          <%= medication_tag medication %>
+        <%= link_to medication_path(medication), class: "chip" do %>
+          <%= medication_dot medication %>
+          <%= medication.name %>
         <% end %>
       <% end %>
     </div>

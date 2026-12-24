@@ -5,13 +5,13 @@ it:
         deleted: "Il tuo account e tutti i suoi dati sono stati cancellati."
     changelog_acknowledgements:
       create:
-        failed: Impossibile chiudere le novità.
+        failed: "Impossibile chiudere le novità."
     passwords:
       update:
-        updated: La password è stata aggiornata.
+        updated: "La password è stata aggiornata."
     preferences:
       update:
-        updated: Le impostazioni di lingua e orario sono state salvate.
+        updated: "Salvato."
     usernames:
       update:
-        updated: Il nome utente è stato aggiornato.
+        updated: "Il nome utente è stato aggiornato."

@@ -1,14 +1,23 @@
 es:
-  time:
-    formats:
-      medication_dose: "%d/%m/%Y · %H:%M"
-      medication_dose_time: "%H:%M"
-  date:
-    formats:
-      timeline_day: "%d/%m/%Y"
-      medication_date: "%d/%m"
-
   activerecord:
+    attributes:
+      medication:
+        color: "Color"
+        default_dose: "Dosis habitual"
+        frequency: "Frecuencia"
+        kind: "Tipo"
+        name: "Nombre"
+        schedule_note: "Nota sobre la pauta"
+        unit: "Unidad"
+      medication_dose:
+        amount: "Dosis"
+        duration_minutes: "Duración"
+        effectiveness: "Efecto"
+        headache_log: "Ataque"
+        medication: "Medicamento"
+        minutes_to_relief: "Tiempo hasta el alivio"
+        taken_at: "Tomado a las"
+        unit: "Unidad"
     models:
       medication:
         one: "Medicamento"
@@ -16,149 +25,136 @@ es:
       medication_dose:
         one: "Toma"
         other: "Tomas"
-    attributes:
-      medication:
-        name: "Nombre"
-        kind: "Tipo"
-        default_dose: "Dosis habitual"
-        unit: "Unidad"
-        frequency: "Frecuencia"
-        schedule_note: "Nota sobre la pauta"
-        color: "Color"
-      medication_dose:
-        medication: "Medicamento"
-        taken_at: "Tomado a las"
-        amount: "Dosis"
-        unit: "Unidad"
-        duration_minutes: "Duración"
-        effectiveness: "Efecto"
-        minutes_to_relief: "Tiempo hasta el alivio"
-        headache_log: "Crisis"
-
+  date:
+    formats:
+      medication_date: "%d/%m"
+      timeline_day: "%d/%m/%Y"
+  medication_doses:
+    destroy:
+      button: "Eliminar toma"
+      confirm: "¿Eliminar esta toma?"
+    edit:
+      title: "Editar toma de %{name}"
+    effectiveness:
+      helped: "Ayudó"
+      made_worse: "Empeoró"
+      no_effect: "Sin efecto"
+      unrated: "Sin valorar"
+    notices:
+      created: "Toma de %{name} registrada."
+      destroyed: "Toma de %{name} eliminada."
+      imported:
+        one: "Se ha importado 1 toma de medicación."
+        other: "Se han importado %{count} tomas de medicación."
+      updated: "Toma de %{name} actualizada."
+    picker:
+      add_new: "Añadir"
+      previously_recorded: "Registrado antes: %{medication}"
+      remove: "Quitar %{name}"
+    quick:
+      took_it: "Tomado"
+      took_it_aria: "Registrar una toma de %{name} ahora"
+    review:
+      attack: "Ataque del %{time} · %{intensity}/10"
+      how_did_it_work: "¿Qué tal funcionó %{medication}?"
+      how_long: "¿Cuánto tardó %{medication} en aliviarte?"
+      later: "Más tarde"
+      minutes:
+        one: "1 min"
+        other: "%{count} min"
+      question: "¿Qué tal funcionó %{name}?"
+      thanks: "Gracias, guardado."
+      title: "¿Qué tal funcionó?"
   medications:
-    archived: "Suspendido"
-    last_taken: "Última toma: %{time}"
     actions:
       edit: "Editar"
-    kinds:
-      abortive: "Abortivo"
-      oxygen: "Oxígeno"
-      preventive: "Preventivo"
-      other: "Otro"
-    kind_hints:
-      abortive: "Corta una crisis, p. ej. sumatriptán"
-      oxygen: "Oxígeno a alto flujo, registrado con flujo y duración"
-      preventive: "Se toma según una pauta, p. ej. verapamilo, litio, Emgality"
-      other: "Cualquier otra cosa"
-    frequencies:
-      as_needed: "A demanda"
-      once_daily: "Una vez al día"
-      twice_daily: "Dos veces al día"
-      three_times_daily: "Tres veces al día"
-      weekly: "Una vez a la semana"
-      monthly: "Una vez al mes"
-      quarterly: "Cada tres meses"
-    status:
-      taken_today: "%{taken} de %{expected} hoy"
-      due_in:
-        zero: "Toca hoy"
-        one: "Toca mañana"
-        other: "Toca dentro de %{count} días"
-      overdue:
-        one: "Con 1 día de retraso"
-        other: "Con %{count} días de retraso"
+    archived: "Suspendido"
+    destroy:
+      button: "Eliminar medicamento"
+      confirm: "¿Eliminar %{name} y todas sus tomas? Para conservar su historial, márcalo como suspendido."
     due:
       title: "Preventivos pendientes"
+    edit:
+      title: "Editar %{name}"
+    form:
+      archived: "Ya no lo tomo"
+      archived_hint: "Lo oculta del selector. Sus tomas se mantienen en tu historial y tus informes."
+      color: "Color de la etiqueta"
+      default_dose: "Dosis habitual"
+      default_dose_hint: "Se rellena al registrar una toma, así basta con un toque. Para el oxígeno, indica el flujo."
+      frequency: "Frecuencia"
+      frequency_hint: "Los preventivos con pauta aparecen en tu panel cuando toca una toma, y en el gráfico de adherencia."
+      kind: "Tipo"
+      name: "Nombre"
+      name_placeholder: "p. ej. Oxígeno, Sumatriptán, Verapamilo"
+      save: "Guardar"
+      schedule_note: "Nota sobre la pauta"
+      schedule_note_placeholder: "p. ej. mañana y noche, con comida"
+      unit: "Unidad"
+      unit_placeholder: "mg, L/min, …"
+    frequencies:
+      as_needed: "A demanda"
+      monthly: "Una vez al mes"
+      once_daily: "Una vez al día"
+      quarterly: "Cada tres meses"
+      three_times_daily: "Tres veces al día"
+      twice_daily: "Dos veces al día"
+      weekly: "Una vez a la semana"
+    index:
+      archived:
+        one: "1 medicamento suspendido"
+        other: "%{count} medicamentos suspendidos"
+      details: "Detalles"
+      empty: "Aún no hay medicamentos. Añade los que tomas o elígelos al registrar un ataque."
+      new: "Nuevo"
+      title: "Medicamentos"
+      took_it_hint: "Toca un medicamento para registrar una toma ahora."
+    insights:
+      not_rated: "aún sin valorar"
+      percentage: "%{value} %"
+    kind_hints:
+      abortive: "Corta un ataque, p. ej. sumatriptán"
+      other: "Cualquier otra cosa"
+      oxygen: "Oxígeno a alto flujo, registrado con flujo y duración"
+      preventive: "Se toma según una pauta, p. ej. verapamilo, litio, Emgality"
+    kinds:
+      abortive: "Abortivo"
+      other: "Otro"
+      oxygen: "Oxígeno"
+      preventive: "Preventivo"
+    last_taken: "Última toma: %{time}"
+    merge:
+      confirm: "¿Mover todas las tomas de %{name} y eliminarlo?"
+      hint: "¿Has añadido el mismo medicamento dos veces? Mueve todas las tomas de %{name} a otro medicamento y elimina %{name}."
+      submit: "Unir"
+      target: "Unir con"
+      title: "Unir duplicados"
     navigation:
       label: "Medicación"
       log_dose: "Registrar toma"
       medications: "Medicamentos"
       timeline: "Cronología"
-    index:
-      title: "Medicamentos"
-      new: "Nuevo"
-      took_it_hint: "Toca un medicamento para registrar una toma ahora."
-      empty: "Aún no hay medicamentos. Añade los que tomas o elígelos al registrar una crisis."
-      details: "Detalles"
-      archived:
-        one: "1 medicamento suspendido"
-        other: "%{count} medicamentos suspendidos"
-    show:
-      history: "Tomas"
-      no_doses: "Aún no hay tomas registradas."
-      during_attack: "Durante una crisis · %{intensity}/10"
     new:
       title: "Nuevo medicamento"
-    edit:
-      title: "Editar %{name}"
-    form:
-      name: "Nombre"
-      name_placeholder: "p. ej. Oxígeno, Sumatriptán, Verapamilo"
-      kind: "Tipo"
-      default_dose: "Dosis habitual"
-      default_dose_hint: "Se rellena al registrar una toma, así basta con un toque. Para el oxígeno, indica el flujo."
-      unit: "Unidad"
-      unit_placeholder: "mg, L/min, …"
-      frequency: "Frecuencia"
-      frequency_hint: "Los preventivos con pauta aparecen en tu panel cuando toca una toma, y en el gráfico de adherencia."
-      schedule_note: "Nota sobre la pauta"
-      schedule_note_placeholder: "p. ej. mañana y noche, con comida"
-      color: "Color de la etiqueta"
-      archived: "Ya no lo tomo"
-      archived_hint: "Lo oculta del selector. Sus tomas se mantienen en tu historial y tus informes."
-      save: "Guardar"
-    merge:
-      title: "Unir duplicados"
-      hint: "¿Has añadido el mismo medicamento dos veces? Mueve todas las tomas de %{name} a otro medicamento y elimina %{name}."
-      target: "Unir con"
-      submit: "Unir"
-      confirm: "¿Mover todas las tomas de %{name} y eliminarlo?"
-    destroy:
-      button: "Eliminar medicamento"
-      confirm: "¿Eliminar %{name} y todas sus tomas? Para conservar su historial, márcalo como suspendido."
     notices:
       created: "Se ha añadido %{name}."
-      updated: "Se ha actualizado %{name}."
       destroyed: "Se ha eliminado %{name}."
       merged: "%{name} se ha unido a %{target}."
-    insights:
-      percentage: "%{value} %"
-      not_rated: "aún sin valorar"
-
-  medication_doses:
-    effectiveness:
-      helped: "Ayudó"
-      no_effect: "Sin efecto"
-      made_worse: "Empeoró"
-      unrated: "Sin valorar"
-    picker:
-      add_new: "Añadir"
-      remove: "Quitar %{name}"
-      previously_recorded: "Registrado antes: %{medication}"
-    quick:
-      took_it: "Tomado"
-      took_it_aria: "Registrar una toma de %{name} ahora"
-    review:
-      title: "¿Qué tal funcionó?"
-      attack: "Crisis del %{time} · %{intensity}/10"
-      question: "¿Qué tal funcionó %{name}?"
-      how_did_it_work_html: "¿Qué tal funcionó %{medication}?"
-      how_long_html: "¿Cuánto tardó %{medication} en aliviarte?"
-      minutes:
-        one: "1 min"
-        other: "%{count} min"
-      thanks: "Gracias, guardado."
-      later: "Más tarde"
-    edit:
-      title: "Editar toma de %{name}"
-    destroy:
-      button: "Eliminar toma"
-      confirm: "¿Eliminar esta toma?"
-    notices:
-      created: "Toma de %{name} registrada."
-      updated: "Toma de %{name} actualizada."
-      destroyed: "Toma de %{name} eliminada."
-      imported:
-        one: "Se ha importado 1 toma de medicación."
-        other: "Se han importado %{count} tomas de medicación."
-
+      updated: "Se ha actualizado %{name}."
+    show:
+      during_attack: "Durante un ataque · %{intensity}/10"
+      history: "Tomas"
+      no_doses: "Aún no hay tomas registradas."
+    status:
+      due_in:
+        one: "Toca mañana"
+        other: "Toca dentro de %{count} días"
+        zero: "Toca hoy"
+      overdue:
+        one: "Con 1 día de retraso"
+        other: "Con %{count} días de retraso"
+      taken_today: "%{taken} de %{expected} hoy"
+  time:
+    formats:
+      medication_dose: "%d/%m/%Y · %H:%M"
+      medication_dose_time: "%H:%M"

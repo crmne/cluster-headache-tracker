@@ -14,7 +14,6 @@ es:
       clear: "Quitar filtros"
       date_range: "Periodo"
       end: "Hasta"
-      keywords: "Buscar por palabras clave"
       medication: "Medicación"
       medication_placeholder: "p. ej., oxígeno, sumatriptán"
       start: "Desde"
@@ -30,7 +29,7 @@ es:
       hope: "Lo creé porque lo necesitaba. Espero que también te ayude a ti."
       role: "Creador"
       signature_alt: "Firma de Carmine Paolino"
-      why: "Para registrar crisis cuando apenas puedes ver. Para las batallas con el seguro. Para mostrar a los médicos datos reales. Para descubrir patrones a las 3 de la madrugada."
+      why: "Para registrar ataques cuando apenas puedes ver. Para las batallas con el seguro. Para mostrar a los médicos datos reales. Para descubrir patrones a las 3 de la madrugada."
     print_instructions_modal:
       close: "Cerrar"
       print_now: "Imprimir ahora"

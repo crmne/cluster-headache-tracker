@@ -1,8 +1,8 @@
 <%# locals: (url:, filters:) %>
 <dialog id="pdf_report_modal" class="modal modal-bottom sm:modal-middle print:hidden">
   <div class="modal-box">
-    <h3 class="text-lg font-bold"><%= t("pdf_reports.download.heading") %></h3>
-    <p class="py-2 text-sm text-base-content/70"><%= t("pdf_reports.download.description") %></p>
+    <h2 class="text-xl font-bold"><%= t("pdf_reports.download.heading") %></h2>
+    <p class="mt-1 text-base-content/70"><%= t("pdf_reports.download.description") %></p>
 
     <%= form_with url: url, method: :get,
           html: { onsubmit: "this.closest('dialog').close()" },
@@ -11,22 +11,22 @@
         <%= hidden_field_tag name, value, id: nil %>
       <% end %>
 
-      <div class="space-y-3 mt-2">
+      <div class="mt-4 flex flex-col gap-4">
         <div>
-          <%= form.label :patient_name, t("pdf_reports.download.patient_name"), class: "text-sm font-medium mb-1 block" %>
-          <%= form.text_field :patient_name, maxlength: 100, autocomplete: "off", placeholder: t("pdf_reports.download.patient_name_placeholder"), class: "input input-bordered w-full" %>
+          <%= form.label :patient_name, t("pdf_reports.download.patient_name"), class: "mb-1 block font-semibold" %>
+          <%= form.text_field :patient_name, maxlength: 100, autocomplete: "off", placeholder: t("pdf_reports.download.patient_name_placeholder"), class: "input h-12 w-full text-base" %>
         </div>
 
         <div>
-          <%= form.label :prepared_for, t("pdf_reports.download.prepared_for"), class: "text-sm font-medium mb-1 block" %>
-          <%= form.text_field :prepared_for, maxlength: 100, autocomplete: "off", placeholder: t("pdf_reports.download.prepared_for_placeholder"), class: "input input-bordered w-full" %>
+          <%= form.label :prepared_for, t("pdf_reports.download.prepared_for"), class: "mb-1 block font-semibold" %>
+          <%= form.text_field :prepared_for, maxlength: 100, autocomplete: "off", placeholder: t("pdf_reports.download.prepared_for_placeholder"), class: "input h-12 w-full text-base" %>
         </div>
       </div>
 
       <div class="modal-action">
-        <button type="button" class="btn btn-ghost" onclick="pdf_report_modal.close()"><%= t("pdf_reports.download.cancel") %></button>
-        <%= form.button type: "submit", name: nil, class: "btn btn-primary" do %>
-          <%= heroicon "arrow-down-tray", variant: "mini", class: "w-4 h-4" %>
+        <button type="button" class="btn btn-ghost min-h-12 text-base" onclick="pdf_report_modal.close()"><%= t("pdf_reports.download.cancel") %></button>
+        <%= form.button type: "submit", name: nil, class: "btn btn-primary min-h-12 text-base" do %>
+          <%= heroicon "arrow-down-tray", variant: "mini", class: "size-5" %>
           <%= t("pdf_reports.download.submit") %>
         <% end %>
       </div>

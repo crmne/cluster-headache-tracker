@@ -2,11 +2,11 @@ es:
   home:
     cluster_headache_diary:
       appointments:
-        body: "Los diarios de cefalea se recomiendan a menudo porque facilitan revisar la frecuencia, la duración, la intensidad, los desencadenantes y la respuesta al tratamiento. En la cefalea en racimos, los horarios son especialmente importantes, ya que las crisis suelen repetirse siguiendo patrones reconocibles."
+        body: "Los diarios de cefalea se recomiendan a menudo porque facilitan revisar la frecuencia, la duración, la intensidad, los desencadenantes y la respuesta al tratamiento. En la cefalea en racimos, los horarios son especialmente importantes, ya que los ataques suelen repetirse siguiendo patrones reconocibles."
         heading: "Por qué ayuda antes de las consultas"
       cards:
         neurology:
-          body: "Lleva un historial estructurado de tus crisis en lugar de intentar reconstruir un brote de memoria."
+          body: "Lleva un historial estructurado de tus ataques en lugar de intentar reconstruir un brote de memoria."
           heading: "Prepara la consulta de neurología"
         oxygen:
           body: "Documenta cuándo usaste oxígeno, cuánto tardó y si notaste alivio."
@@ -27,15 +27,15 @@ es:
         medication: "Medicación, uso de oxígeno y notas sobre la respuesta al tratamiento"
         reports: "Gráficos e informes imprimibles para tus consultas"
         symptoms: "Lado de la cabeza y notas sobre todo lo demás"
-        times: "Hora de inicio y fin de cada crisis, con cálculo automático de la duración"
+        times: "Hora de inicio y fin de cada ataque, con cálculo automático de la duración"
         triggers: "Desencadenantes o contexto, como interrupción del sueño, alcohol o cambios de tiempo"
       references:
-        cluster_headache: "Información general sobre cómo se agrupan, cuánto duran y cómo reaparecen las crisis de cefalea en racimos (en inglés)."
+        cluster_headache: "Información general sobre cómo se agrupan, cuánto duran y cómo reaparecen los ataques de cefalea en racimos (en inglés)."
         harvard_health: "Un diario de cefalea puede recoger frecuencia, duración, intensidad, desencadenantes y respuesta a la medicación (en inglés)."
         tracking_diaries: "Llevar un registro ayuda a comunicarse con los profesionales sanitarios y a valorar si un tratamiento funciona (en inglés)."
     cluster_headache_diary_template:
       app_vs_paper:
-        body: "Al principio el papel puede servir, pero las crisis de cefalea en racimos suelen ser demasiado intensas para escribir a mano. La aplicación mantiene los mismos campos del diario y añade el registro con un toque, el cálculo automático de la duración, gráficos, exportación y enlaces temporales al informe para tu médico."
+        body: "Al principio el papel puede servir, pero los ataques de cefalea en racimos suelen ser demasiado intensas para escribir a mano. La aplicación mantiene los mismos campos del diario y añade el registro con un toque, el cálculo automático de la duración, gráficos, exportación y enlaces temporales al informe para tu médico."
         heading: "Cuándo la aplicación es más cómoda que el papel"
       cta_headline: "Pasa del diario en papel al registro con un toque"
       eyebrow: "Plantilla imprimible"
@@ -53,14 +53,14 @@ es:
     faq:
       about:
         causes:
-          answer: "La cefalea en racimos es un trastorno neurológico y sus mecanismos exactos aún no se conocen del todo. Lo que importa en la práctica: las crisis no son un defecto de carácter ni una cuestión de fuerza de voluntad. Un especialista en cefaleas puede confirmar el diagnóstico y hablar contigo de las opciones de tratamiento agudo y preventivo."
+          answer: "La cefalea en racimos es un trastorno neurológico y sus mecanismos exactos aún no se conocen del todo. Lo que importa en la práctica: los ataques no son un defecto de carácter ni una cuestión de fuerza de voluntad. Un especialista en cefaleas puede confirmar el diagnóstico y hablar contigo de las opciones de tratamiento agudo y preventivo."
           question: "¿Qué la causa?"
         heading: "Sobre la cefalea en racimos"
         migraines:
-          answer: "Con la migraña quieres tumbarte en una habitación a oscuras. Con la cefalea en racimos quieres darte cabezazos contra la pared. Las crisis son más cortas, pero muchísimo más intensas. No puedes quedarte quieto; caminas de un lado a otro, te balanceas y a veces gritas."
+          answer: "Con la migraña quieres tumbarte en una habitación a oscuras. Con la cefalea en racimos quieres darte cabezazos contra la pared. Los ataques son más cortos, pero muchísimo más intensas. No puedes quedarte quieto; caminas de un lado a otro, te balanceas y a veces gritas."
           question: "¿En qué se diferencia de la migraña?"
         what_are:
-          answer: "Imagina que alguien te clava un hierro al rojo vivo en la cuenca del ojo durante entre 15 minutos y 3 horas. Las crisis llegan por ciclos, a menudo a la misma hora cada día. Hay quien la llama \"cefalea suicida\"; quien ha tenido una crisis entiende por qué."
+          answer: "Imagina que alguien te clava un hierro al rojo vivo en la cuenca del ojo durante entre 15 minutos y 3 horas. Los ataques llegan por ciclos, a menudo a la misma hora cada día. Hay quien la llama \"cefalea suicida\"; quien ha tenido un ataque entiende por qué."
           question: "¿Qué es la cefalea en racimos?"
       heading: "Preguntas frecuentes"
       privacy:
@@ -92,7 +92,7 @@ es:
         heading: "Soporte y desarrollo"
       tracker:
         different:
-          answer: "Hecho por alguien que la padece, para quienes la padecen. Registro con un toque durante las crisis. Gráficos que muestran patrones reales. Informes que puedes imprimir, exportar o compartir con tu médico. Sin anuncios y sin correo electrónico."
+          answer: "Hecho por alguien que la padece, para quienes la padecen. Registro con un toque durante los ataques. Gráficos que muestran patrones reales. Informes que puedes imprimir, exportar o compartir con tu médico. Sin anuncios y sin correo electrónico."
           question: "¿Qué lo hace diferente?"
         heading: "Sobre esta aplicación"
         how_to_start:
@@ -104,13 +104,13 @@ es:
       using:
         during_attack:
           answer: "Sí. Toca tu nivel de dolor y el tiempo empieza a correr. No tienes que hacer nada más. Añade los detalles cuando vuelvas a pensar con claridad. La diseñé en pleno periodo activo, así que sé lo que se puede hacer en ese momento."
-          question: "¿Puedo registrar durante una crisis?"
+          question: "¿Puedo registrar durante un ataque?"
         heading: "Usar la aplicación"
         phone:
-          answer: "Sí. Hay app para iOS, app para Android y versión web. Todo se sincroniza. Empieza en el móvil durante una crisis y añade notas después desde el ordenador."
+          answer: "Sí. Hay app para iOS, app para Android y versión web. Todo se sincroniza. Empieza en el móvil durante un ataque y añade notas después desde el ordenador."
           question: "¿Funciona en mi móvil?"
         share:
-          answer: "Genera un enlace seguro válido durante 30 días que muestra a tu médico un informe de solo lectura, con tablas de cada crisis, gráficos de tus patrones y notas sobre medicación u oxígeno. No necesita iniciar sesión. También puedes imprimir los informes o guardarlos como PDF."
+          answer: "Genera un enlace seguro válido durante 30 días que muestra a tu médico un informe de solo lectura, con tablas de cada ataque, gráficos de tus patrones y notas sobre medicación u oxígeno. No necesita iniciar sesión. También puedes imprimir los informes o guardarlos como PDF."
           question: "¿Cómo lo comparto con mi médico?"
     headache_diary_for_neurologist:
       clinicians:
@@ -122,13 +122,13 @@ es:
       fields:
         export: "Exportación CSV o informe imprimible para la historia clínica"
         heading: "Los datos que suelen importar"
-        intensity: "Intensidad según la escala KIP y si la crisis te despertó"
+        intensity: "Intensidad según la escala KIP y si el ataque te despertó"
         symptoms: "Lado afectado, localización del dolor, síntomas autonómicos y notas"
-        timing: "Fecha, hora de inicio, hora de fin y duración de la crisis"
+        timing: "Fecha, hora de inicio, hora de fin y duración del ataque"
         treatment: "Medicación, oxígeno, dosis o duración y respuesta"
         triggers: "Posibles desencadenantes o contexto"
       heading: "Diario de cefalea para la consulta de neurología"
-      intro: "Dale a tu neurólogo un registro estructurado de lo ocurrido: cuándo empezaron las crisis, cuánto duraron, qué intensidad tuvieron, qué usaste y si te ayudó."
+      intro: "Dale a tu neurólogo un registro estructurado de lo ocurrido: cuándo empezaron los ataques, cuánto duraron, qué intensidad tuvieron, qué usaste y si te ayudó."
       references:
         mayo_clinic: "El diagnóstico se basa en la descripción del dolor, su gravedad, los síntomas, la frecuencia y la duración (en inglés)."
         tracking_diaries: "Un diario puede facilitar una comunicación más clara y la revisión del tratamiento (en inglés)."
@@ -136,7 +136,7 @@ es:
         body: "La aplicación convierte tus registros en un informe claro con cifras resumidas, gráficos y entradas detalladas. Puedes imprimirlo, guardarlo como PDF desde el navegador, exportarlo en CSV o crear un enlace temporal de solo lectura."
         heading: "Por qué un informe es mejor que notas sueltas"
       what_to_bring:
-        body: "Explicar de memoria el historial de la cefalea en racimos es difícil, sobre todo tras semanas de sueño interrumpido. Un buen diario ofrece a tu médico una visión compacta de la frecuencia, la duración, la intensidad y los horarios de las crisis, y de la respuesta al tratamiento."
+        body: "Explicar de memoria el historial de la cefalea en racimos es difícil, sobre todo tras semanas de sueño interrumpido. Un buen diario ofrece a tu médico una visión compacta de la frecuencia, la duración, la intensidad y los horarios de los ataques, y de la respuesta al tratamiento."
         heading: "Qué llevar a la consulta"
     neurologist:
       contact:
@@ -149,12 +149,12 @@ es:
           side: "Lado de la cabeza"
           times: "Horas exactas de inicio y fin con cálculo automático de la duración"
           triggers: "Posibles desencadenantes y notas sobre todo lo demás"
-        attack_includes: "Cada crisis incluye:"
+        attack_includes: "Cada ataque incluye:"
         heading: "Qué recibes"
         reports:
           circadian: "Hora del día a la que empiezan los ataques"
           cluster_periods: "Identificación y duración de los periodos activos"
-          frequency: "Patrones de frecuencia de las crisis (diaria/semanal/mensual)"
+          frequency: "Patrones de frecuencia de los ataques (diaria/semanal/mensual)"
           medication_history: "Historial completo de medicación"
           treatment_response: "Con qué frecuencia ayudó cada medicamento, según lo anotado por el paciente"
         reports_show: "Los informes muestran:"
@@ -178,11 +178,11 @@ es:
         intro_html: "Durante la consulta, el paciente genera un enlace seguro. Lo abres, sin iniciar sesión, y ves al instante <strong>informes claros y profesionales</strong> con:"
         medication_graphs: "Cada medicamento, con cuántas veces se tomó y cuántas ayudó"
         print: "Datos ordenados que puedes imprimir directamente o guardar como PDF"
-        tables: "Tablas completas de cada crisis con hora, duración e intensidad"
+        tables: "Tablas completas de cada ataque con hora, duración e intensidad"
       subheading: "Por fin tus pacientes tienen buenos datos"
       tell_patients:
         heading: "Díselo a tus pacientes"
-        just_say_html: "Basta con decir: <strong>\"Registra tus crisis en clusterheadachetracker.com\"</strong>"
+        just_say_html: "Basta con decir: <strong>\"Registra tus ataques en clusterheadachetracker.com\"</strong>"
         result: "Eso es todo. Cuando vuelvan, traerán datos reales en lugar de recuerdos vagos."
       why:
         during_attack: "Los pacientes lo usan porque funciona durante un ataque. Tocan cuánto duele y el tiempo empieza a correr. Los detalles pueden esperar hasta que pase."

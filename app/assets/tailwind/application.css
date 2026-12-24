@@ -56,6 +56,19 @@
 }
 
 
+/* Dark for people who picked it in Account, and for those who picked nothing on a dark device */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 /* DM Sans (SIL Open Font License, app/assets/fonts/dm-sans-OFL.txt), served by us rather
    than Google Fonts so no page sends its visitors' IP addresses to Google. */
 @font-face {
@@ -151,34 +164,22 @@
     color: var(--pain-ink);
   }
 
-  .pain-mild { --pain-tint: #d3f1e3; --pain-ink: #08603f; }
-  .pain-moderate { --pain-tint: #fce8c0; --pain-ink: #744000; }
-  .pain-strong { --pain-tint: #fad5ba; --pain-ink: #862c04; }
-  .pain-severe { --pain-tint: #f9c9c9; --pain-ink: #8c1212; }
+  .pain-mild { --pain-tint: #d3f1e3; --pain-ink: #08603f; @variant dark { --pain-tint: #12382c; --pain-ink: #7fe3bc; } }
+  .pain-moderate { --pain-tint: #fce8c0; --pain-ink: #744000; @variant dark { --pain-tint: #3f2c0b; --pain-ink: #fbcb74; } }
+  .pain-strong { --pain-tint: #fad5ba; --pain-ink: #862c04; @variant dark { --pain-tint: #47230f; --pain-ink: #fdb48a; } }
+  .pain-severe { --pain-tint: #f9c9c9; --pain-ink: #8c1212; @variant dark { --pain-tint: #4a1720; --pain-ink: #fda4a4; } }
 
-  .text-primary-ink { color: #4338ca; }
-  .text-success-ink { color: #0b6b4a; }
-  .text-warning-ink { color: #6b3e00; }
-  .text-error-ink { color: #b42318; }
+  .text-primary-ink { color: #4338ca; @variant dark { color: #a5b4fc; } }
+  .text-success-ink { color: #0b6b4a; @variant dark { color: #7fe3bc; } }
+  .text-warning-ink { color: #6b3e00; @variant dark { color: #fbcb74; } }
+  .text-error-ink { color: #b42318; @variant dark { color: #fda4a4; } }
 
   .attack-notice {
     background-color: #fdf0d5;
     border-color: #f0c36d;
     color: #6b3e00;
-  }
 
-  @media (prefers-color-scheme: dark) {
-    .pain-mild { --pain-tint: #12382c; --pain-ink: #7fe3bc; }
-    .pain-moderate { --pain-tint: #3f2c0b; --pain-ink: #fbcb74; }
-    .pain-strong { --pain-tint: #47230f; --pain-ink: #fdb48a; }
-    .pain-severe { --pain-tint: #4a1720; --pain-ink: #fda4a4; }
-
-    .text-primary-ink { color: #a5b4fc; }
-    .text-success-ink { color: #7fe3bc; }
-    .text-warning-ink { color: #fbcb74; }
-    .text-error-ink { color: #fda4a4; }
-
-    .attack-notice {
+    @variant dark {
       background-color: #2e2412;
       border-color: #6b4e17;
       color: #fbcb74;
@@ -299,8 +300,8 @@
   color: var(--color-base-100);
 }
 
-@media (prefers-color-scheme: dark) {
-  .chip:not(.chip-level):is(:has(:checked), [aria-pressed="true"], [aria-current="true"]) {
+.chip:not(.chip-level):is(:has(:checked), [aria-pressed="true"], [aria-current="true"]) {
+  @variant dark {
     background-color: color-mix(in oklab, var(--color-primary) 28%, var(--color-base-100));
     color: #c7d2fe;
   }

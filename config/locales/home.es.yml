@@ -42,12 +42,12 @@ es:
     faq_section:
       during_attack:
         answer: "Sí. Toca tu nivel de dolor y el tiempo empieza a correr. No tienes que hacer nada más. El resto puede esperar hasta que vuelvas a pensar con claridad. La diseñé en pleno periodo activo, así que sé lo que se puede hacer en ese momento."
-        question: "¿Puedo registrar una crisis cuando casi no veo?"
+        question: "¿Puedo registrar un ataque cuando casi no veo?"
       free:
         answer: "No hay trampa. Los servidores los pago yo. Las donaciones son opcionales y la herramienta seguirá siendo gratis de todos modos."
         question: "¿De verdad es gratis? ¿Dónde está la trampa?"
       oxygen:
-        answer: "Puede ayudarte a documentar con más claridad la frecuencia y la duración de las crisis y la respuesta al tratamiento. No puede garantizar una receta ni la cobertura de tu seguro."
+        answer: "Puede ayudarte a documentar con más claridad la frecuencia y la duración de los ataques y la respuesta al tratamiento. No puede garantizar una receta ni la cobertura de tu seguro."
         question: "¿Me ayudará a conseguir oxigenoterapia?"
       privacy:
         answer: "No hay correo ni nombre, solo un nombre de usuario inventado. Sin anuncios y sin venta de datos. Tus medicamentos, desencadenantes y notas se guardan cifrados. Esta web pública cuenta las visitas de forma anónima."
@@ -55,7 +55,7 @@ es:
       see_all: "Ver todas las preguntas"
       title: "Preguntas frecuentes"
     founder:
-      body: "Llevo más de diez años lidiando con la cefalea en racimos. Creé esta herramienta en 2024, cuando estaba desesperado. Conozco las carreras a las 2 de la madrugada, las peleas por el oxígeno y los consejos inútiles. Cada función tiene que ser tan sencilla que se pueda usar durante una crisis real."
+      body: "Llevo más de diez años lidiando con la cefalea en racimos. Creé esta herramienta en 2024, cuando estaba desesperado. Conozco las carreras a las 2 de la madrugada, las peleas por el oxígeno y los consejos inútiles. Cada función tiene que ser tan sencilla que se pueda usar durante un ataque real."
       title: "Esto no es una startup. Es una herramienta que yo necesitaba."
     guides:
       diary:
@@ -85,7 +85,7 @@ es:
     index:
       made_up: "Datos de ejemplo inventados"
     medical_disclaimer:
-      body: "Cluster Headache Tracker te ayuda a registrar las crisis y a preparar informes para hablar con tu médico. No diagnostica, no trata, no receta ni sustituye la atención de un profesional sanitario cualificado."
+      body: "Cluster Headache Tracker te ayuda a registrar los ataques y a preparar informes para hablar con tu médico. No diagnostica, no trata, no receta ni sustituye la atención de un profesional sanitario cualificado."
       title: "Una herramienta de registro, no consejo médico"
     privacy:
       encrypted:

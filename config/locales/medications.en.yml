@@ -1,14 +1,23 @@
 en:
-  time:
-    formats:
-      medication_dose: "%b %-d, %Y · %-I:%M %p"
-      medication_dose_time: "%-I:%M %p"
-  date:
-    formats:
-      timeline_day: "%A, %B %-d, %Y"
-      medication_date: "%b %-d"
-
   activerecord:
+    attributes:
+      medication:
+        color: "Color"
+        default_dose: "Usual dose"
+        frequency: "How often"
+        kind: "Type"
+        name: "Name"
+        schedule_note: "Schedule note"
+        unit: "Unit"
+      medication_dose:
+        amount: "Dose"
+        duration_minutes: "Duration"
+        effectiveness: "Effect"
+        headache_log: "Attack"
+        medication: "Medication"
+        minutes_to_relief: "Time to relief"
+        taken_at: "Taken at"
+        unit: "Unit"
     models:
       medication:
         one: "Medication"
@@ -16,149 +25,136 @@ en:
       medication_dose:
         one: "Dose"
         other: "Doses"
-    attributes:
-      medication:
-        name: "Name"
-        kind: "Type"
-        default_dose: "Usual dose"
-        unit: "Unit"
-        frequency: "How often"
-        schedule_note: "Schedule note"
-        color: "Color"
-      medication_dose:
-        medication: "Medication"
-        taken_at: "Taken at"
-        amount: "Dose"
-        unit: "Unit"
-        duration_minutes: "Duration"
-        effectiveness: "Effect"
-        minutes_to_relief: "Time to relief"
-        headache_log: "Attack"
-
+  date:
+    formats:
+      medication_date: "%b %-d"
+      timeline_day: "%A, %B %-d, %Y"
+  medication_doses:
+    destroy:
+      button: "Delete dose"
+      confirm: "Delete this dose?"
+    edit:
+      title: "Edit %{name} dose"
+    effectiveness:
+      helped: "Helped"
+      made_worse: "Made it worse"
+      no_effect: "No effect"
+      unrated: "Not rated"
+    notices:
+      created: "%{name} dose logged."
+      destroyed: "%{name} dose deleted."
+      imported:
+        one: "Successfully imported 1 medication dose."
+        other: "Successfully imported %{count} medication doses."
+      updated: "%{name} dose updated."
+    picker:
+      add_new: "Add"
+      previously_recorded: "Previously recorded: %{medication}"
+      remove: "Remove %{name}"
+    quick:
+      took_it: "Took it"
+      took_it_aria: "Log a dose of %{name} taken now"
+    review:
+      attack: "Attack on %{time} · %{intensity}/10"
+      how_did_it_work: "How did %{medication} work?"
+      how_long: "How long until %{medication} brought relief?"
+      later: "Later"
+      minutes:
+        one: "1 min"
+        other: "%{count} min"
+      question: "How did %{name} work?"
+      thanks: "Thanks, saved."
+      title: "How did it work?"
   medications:
-    archived: "Stopped"
-    last_taken: "Last taken %{time}"
     actions:
       edit: "Edit"
-    kinds:
-      abortive: "Abortive"
-      oxygen: "Oxygen"
-      preventive: "Preventive"
-      other: "Other"
-    kind_hints:
-      abortive: "Stops an attack, e.g. sumatriptan"
-      oxygen: "High-flow oxygen, logged with flow rate and duration"
-      preventive: "Taken on a schedule, e.g. verapamil, lithium, Emgality"
-      other: "Anything else"
-    frequencies:
-      as_needed: "As needed"
-      once_daily: "Once a day"
-      twice_daily: "Twice a day"
-      three_times_daily: "Three times a day"
-      weekly: "Once a week"
-      monthly: "Once a month"
-      quarterly: "Every three months"
-    status:
-      taken_today: "%{taken} of %{expected} today"
-      due_in:
-        zero: "Due today"
-        one: "Due tomorrow"
-        other: "Due in %{count} days"
-      overdue:
-        one: "Overdue by 1 day"
-        other: "Overdue by %{count} days"
+    archived: "Stopped"
+    destroy:
+      button: "Delete medication"
+      confirm: "Delete %{name} and all its doses? To keep its history, mark it as stopped instead."
     due:
       title: "Preventives due"
+    edit:
+      title: "Edit %{name}"
+    form:
+      archived: "I stopped taking this"
+      archived_hint: "Hides it from the picker. Its doses stay in your history and reports."
+      color: "Tag color"
+      default_dose: "Usual dose"
+      default_dose_hint: "Filled in when you log a dose, so a tap is enough. For oxygen, enter the flow rate."
+      frequency: "How often"
+      frequency_hint: "Scheduled preventives show up on your dashboard when a dose is due, and in the adherence chart."
+      kind: "Type"
+      name: "Name"
+      name_placeholder: "e.g. Oxygen, Sumatriptan, Verapamil"
+      save: "Save"
+      schedule_note: "Schedule note"
+      schedule_note_placeholder: "e.g. morning and evening, with food"
+      unit: "Unit"
+      unit_placeholder: "mg, L/min, …"
+    frequencies:
+      as_needed: "As needed"
+      monthly: "Once a month"
+      once_daily: "Once a day"
+      quarterly: "Every three months"
+      three_times_daily: "Three times a day"
+      twice_daily: "Twice a day"
+      weekly: "Once a week"
+    index:
+      archived:
+        one: "1 stopped medication"
+        other: "%{count} stopped medications"
+      details: "Details"
+      empty: "No medications yet. Add the ones you take, or pick them while logging an attack."
+      new: "New"
+      title: "Medications"
+      took_it_hint: "Tap a medication to log a dose taken now."
+    insights:
+      not_rated: "not rated yet"
+      percentage: "%{value}%"
+    kind_hints:
+      abortive: "Stops an attack, e.g. sumatriptan"
+      other: "Anything else"
+      oxygen: "High-flow oxygen, logged with flow rate and duration"
+      preventive: "Taken on a schedule, e.g. verapamil, lithium, Emgality"
+    kinds:
+      abortive: "Abortive"
+      other: "Other"
+      oxygen: "Oxygen"
+      preventive: "Preventive"
+    last_taken: "Last taken %{time}"
+    merge:
+      confirm: "Move all doses of %{name} and delete it?"
+      hint: "Typed the same medication twice? Move all doses of %{name} into another medication and delete %{name}."
+      submit: "Merge"
+      target: "Merge into"
+      title: "Merge duplicates"
     navigation:
       label: "Medication"
       log_dose: "Log dose"
       medications: "Medications"
       timeline: "Timeline"
-    index:
-      title: "Medications"
-      new: "New"
-      took_it_hint: "Tap a medication to log a dose taken now."
-      empty: "No medications yet. Add the ones you take, or pick them while logging an attack."
-      details: "Details"
-      archived:
-        one: "1 stopped medication"
-        other: "%{count} stopped medications"
-    show:
-      history: "Doses"
-      no_doses: "No doses logged yet."
-      during_attack: "During attack · %{intensity}/10"
     new:
       title: "New Medication"
-    edit:
-      title: "Edit %{name}"
-    form:
-      name: "Name"
-      name_placeholder: "e.g. Oxygen, Sumatriptan, Verapamil"
-      kind: "Type"
-      default_dose: "Usual dose"
-      default_dose_hint: "Filled in when you log a dose, so a tap is enough. For oxygen, enter the flow rate."
-      unit: "Unit"
-      unit_placeholder: "mg, L/min, …"
-      frequency: "How often"
-      frequency_hint: "Scheduled preventives show up on your dashboard when a dose is due, and in the adherence chart."
-      schedule_note: "Schedule note"
-      schedule_note_placeholder: "e.g. morning and evening, with food"
-      color: "Tag color"
-      archived: "I stopped taking this"
-      archived_hint: "Hides it from the picker. Its doses stay in your history and reports."
-      save: "Save"
-    merge:
-      title: "Merge duplicates"
-      hint: "Typed the same medication twice? Move all doses of %{name} into another medication and delete %{name}."
-      target: "Merge into"
-      submit: "Merge"
-      confirm: "Move all doses of %{name} and delete it?"
-    destroy:
-      button: "Delete medication"
-      confirm: "Delete %{name} and all its doses? To keep its history, mark it as stopped instead."
     notices:
       created: "%{name} was added."
-      updated: "%{name} was updated."
       destroyed: "%{name} was deleted."
       merged: "%{name} was merged into %{target}."
-    insights:
-      percentage: "%{value}%"
-      not_rated: "not rated yet"
-
-  medication_doses:
-    effectiveness:
-      helped: "Helped"
-      no_effect: "No effect"
-      made_worse: "Made it worse"
-      unrated: "Not rated"
-    picker:
-      add_new: "Add"
-      remove: "Remove %{name}"
-      previously_recorded: "Previously recorded: %{medication}"
-    quick:
-      took_it: "Took it"
-      took_it_aria: "Log a dose of %{name} taken now"
-    review:
-      title: "How did it work?"
-      attack: "Attack on %{time} · %{intensity}/10"
-      question: "How did %{name} work?"
-      how_did_it_work_html: "How did %{medication} work?"
-      how_long_html: "How long until %{medication} brought relief?"
-      minutes:
-        one: "1 min"
-        other: "%{count} min"
-      thanks: "Thanks, saved."
-      later: "Later"
-    edit:
-      title: "Edit %{name} dose"
-    destroy:
-      button: "Delete dose"
-      confirm: "Delete this dose?"
-    notices:
-      created: "%{name} dose logged."
-      updated: "%{name} dose updated."
-      destroyed: "%{name} dose deleted."
-      imported:
-        one: "Successfully imported 1 medication dose."
-        other: "Successfully imported %{count} medication doses."
-
+      updated: "%{name} was updated."
+    show:
+      during_attack: "During attack · %{intensity}/10"
+      history: "Doses"
+      no_doses: "No doses logged yet."
+    status:
+      due_in:
+        one: "Due tomorrow"
+        other: "Due in %{count} days"
+        zero: "Due today"
+      overdue:
+        one: "Overdue by 1 day"
+        other: "Overdue by %{count} days"
+      taken_today: "%{taken} of %{expected} today"
+  time:
+    formats:
+      medication_dose: "%b %-d, %Y · %-I:%M %p"
+      medication_dose_time: "%-I:%M %p"

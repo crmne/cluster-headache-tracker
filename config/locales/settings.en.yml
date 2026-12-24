@@ -5,13 +5,13 @@ en:
         deleted: "Your account and all of its data have been deleted."
     changelog_acknowledgements:
       create:
-        failed: Couldn't dismiss changelog.
+        failed: "Couldn't dismiss changelog."
     passwords:
       update:
-        updated: Password was successfully updated.
+        updated: "Password was successfully updated."
     preferences:
       update:
-        updated: Your language and time settings were saved.
+        updated: "Saved."
     usernames:
       update:
-        updated: Username was successfully updated.
+        updated: "Username was successfully updated."

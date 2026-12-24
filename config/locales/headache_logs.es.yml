@@ -30,10 +30,10 @@ es:
       triggers: "Desencadenantes:"
     index:
       new: "Nuevo"
-      title: "Registro de crisis"
+      title: "Registro de ataques"
     logs_grid:
       clear_filters: "Quitar filtros"
-      no_matches: "No hay crisis que coincidan con tus filtros"
+      no_matches: "No hay ataques que coincidan con tus filtros"
     new:
       title: "Registrar un ataque pasado"
     show:

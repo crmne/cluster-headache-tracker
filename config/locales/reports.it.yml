@@ -14,7 +14,6 @@ it:
       clear: "Azzera filtri"
       date_range: "Periodo"
       end: "Fine"
-      keywords: "Cerca per parole chiave"
       medication: "Farmaci"
       medication_placeholder: "es. ossigeno, sumatriptan"
       start: "Inizio"
