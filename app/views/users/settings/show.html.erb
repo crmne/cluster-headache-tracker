@@ -28,9 +28,11 @@
             choices: { "" => t("users.settings.show.automatic"), "12h" => t("users.settings.show.twelve_hour"), "24h" => t("users.settings.show.twenty_four_hour") } %>
       <p class="mt-3 text-sm text-base-content/70"><%= t("users.settings.show.automatic_time") %></p>
     <% end %>
-    <%= render "users/settings/setting", label: t("users.settings.show.appearance"), value: t("users.settings.show.appearances.#{current_user.appearance_in_database || "automatic"}") do %>
-      <%= render "users/settings/choices", name: :appearance, current: current_user.appearance,
-            choices: [ nil, *User::APPEARANCES ].to_h { |appearance| [ appearance.to_s, t("users.settings.show.appearances.#{appearance || "automatic"}") ] } %>
+    <% if appearance_choice? %>
+      <%= render "users/settings/setting", label: t("users.settings.show.appearance"), value: t("users.settings.show.appearances.#{current_user.appearance_in_database || "automatic"}") do %>
+        <%= render "users/settings/choices", name: :appearance, current: current_user.appearance,
+              choices: [ nil, *User::APPEARANCES ].to_h { |appearance| [ appearance.to_s, t("users.settings.show.appearances.#{appearance || "automatic"}") ] } %>
+      <% end %>
     <% end %>
   <% end %>
 

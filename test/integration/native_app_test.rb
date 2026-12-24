@@ -175,6 +175,20 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     assert_select "form#headache_log"
   end
 
+  test "Account offers light or dark except in Android 2.0 and 2.1" do
+    choice = "#preferences input[value=dark]"
+
+    get settings_path, headers: android_headers(version: "2.1.1")
+    assert_response :success
+    assert_select choice, count: 0
+
+    get settings_path, headers: android_headers(version: "2.2.0")
+    assert_select choice
+
+    get settings_path
+    assert_select choice
+  end
+
   test "forms leave out what crashes Android 2.0 and 2.1" do
     paths = [ new_headache_log_path(past: 1), edit_headache_log_path(@headache_log), new_medication_path, new_medication_dose_path ]
 

@@ -7,7 +7,13 @@ module BridgeHelper
   # configuration they last fetched, and crash when a page in it adds a toolbar button or
   # asks to confirm. They use the form's own submit button and the web view's confirm.
   def native_form_controls?
-    !(android_native_app? && native_app_older_than?(2, 2, 0) && !native_app_older_than?(2, 0, 0))
+    !android_native_app_before_2_2?
+  end
+
+  # A new appearance makes Android rebuild the app's window. Versions 2.0 and 2.1 then
+  # show Logs while the tab bar still highlights Account, so there they follow the phone.
+  def appearance_choice?
+    !android_native_app_before_2_2?
   end
 
   def bridge_body_attributes
@@ -38,6 +44,10 @@ module BridgeHelper
   end
 
   private
+    def android_native_app_before_2_2?
+      android_native_app? && native_app_older_than?(2, 2, 0) && !native_app_older_than?(2, 0, 0)
+    end
+
     def native_bridge_components
       @native_bridge_components ||= request.user_agent.to_s[/bridge-components: \[(.*?)\]/, 1].to_s.split
     end
