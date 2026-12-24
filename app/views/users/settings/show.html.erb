@@ -69,21 +69,13 @@
         </button>
         <%= link_to headache_log_export_path(format: :csv),
                     class: "btn btn-primary btn-sm",
-                    data: {
-                      controller: "download",
-                      download_url_value: headache_log_export_path(format: :csv),
-                      action: "click->download#export"
-                    } do %>
+                    data: { turbo: false } do %>
           <%= heroicon "arrow-down-tray", variant: "mini", class: "w-4 h-4" %>
           <%= t(".data_management.export") %>
         <% end %>
         <%= link_to medication_dose_export_path(format: :csv),
                     class: "btn btn-outline btn-sm",
-                    data: {
-                      controller: "download",
-                      download_url_value: medication_dose_export_path(format: :csv),
-                      action: "click->download#export"
-                    } do %>
+                    data: { turbo: false } do %>
           <%= heroicon "arrow-down-tray", variant: "mini", class: "w-4 h-4" %>
           <%= t("medication_doses.export.button") %>
         <% end %>
