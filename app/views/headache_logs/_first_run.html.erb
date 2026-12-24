@@ -3,7 +3,7 @@
   <p class="mt-2 text-lg text-base-content/70"><%= t(".explanation") %></p>
   <div class="mt-5 flex flex-col gap-2 sm:mx-auto sm:max-w-sm">
     <%= link_to t("headache_logs.index.start_attack"), current_attack_path, class: "btn btn-primary btn-lg" %>
-    <%= link_to t("current_attacks.start.past_attack"), new_headache_log_path, class: "btn btn-lg" %>
+    <%= link_to t("current_attacks.start.past_attack"), new_headache_log_path(past: 1), class: "btn btn-lg" %>
   </div>
 </section>
 

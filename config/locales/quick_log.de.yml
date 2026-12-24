@@ -20,7 +20,6 @@ de:
   headache_logs:
     quick:
       title: "Schnelleintrag"
-      full_form: "Vollständiges Formular verwenden"
 
   application:
     keyboard_shortcuts:

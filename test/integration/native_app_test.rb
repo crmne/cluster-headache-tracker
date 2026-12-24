@@ -63,7 +63,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
   end
 
   test "log forms put their submit button in the native navigation bar" do
-    get new_headache_log_url, headers: native_headers
+    get new_headache_log_url(past: 1), headers: native_headers
 
     assert_select "form#headache_log[data-controller='bridge--form']" do
       assert_select "[type=submit][data-bridge--form-target='submit'][data-bridge-title='Save']"
@@ -163,8 +163,20 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='bridge--button'][data-bridge-native-action='print']"
   end
 
+  test "the New tab starts an attack, and leads to the form for a past one" do
+    get new_headache_log_path, headers: android_headers(version: "2.1.1")
+
+    assert_select "form#start_attack button[name=intensity]", count: 10
+    assert_select "form#headache_log", count: 0
+    assert_select "a[href=?]", new_headache_log_path(past: 1)
+    assert_select "[data-controller~='bridge--form'], [data-controller~='bridge--button'], [data-controller~='bridge--alert']", count: 0
+
+    get new_headache_log_path(past: 1), headers: android_headers(version: "2.1.1")
+    assert_select "form#headache_log"
+  end
+
   test "forms leave out what crashes Android 2.0 and 2.1" do
-    paths = [ new_headache_log_path, edit_headache_log_path(@headache_log), new_medication_path, new_medication_dose_path ]
+    paths = [ new_headache_log_path(past: 1), edit_headache_log_path(@headache_log), new_medication_path, new_medication_dose_path ]
 
     paths.each do |path|
       get path, headers: android_headers(version: "2.1.1")
@@ -176,7 +188,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
   end
 
   test "forms keep their native buttons in later Android apps" do
-    get new_headache_log_path, headers: android_headers(version: "2.2.0")
+    get new_headache_log_path(past: 1), headers: android_headers(version: "2.2.0")
     assert_select "form[data-controller='bridge--form']"
     assert_select "body[data-controller='bridge--theme bridge--alert']"
 

@@ -24,7 +24,7 @@ class HeadacheLogsController < ApplicationController
   def new
     @headache_log = current_user.headache_logs.new
 
-    if params[:quick].present?
+    if quick_log?
       render :quick
     end
   end
@@ -57,6 +57,11 @@ class HeadacheLogsController < ApplicationController
   end
 
   private
+    # The installed apps' New tab opens this page, so there it starts an attack, like + does on the web.
+    def quick_log?
+      params[:quick].present? || (helpers.native_app_with_tabs? && params[:past].blank?)
+    end
+
     def filtered_headache_logs
       current_user.headache_logs.filtered_by(params)
     end

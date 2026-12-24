@@ -20,7 +20,6 @@ en:
   headache_logs:
     quick:
       title: "Quick log"
-      full_form: "Use the full form"
 
   application:
     keyboard_shortcuts:

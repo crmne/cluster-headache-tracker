@@ -20,7 +20,6 @@ it:
   headache_logs:
     quick:
       title: "Registrazione rapida"
-      full_form: "Usa il modulo completo"
 
   application:
     keyboard_shortcuts:
