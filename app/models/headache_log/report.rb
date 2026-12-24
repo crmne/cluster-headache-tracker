@@ -84,9 +84,7 @@ class HeadacheLog::Report
     end
 
     def filter_date(key)
-      if filters[key]
-        Date.parse(filters[key])
-      end
+      HeadacheLog.filter_date(filters[key])
     end
 
     def average_duration_of(logs)

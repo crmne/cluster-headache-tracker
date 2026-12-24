@@ -30,20 +30,20 @@ class HeadacheLog < ApplicationRecord
   scope :recent_first, -> { order(start_time: :desc) }
   scope :ongoing, -> { where(end_time: nil) }
   scope :today, -> { where(start_time: Time.current.all_day) }
-  scope :started_after, ->(start_time) { where("start_time >= ?", Date.parse(start_time).beginning_of_day) }
-  scope :ended_before, ->(end_time) { where("end_time <= ? OR end_time IS NULL", Date.parse(end_time).end_of_day) }
+  scope :started_after, ->(date) { where("start_time >= ?", date.beginning_of_day) }
+  scope :ended_before, ->(date) { where("end_time <= ? OR end_time IS NULL", date.end_of_day) }
   scope :with_triggers, ->(text) { matching { |log| log.triggers.to_s.downcase.include?(text.downcase) } }
 
   class << self
     def filtered_by(params)
       headache_logs = all
 
-      if params[:start_time].present?
-        headache_logs = headache_logs.started_after(params[:start_time])
+      if start_date = filter_date(params[:start_time])
+        headache_logs = headache_logs.started_after(start_date)
       end
 
-      if params[:end_time].present?
-        headache_logs = headache_logs.ended_before(params[:end_time])
+      if end_date = filter_date(params[:end_time])
+        headache_logs = headache_logs.ended_before(end_date)
       end
 
       if params[:triggers].present?
@@ -55,6 +55,13 @@ class HeadacheLog < ApplicationRecord
       end
 
       headache_logs
+    end
+
+    # Filters come from the URL, so one that isn't a date filters nothing.
+    def filter_date(value)
+      Date.parse(value.to_s) if value.present?
+    rescue ArgumentError
+      nil
     end
 
     def chart_data

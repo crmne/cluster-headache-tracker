@@ -84,6 +84,19 @@ class SharedLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", text: "Report sulla cefalea a grappolo di #{@user.username}"
   end
 
+  test "a token with a null byte is invalid" do
+    get "/shared_logs/%00"
+
+    assert_response :unauthorized
+  end
+
+  test "downloads the shared report when its filters aren't dates" do
+    get shared_logs_url(token: @share_token.token, format: :pdf, start_time: "notadate")
+
+    assert_response :success
+    assert_equal "application/pdf", response.media_type
+  end
+
   test "invalid share link message follows the doctor's language" do
     get shared_logs_url(token: "invalid_token"), headers: { "Accept-Language" => "es" }
 

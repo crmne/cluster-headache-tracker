@@ -234,6 +234,13 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "should ignore date filters that aren't dates" do
+    get headache_logs_url, params: { start_time: "notadate", end_time: "9" * 200 }
+
+    assert_response :success
+    assert_select "a[href=?]", headache_log_path(headache_logs(:one))
+  end
+
   test "should filter logs by triggers" do
     get headache_logs_url, params: { triggers: "Sleeping" }
     assert_response :success

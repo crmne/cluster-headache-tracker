@@ -2,6 +2,8 @@ class ShareToken < ApplicationRecord
   belongs_to :user
 
   has_secure_token
+  # Tokens come from the URL, and PostgreSQL refuses to look for null bytes.
+  normalizes :token, with: ->(token) { token.delete("\0") }
   before_create { self.expires_at = 30.days.from_now }
 
   scope :active, -> { where("expires_at > ?", Time.current) }
