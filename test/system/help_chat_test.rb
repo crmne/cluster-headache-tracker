@@ -33,6 +33,26 @@ class HelpChatSystemTest < ApplicationSystemTestCase
     end
   end
 
+  test "signing out closes the chat and forgets whose it was" do
+    visit headache_logs_url
+
+    with_help_chat(url: page.server.base_url) do
+      visit headache_logs_url
+      click_link "Account", match: :first
+      assert_current_path settings_path
+      find(".navbar .help-button").click
+      assert_chat_for users(:one)
+
+      click_button "Sign out"
+      assert_selector "#cw-widget-holder.woot--hide", visible: :all
+      find("footer a", text: "Ask a question").click
+      within_frame("chatwoot_live_chat_widget") do
+        assert_text "Chat window"
+        assert_no_text users(:one).support_identifier
+      end
+    end
+  end
+
   test "opens the questions page when the chat doesn't load" do
     visit headache_logs_url
 

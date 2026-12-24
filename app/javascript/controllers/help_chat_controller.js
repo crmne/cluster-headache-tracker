@@ -32,7 +32,8 @@ export default class extends Controller {
   static values = { url: String, token: String, integrity: String, locale: String, identifier: String, person: Object }
 
   connect() {
-    if (this.wroteLately) this.load().catch(() => {})
+    // Once it's in the page, it learns about signing in and out right away
+    if (this.wroteLately || loading) this.load().catch(() => {})
   }
 
   disconnect() {
