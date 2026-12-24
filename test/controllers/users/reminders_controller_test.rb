@@ -50,7 +50,7 @@ class Users::RemindersControllerTest < ActionDispatch::IntegrationTest
     patch settings_reminder_url("horoscope"), params: { time_of_day: "08:00" }
 
     assert_redirected_to settings_path
-    assert_empty @user.reminders
+    assert_empty @user.reminders.reload
   end
 
   test "a browser belongs to whoever is signed in on it" do
