@@ -23,3 +23,8 @@ production:
     class: ReplaceIdentifyingUsernamesJob
     queue: default
     schedule: every day at 4am
+
+  check_help_chat_script:
+    class: CheckHelpChatScriptJob
+    queue: default
+    schedule: every day at 6am

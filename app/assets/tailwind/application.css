@@ -243,6 +243,48 @@
   border-radius: 0.4rem;
 }
 
+/* The help chat: Chatwoot's window hangs under the bar, at the "?". On phones it fills the screen. */
+#cw-bubble-holder {
+  display: none !important;
+}
+
+@media (width > 667px) {
+  .woot-widget-holder.woot-widget-holder {
+    top: 5rem !important;
+    bottom: auto !important;
+    max-height: calc(100dvh - 6rem) !important;
+  }
+}
+
+.help-button {
+  position: relative;
+}
+
+.help-button[aria-busy] {
+  opacity: 0.5;
+}
+
+.help-dot {
+  display: none;
+}
+
+[data-help-answered] .help-dot {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-error);
+  box-shadow: 0 0 0 2px var(--color-base-100);
+}
+
+.help-button span .help-dot {
+  top: 0;
+  right: -1rem;
+}
+
 /* The ten pain levels */
 .chip-level {
   min-height: 3.25rem;

@@ -1,95 +1,98 @@
 en:
   home:
     privacy_policy:
-      heading: Privacy Policy for Cluster Headache Tracker
-      last_updated: 'Last updated: %{date}'
-      translation_notice_html: This is a translation. In case of discrepancies, the %{english_version} prevails.
-      english_version: English version
-      introduction:
-        heading: 1. Introduction
-        body: Cluster Headache Tracker is a free diary for people with cluster headaches. This policy explains what data we collect, why, where it's kept, and how you can export or delete it, whether you use the website, the installed web app, or the iOS and Android apps. The apps show the same service as the website, so everything here applies to them too.
-      controller:
-        heading: 2. Who is responsible
-        body: 'Carmine Paolino, Brunnenstr. 169, 10119 Berlin, Germany, is responsible for your data (the "controller" under the GDPR). You can reach him at the address below.'
-      collect:
-        heading: 3. What we collect
-        provided:
-          heading: 3.1 What you give us
-          account: A username and a password. The username can't be an email address, and shouldn't say who you are. We don't ask for an email address, your name, a phone number or your location. Your password, and your recovery code if you create one, are only stored as one-way hashes.
-          logs: 'Your headache logs: when attacks start and end, their intensity, medications and doses you take, which side of the head hurts, triggers, notes, and barometric pressure if you enter it. This is health data.'
-          medications: The medications you add, with their doses, units and schedules.
-          photos: Photos you choose to attach to a log. Location and other metadata are removed before they're shown.
-          feedback: Your answers if you fill in the feedback survey, together with your browser or app version.
-          preferences: Your language and time format, and which notices you've already seen.
-        automatic:
-          heading: 3.2 What is collected automatically
-          technical: Technical data every device sends with a request, such as your IP address and browser or app version. We use it to deliver pages and to block abuse (for example repeated failed sign-ins).
-          analytics: Page views, counted by Plausible Analytics on our own server, without cookies and without storing your IP address. It tells us which pages are used, not who uses them.
-          errors: "Error reports when the server hits a problem, sent to our own error tracker on our server in Germany. A report contains the request that failed: the page address, what was sent with it, your browser or app version, the steps the server took just before, and your account's number. If you were saving a log, it can include health data such as the attack's times, intensity and doses. What you write (medications, side of the head, triggers and notes), passwords, cookies and IP addresses are left out. Only the maintainer can read error reports."
       apps:
-        heading: 4. The iOS and Android apps
-        on_device: The apps keep a short summary of your attack status on your phone (whether an attack is ongoing, when it started, days attack-free and attacks today) to show widgets, shortcuts and, on iPhone, the Live Activity. It never leaves your phone and is removed when you sign out or delete your account. On Android it's left out of device backups.
-        camera: The apps use the camera only when you choose to take a photo for a log.
-        nothing_else: The apps contain no advertising, no third-party analytics or tracking, and no push notifications.
+        camera: "The apps use the camera only when you choose to take a photo for a log."
         crash_reports: "If an app crashes, freezes or hits an error, it sends a report to our own error tracker on our server in Germany: where in the app's code it happened, the app and system version, and your phone's model and memory. It leaves out your username, what you log, what was on screen and your IP address. Because a crash report doesn't say whose it is, we can't look up or delete one person's. If you allow it in your phone's settings, Apple or Google may also share anonymous crash reports with us."
-      use:
-        heading: 5. How we use your data
-        intro: 'We use your data only to:'
-        provide: Provide the service, including your logs, charts, reports and share links
-        insights: Show you patterns in your attacks
-        improve: Understand which features are used and fix problems
-        security: Keep the service secure
-        no_ads: We never use your data for advertising, never sell it, and never use it to train AI models.
-      legal_basis:
-        heading: 6. Legal basis
-        health: "We process your health data only with your explicit consent (Art. 9(2)(a) GDPR), which you give by ticking a box when you create your account. Accounts created before October 2026 are asked once, the next time they're used. You can withdraw your consent at any time by deleting the data or your account."
-        account: We process your account to provide the service you signed up for (Art. 6(1)(b) GDPR).
-        technical: We process technical data, page counts and error reports for our legitimate interest in running a secure, working service (Art. 6(1)(f) GDPR).
-        error_reports: "When an error report contains health data, we process it under the same explicit consent, only to find and fix the problem."
-      sharing:
-        heading: 7. Sharing
-        no_sale: We do not sell, trade, or rent your data to anyone.
-        share_links: You decide what to share. A share link you create lets anyone who has it see your logs and charts, read-only and without photos, until you revoke it or it expires after 30 days.
-        email: "We send email through Amazon SES in Frankfurt, Germany, and receive it through Forward Email. When someone signs up or sends feedback, we're notified by email: sign-up notices contain the username, and feedback notices also contain the survey answers. If your username was an email address when we stopped allowing that, we wrote to it once to ask you to change it."
-        legal: We may disclose information if required by law or to protect our rights, property, or safety.
-      storage:
-        heading: 8. Where and how it's stored
-        location: Your account, logs and photos are stored on servers in Germany.
-        transit: Everything travels encrypted (HTTPS) between your device and our servers.
-        photos: Photos are encrypted on disk.
-        encryption: "Your username, what you write about your attacks (medications, side of the head, triggers and notes), the names and schedule notes of your medications, and your feedback answers are also encrypted in the database, each value separately. This protects them if a copy of the database ever gets out, but not from someone who controls the server, because the keys are kept there too. Attack times, intensities, doses, ratings and pressure readings aren't encrypted this way, so the app can sort and chart them."
-        backups: "Backups are encrypted, and the values encrypted in the database stay encrypted inside them."
-        access: Only the maintainer can access the servers. Commands typed in the database console there are recorded, and it shows encrypted data only after a reason is given.
-      retention:
-        heading: 9. How long we keep it, and how to delete it
-        until_deleted: Your data stays until you delete it. You can edit or delete any log at any time; deleting a log deletes its photos too.
-        account_deletion_html: To delete your account and all of its data, open Account in the app or Account Settings on the website, choose Delete account and confirm with your password. %{instructions}
-        instructions: How to delete your account
-        what_is_deleted: This immediately deletes your account, logs, photos, medications, doses, share links and feedback from our database.
-        backups: Encrypted backups made before then may still contain your data until those backups are deleted.
-        error_reports: "Error reports stay in our error tracker and aren't deleted with your account. If you want them gone too, email us with your username before you delete it."
-        cant_sign_in: If you can't sign in, email us with your username and we'll delete the account once we can confirm it's yours.
-      rights:
-        heading: 10. Your rights
-        intro: 'Under the GDPR you have the right to:'
-        access: Access your data, and export it as a CSV file from Account Settings on the website
-        correct: Correct it, by editing your logs and settings
-        delete: Delete it, by deleting logs or your whole account
-        withdraw: Withdraw your consent at any time, by deleting the data
-        object: Object to processing based on our legitimate interests
-        complaint: Complain to a data protection authority, such as the Berlin Commissioner for Data Protection and Freedom of Information
-      cookies:
-        heading: 11. Cookies
-        body: We only use cookies the service needs, to keep you signed in and to protect forms. We don't use tracking or advertising cookies.
-      children:
-        heading: 12. Children
-        body: Cluster Headache Tracker is not meant for children under 16, and we don't knowingly collect their data.
+        heading: "4. The iOS and Android apps"
+        nothing_else: "The apps contain no advertising, no third-party analytics or tracking, and no push notifications."
+        on_device: "The apps keep a short summary of your attack status on your phone (whether an attack is ongoing, when it started, days attack-free and attacks today) to show widgets, shortcuts and, on iPhone, the Live Activity. It never leaves your phone and is removed when you sign out or delete your account. On Android it's left out of device backups."
       changes:
-        heading: 13. Changes to this policy
-        body: We may update this policy from time to time. We will post the new policy on this page and update the "Last updated" date.
+        body: "We may update this policy from time to time. We will post the new policy on this page and update the \"Last updated\" date."
+        heading: "13. Changes to this policy"
+      children:
+        body: "Cluster Headache Tracker is not meant for children under 16, and we don't knowingly collect their data."
+        heading: "12. Children"
+      collect:
+        automatic:
+          analytics: "Page views, counted by Plausible Analytics on our own server, without cookies and without storing your IP address. It tells us which pages are used, not who uses them."
+          errors: "Error reports when the server hits a problem, sent to our own error tracker on our server in Germany. A report contains the request that failed: the page address, what was sent with it, your browser or app version, the steps the server took just before, and your account's number. If you were saving a log, it can include health data such as the attack's times, intensity and doses. What you write (medications, side of the head, triggers and notes), passwords, cookies and IP addresses are left out. Only the maintainer can read error reports."
+          heading: "3.2 What is collected automatically"
+          technical: "Technical data every device sends with a request, such as your IP address and browser or app version. We use it to deliver pages and to block abuse (for example repeated failed sign-ins)."
+        heading: "3. What we collect"
+        provided:
+          account: "A username and a password. The username can't be an email address, and shouldn't say who you are. We don't ask for an email address, your name, a phone number or your location. Your password, and your recovery code if you create one, are only stored as one-way hashes."
+          feedback: "Your answers if you fill in the feedback survey, together with your browser or app version."
+          heading: "3.1 What you give us"
+          help_chat: "What you write in the help chat, with the page you wrote from, the language, and which app and version you use. The chat knows you by a code, not by your username, so a conversation doesn't show whose diary it is. Please leave out your name and any health details you don't want to share."
+          logs: "Your headache logs: when attacks start and end, their intensity, medications and doses you take, which side of the head hurts, triggers, notes, and barometric pressure if you enter it. This is health data."
+          medications: "The medications you add, with their doses, units and schedules."
+          photos: "Photos you choose to attach to a log. Location and other metadata are removed before they're shown."
+          preferences: "Your language and time format, and which notices you've already seen."
       contact:
-        heading: 14. Contact
-        body: 'If you have any questions about this policy or your data, please contact us at:'
+        body: "If you have any questions about this policy or your data, please contact us at:"
+        heading: "14. Contact"
+      controller:
+        body: "Carmine Paolino, Brunnenstr. 169, 10119 Berlin, Germany, is responsible for your data (the \"controller\" under the GDPR). You can reach him at the address below."
+        heading: "2. Who is responsible"
+      cookies:
+        body: "We only use cookies the service needs, to keep you signed in and to protect forms. We don't use tracking or advertising cookies."
+        heading: "11. Cookies"
+      english_version: "English version"
+      heading: "Privacy Policy for Cluster Headache Tracker"
+      introduction:
+        body: "Cluster Headache Tracker is a free diary for people with cluster headaches. This policy explains what data we collect, why, where it's kept, and how you can export or delete it, whether you use the website, the installed web app, or the iOS and Android apps. The apps show the same service as the website, so everything here applies to them too."
+        heading: "1. Introduction"
+      last_updated: "Last updated: %{date}"
+      legal_basis:
+        account: "We process your account to provide the service you signed up for (Art. 6(1)(b) GDPR)."
+        error_reports: "When an error report contains health data, we process it under the same explicit consent, only to find and fix the problem."
+        heading: "6. Legal basis"
+        health: "We process your health data only with your explicit consent (Art. 9(2)(a) GDPR), which you give by ticking a box when you create your account. Accounts created before October 2026 are asked once, the next time they're used. You can withdraw your consent at any time by deleting the data or your account."
+        technical: "We process technical data, page counts and error reports for our legitimate interest in running a secure, working service (Art. 6(1)(f) GDPR)."
       open_source:
-        heading: 15. Open source
-        body: 'The code of the website and the apps is public, so anyone can check what it does with your data:'
+        body: "The code of the website and the apps is public, so anyone can check what it does with your data:"
+        heading: "15. Open source"
+      retention:
+        account_deletion_html: "To delete your account and all of its data, open Account in the app or Account Settings on the website, choose Delete account and confirm with your password. %{instructions}"
+        backups: "Encrypted backups made before then may still contain your data until those backups are deleted."
+        cant_sign_in: "If you can't sign in, email us with your username and we'll delete the account once we can confirm it's yours."
+        error_reports: "Error reports stay in our error tracker and aren't deleted with your account. If you want them gone too, email us with your username before you delete it."
+        heading: "9. How long we keep it, and how to delete it"
+        help_chat: "Help conversations aren't deleted with your account. Ask us in the chat before you delete it, and we'll delete them too."
+        instructions: "How to delete your account"
+        until_deleted: "Your data stays until you delete it. You can edit or delete any log at any time; deleting a log deletes its photos too."
+        what_is_deleted: "This immediately deletes your account, logs, photos, medications, doses, share links and feedback from our database."
+      rights:
+        access: "Access your data, and export it as a CSV file from Account Settings on the website"
+        complaint: "Complain to a data protection authority, such as the Berlin Commissioner for Data Protection and Freedom of Information"
+        correct: "Correct it, by editing your logs and settings"
+        delete: "Delete it, by deleting logs or your whole account"
+        heading: "10. Your rights"
+        intro: "Under the GDPR you have the right to:"
+        object: "Object to processing based on our legitimate interests"
+        withdraw: "Withdraw your consent at any time, by deleting the data"
+      sharing:
+        email: "We send email through Amazon SES in Frankfurt, Germany, and receive it through Forward Email. When someone signs up or sends feedback, we're notified by email: sign-up notices contain the username, and feedback notices also contain the survey answers. If your username was an email address when we stopped allowing that, we wrote to it once to ask you to change it."
+        heading: "7. Sharing"
+        legal: "We may disclose information if required by law or to protect our rights, property, or safety."
+        no_sale: "We do not sell, trade, or rent your data to anyone."
+        share_links: "You decide what to share. A share link you create lets anyone who has it see your logs and charts, read-only and without photos, until you revoke it or it expires after 30 days."
+      storage:
+        access: "Only the maintainer can access the servers. Commands typed in the database console there are recorded, and it shows encrypted data only after a reason is given."
+        backups: "Backups are encrypted, and the values encrypted in the database stay encrypted inside them."
+        encryption: "Your username, what you write about your attacks (medications, side of the head, triggers and notes), the names and schedule notes of your medications, and your feedback answers are also encrypted in the database, each value separately. This protects them if a copy of the database ever gets out, but not from someone who controls the server, because the keys are kept there too. Attack times, intensities, doses, ratings and pressure readings aren't encrypted this way, so the app can sort and chart them."
+        heading: "8. Where and how it's stored"
+        help_chat: "The help chat runs on our own server in Germany too, separately from your account and logs."
+        location: "Your account, logs and photos are stored on servers in Germany."
+        photos: "Photos are encrypted on disk."
+        transit: "Everything travels encrypted (HTTPS) between your device and our servers."
+      translation_notice_html: "This is a translation. In case of discrepancies, the %{english_version} prevails."
+      use:
+        heading: "5. How we use your data"
+        improve: "Understand which features are used and fix problems"
+        insights: "Show you patterns in your attacks"
+        intro: "We use your data only to:"
+        no_ads: "We never use your data for advertising, never sell it, and never use it to train AI models."
+        provide: "Provide the service, including your logs, charts, reports and share links"
+        security: "Keep the service secure"

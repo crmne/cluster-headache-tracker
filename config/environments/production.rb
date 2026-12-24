@@ -1,6 +1,9 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
+  # The help chat's inbox in our Chatwoot (HelpChat): its website_token and hmac_token
+  config.x.help_chat = Rails.application.credentials.chatwoot
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.

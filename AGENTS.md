@@ -101,7 +101,7 @@ This app is user-scoped and intentionally simple:
 ### Request Flow and UI
 
 - `HeadacheLogsController` is the main signed-in CRUD surface.
-- `ChartsController` uses `HeadacheLog.chart_data` to render aggregate views from the same filtered dataset.
+- `ChartsController` renders `HeadacheLog.charts` (`HeadacheLog::Charts`) over the same filtered dataset; the doctor's shared page, the print view and the public sample report draw the same charts.
 - `SharedLogsController` exposes a token-based read-only view into a user's logs and charts.
 - `FeedbackController` prevents duplicate survey submission and emails admins when new feedback arrives.
 - `Admin::UsersController` and `Admin::FeedbackSurveysController` handle operational/admin tasks.
@@ -110,7 +110,7 @@ This app is user-scoped and intentionally simple:
 
 - Rails 8.1 with Turbo, Stimulus, importmap, and Tailwind CSS 4
 - DaisyUI for component styling
-- Chart rendering is driven by the server-generated chart payloads plus client-side JavaScript in `app/javascript/headache_charts.js`
+- Charts are HTML and SVG drawn on the server (`app/views/charts`, `ChartsHelper`), without a chart library
 - PWA assets live under `app/views/pwa`
 - Native app behavior is detected via user agent helpers and version parsing in `ApplicationHelper`
 
@@ -148,6 +148,12 @@ Installed apps pick up `public/configurations/*` at their next launch, so a chan
 - Health data is processed only with explicit consent (GDPR Art. 9(2)(a), `User::HealthDataConsent`): a required, unticked checkbox at sign-up stores `users.consented_at`. Accounts without it are sent to `/consent` (`HealthDataConsentRequired`) before any signed-in page, except Settings, account deletion, the exports and public pages (`allow_without_health_data_consent`); other requests get 403. Their share links are paused (`ShareToken#paused?`): they show a short note saying the owner needs to open the app, never the logs or the PDF, and work again once the owner consents, until they expire. In the apps, consenting redirects to `/recede_historical_location` to rebuild the tabs, like signing in. `DemoAccount` consents for the review account.
 - `bin/kamal console` in production goes through console1984: it asks who you are and why, records what's typed for a year, and shows encrypted columns as ciphertext until `decrypt!` and a reason. `bin/rails runner` isn't covered, so use the console for looking at people's data.
 - Production errors go to our self-hosted Bugsink at https://errors.plenty.is (Hetzner, Germany), project `cluster-headache-tracker-production`, through the Sentry SDK (`config/initializers/sentry.rb`). The DSN is `sentry_dsn` in Rails credentials (`SENTRY_DSN` overrides it). Reports are full: exception messages, the request's URL, query, body, and headers, breadcrumbs, the user's id, and `client` and `locale` tags (`ApplicationController#set_error_report_context`). They leave out whatever `filter_parameters` names (passwords, tokens, keys, and the encrypted columns: notes, triggers, medications), the Authorization and Cookie headers, cookies, and IP addresses, and send no traces. Never set `send_default_pii`. The privacy policy says reports can hold health data from the request that failed; change it with them.
+
+### Help chat
+
+- The "?" (`HelpChatHelper#help_link`) opens our own Chatwoot (support.plenty.is) in a window: in the bar on the web, in Account in the apps, and in the footer for people who can't sign in. `HelpChat` is only available in production, with `chatwoot.website_token` and `chatwoot.hmac_token` in the credentials; elsewhere the link opens the questions page.
+- Chatwoot knows a person by `User#support_identifier`, a keyed digest of their account's number, never by username. `User.find_by_support_identifier` finds the account in the production console when somebody asks for something about theirs. Send it nothing else but the app, version and language.
+- Its script runs in pages with health data, so browsers only run the file pinned in `HelpChat::SCRIPT_INTEGRITY`. An upgraded Chatwoot serves a new one: "?" then falls back to the questions page and `CheckHelpChatScriptJob` reports `HelpChat::ScriptChanged` to Bugsink. Check that the new file is Chatwoot's own, then change the pin and `test/fixtures/files/chatwoot/sdk.js` together: `curl -fsS https://support.plenty.is/packs/js/sdk.js | openssl dgst -sha384 -binary | openssl base64 -A`.
 
 ### Primary Keys
 

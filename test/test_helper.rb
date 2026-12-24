@@ -1,6 +1,7 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+Dir[File.expand_path("support/**/*.rb", __dir__)].each { |file| require file }
 
 module ActiveSupport
   class TestCase
@@ -12,6 +13,7 @@ module ActiveSupport
 
     # Add more helper methods to be used by all tests here...
     include Devise::Test::IntegrationHelpers
+    include HelpChatTestHelper
 
     def pdf_text(pdf)
       PDF::Reader.new(StringIO.new(pdf)).pages.map(&:text).join("\n").squish

@@ -37,7 +37,7 @@
       <% if headache_log.photos.attached? %>
         <span class="shrink-0" role="img" aria-label="<%= t("photos.count", count: headache_log.photos.size) %>"><%= heroicon "camera", variant: "mini", class: "size-4" %></span>
       <% end %>
-      <span class="truncate"><%= details.join(". ") %></span>
+      <span class="truncate"><%= details.join(". ").upcase_first %></span>
     </p>
   <% end %>
 </div>

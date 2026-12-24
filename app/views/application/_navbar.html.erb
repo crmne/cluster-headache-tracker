@@ -92,6 +92,10 @@
           <%= t("headache_logs.index.start_attack") %>
         <% end %>
       <% end %>
+      <%= help_link class: "help-button btn btn-ghost btn-circle ml-1", title: t("help_chat.help"), aria: { label: t("help_chat.help") } do %>
+        <%= heroicon "question-mark-circle", class: "size-7" %>
+        <span class="help-dot"></span>
+      <% end %>
     <% else %>
       <div class="flex items-center gap-1 sm:gap-2">
         <%= link_to t("auth.shared.sign_in"), new_user_session_path, class: "btn btn-ghost hidden sm:inline-flex" %>

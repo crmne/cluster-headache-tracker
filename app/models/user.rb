@@ -5,6 +5,7 @@ class User < ApplicationRecord
   include HealthDataConsent
   include PrivateUsername
   include RecoveryCode
+  include SupportIdentity
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
