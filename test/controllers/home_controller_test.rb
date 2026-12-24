@@ -25,6 +25,17 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_equal "https://clusterheadachetracker.com/not-a-real-page?utm_source=search", response.location
   end
 
+  test "www host redirects paths as they came in" do
+    host! "www.clusterheadachetracker.com"
+
+    [ "/", "/cluster-headache-tracker.apk", "/a%20b", "/..%5C..%5Cwindows%5Cwin.ini", "/(X(A))/a:%E2%80%9D%E2%80%A8", "/faq?q=%7C" ].each do |path|
+      get path
+
+      assert_response :moved_permanently, path
+      assert_equal "https://clusterheadachetracker.com#{path}", response.location
+    end
+  end
+
   test "public static pages are reachable" do
     public_urls = [
       faq_url,

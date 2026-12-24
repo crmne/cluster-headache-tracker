@@ -1,9 +1,10 @@
 Rails.application.routes.draw do
   constraints(host: "www.#{AppConstants::CANONICAL_HOST}") do
-    match "(*path)", to: redirect { |path_params, request|
-      query = request.query_string.present? ? "?#{request.query_string}" : ""
-      "https://#{AppConstants::CANONICAL_HOST}/#{path_params[:path]}#{query}"
-    }, via: :all
+    # Sends back the path as it came in. redirect() would parse it, and raise on
+    # what scanners put in there.
+    match "(*path)", via: :all, to: ->(env) {
+      [ 301, { "location" => "https://#{AppConstants::CANONICAL_HOST}#{Rack::Request.new(env).fullpath}" }, [] ]
+    }
   end
 
   devise_for :users, controllers: {
