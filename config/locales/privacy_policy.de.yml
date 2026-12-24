@@ -31,7 +31,7 @@ de:
         on_device: Die Apps speichern eine kurze Zusammenfassung Ihres Attackenstatus auf Ihrem Telefon (ob gerade eine Attacke läuft, wann sie begann, Tage ohne Attacke und Attacken heute), um Widgets, Kurzbefehle und auf dem iPhone die Live-Aktivität anzuzeigen. Sie verlässt Ihr Telefon nie und wird gelöscht, wenn Sie sich abmelden oder Ihr Konto löschen. Unter Android ist sie von Gerätesicherungen ausgenommen.
         camera: Die Apps nutzen die Kamera nur, wenn Sie selbst ein Foto für einen Eintrag aufnehmen.
         nothing_else: Die Apps enthalten keine Werbung, kein Tracking oder Analysewerkzeug von Dritten und keine Push-Benachrichtigungen.
-        crash_reports: Wenn Sie es in den Einstellungen Ihres Telefons erlauben, können Apple oder Google uns anonyme Absturzberichte übermitteln.
+        crash_reports: "Wenn eine App abstürzt, einfriert oder ein Fehler auftritt, sendet sie einen Bericht an unser eigenes Fehlerprotokoll auf unserem Server in Deutschland: an welcher Stelle im Code der App es passiert ist, die Version der App und des Systems sowie Modell und Speicher Ihres Telefons. Ihr Benutzername, Ihre Einträge, der Bildschirminhalt und Ihre IP-Adresse werden weggelassen. Da ein Absturzbericht nicht verrät, von wem er stammt, können wir die Berichte einer einzelnen Person weder heraussuchen noch löschen. Wenn Sie es in den Einstellungen Ihres Telefons erlauben, können auch Apple oder Google uns anonyme Absturzberichte übermitteln."
       use:
         heading: 5. Wofür wir Ihre Daten verwenden
         intro: 'Wir verwenden Ihre Daten nur, um:'

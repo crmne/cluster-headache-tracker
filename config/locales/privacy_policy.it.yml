@@ -31,7 +31,7 @@ it:
         on_device: Le app conservano sul telefono un breve riepilogo dello stato dei tuoi attacchi (se è in corso un attacco, quando è iniziato, i giorni senza attacchi e gli attacchi di oggi) per mostrare widget, scorciatoie e, su iPhone, l'attività in tempo reale. Non lascia mai il telefono e viene rimosso quando esci o cancelli l'account. Su Android è escluso dai backup del dispositivo.
         camera: Le app usano la fotocamera solo quando scegli di scattare una foto per una registrazione.
         nothing_else: Le app non contengono pubblicità, strumenti di analisi o tracciamento di terzi né notifiche push.
-        crash_reports: Se lo consenti nelle impostazioni del telefono, Apple o Google possono condividere con noi rapporti anonimi sugli arresti anomali.
+        crash_reports: "Se un'app si arresta, si blocca o incontra un errore, invia una segnalazione al nostro sistema di monitoraggio degli errori sul nostro server in Germania: il punto del codice dell'app in cui è successo, la versione dell'app e del sistema, il modello e la memoria del telefono. Il nome utente, ciò che registri, ciò che c'era sullo schermo e l'indirizzo IP vengono esclusi. Poiché una segnalazione di arresto non dice di chi è, non possiamo cercare o cancellare quelle di una singola persona. Se lo consenti nelle impostazioni del telefono, anche Apple o Google possono condividere con noi rapporti anonimi sugli arresti anomali."
       use:
         heading: 5. Come usiamo i tuoi dati
         intro: 'Usiamo i tuoi dati solo per:'

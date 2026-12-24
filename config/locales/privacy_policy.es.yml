@@ -31,7 +31,7 @@ es:
         on_device: Las apps guardan en tu teléfono un breve resumen del estado de tus crisis (si hay una en curso, cuándo empezó, los días sin crisis y las crisis de hoy) para mostrar widgets, accesos directos y, en iPhone, la actividad en directo. Nunca sale de tu teléfono y se borra al cerrar sesión o eliminar tu cuenta. En Android queda fuera de las copias de seguridad del dispositivo.
         camera: Las apps usan la cámara solo cuando decides hacer una foto para un registro.
         nothing_else: Las apps no contienen publicidad, ni herramientas de análisis o seguimiento de terceros, ni notificaciones push.
-        crash_reports: Si lo permites en los ajustes de tu teléfono, Apple o Google pueden compartir con nosotros informes anónimos de fallos.
+        crash_reports: "Si una app se cierra de golpe, se bloquea o tiene un error, envía un informe a nuestro propio sistema de seguimiento de errores en nuestro servidor en Alemania: en qué punto del código de la app ocurrió, la versión de la app y del sistema, y el modelo y la memoria de tu teléfono. Se dejan fuera tu nombre de usuario, lo que registras, lo que había en pantalla y tu dirección IP. Como un informe de fallo no dice de quién es, no podemos buscar ni borrar los de una sola persona. Si lo permites en los ajustes de tu teléfono, Apple o Google también pueden compartir con nosotros informes anónimos de fallos."
       use:
         heading: 5. Cómo usamos tus datos
         intro: 'Usamos tus datos solo para:'

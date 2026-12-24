@@ -31,7 +31,7 @@ en:
         on_device: The apps keep a short summary of your attack status on your phone (whether an attack is ongoing, when it started, days attack-free and attacks today) to show widgets, shortcuts and, on iPhone, the Live Activity. It never leaves your phone and is removed when you sign out or delete your account. On Android it's left out of device backups.
         camera: The apps use the camera only when you choose to take a photo for a log.
         nothing_else: The apps contain no advertising, no third-party analytics or tracking, and no push notifications.
-        crash_reports: If you allow it in your phone's settings, Apple or Google may share anonymous crash reports with us.
+        crash_reports: "If an app crashes, freezes or hits an error, it sends a report to our own error tracker on our server in Germany: where in the app's code it happened, the app and system version, and your phone's model and memory. It leaves out your username, what you log, what was on screen and your IP address. Because a crash report doesn't say whose it is, we can't look up or delete one person's. If you allow it in your phone's settings, Apple or Google may also share anonymous crash reports with us."
       use:
         heading: 5. How we use your data
         intro: 'We use your data only to:'
