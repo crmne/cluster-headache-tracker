@@ -1,5 +1,6 @@
 <nav class="navbar bg-base-100 border-b border-base-content/10 z-50 pt-safe-offset-2 fixed top-0 print:hidden <%= 'hidden' if native_app_with_tabs? %>">
-  <div class="navbar-start">
+  <%# On phones, both sides take what they need and a long title gives way %>
+  <div class="navbar-start max-lg:w-auto max-lg:min-w-max max-lg:flex-1">
     <% unless hotwire_native_app? %>
       <div class="dropdown lg:hidden">
         <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
@@ -46,7 +47,7 @@
     <% end %>
 
     <div class="flex items-center">
-      <%= link_to user_signed_in? ? headache_logs_path : root_path, class: "btn btn-ghost gap-2" do %>
+      <%= link_to user_signed_in? ? headache_logs_path : root_path, class: [ "btn btn-ghost gap-2", "max-sm:hidden": user_signed_in? && content_for?(:navbar) && !hotwire_native_app? ] do %>
         <%= image_tag "logo_small.png", size: 32, alt: t("layout.logo_alt") %>
         <span class="hidden font-bold sm:inline">Cluster Headache Tracker</span>
       <% end %>
@@ -71,11 +72,11 @@
     </div>
   </div>
 
-  <div class="navbar-center <%= "lg:hidden" if user_signed_in? && !static_page? && !hotwire_native_app? %>">
-    <span class="font-black text-lg"><%= content_for(:navbar) %></span>
+  <div class="navbar-center min-w-0 shrink px-1 <%= "lg:hidden" if user_signed_in? && !static_page? && !hotwire_native_app? %>">
+    <span class="truncate text-lg font-black"><%= content_for(:navbar) %></span>
   </div>
 
-  <div class="navbar-end">
+  <div class="navbar-end max-lg:w-auto max-lg:min-w-max max-lg:flex-1">
     <% if content_for? :force_navbar_button %>
       <%= yield :force_navbar_button %>
     <% elsif user_signed_in? and native_app_with_tabs? %>
