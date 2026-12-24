@@ -147,6 +147,12 @@
   }
 }
 
+/* Colors for text, as utilities so they win over the components they're used in */
+@utility text-primary-ink { color: #4338ca; @variant dark { color: #a5b4fc; } }
+@utility text-success-ink { color: #0b6b4a; @variant dark { color: #7fe3bc; } }
+@utility text-warning-ink { color: #6b3e00; @variant dark { color: #fbcb74; } }
+@utility text-error-ink { color: #b42318; @variant dark { color: #fda4a4; } }
+
 @layer components {
   .panel {
     background-color: var(--color-base-100);
@@ -168,11 +174,6 @@
   .pain-moderate { --pain-tint: #fce8c0; --pain-ink: #744000; @variant dark { --pain-tint: #3f2c0b; --pain-ink: #fbcb74; } }
   .pain-strong { --pain-tint: #fad5ba; --pain-ink: #862c04; @variant dark { --pain-tint: #47230f; --pain-ink: #fdb48a; } }
   .pain-severe { --pain-tint: #f9c9c9; --pain-ink: #8c1212; @variant dark { --pain-tint: #4a1720; --pain-ink: #fda4a4; } }
-
-  .text-primary-ink { color: #4338ca; @variant dark { color: #a5b4fc; } }
-  .text-success-ink { color: #0b6b4a; @variant dark { color: #7fe3bc; } }
-  .text-warning-ink { color: #6b3e00; @variant dark { color: #fbcb74; } }
-  .text-error-ink { color: #b42318; @variant dark { color: #fda4a4; } }
 
   .attack-notice {
     background-color: #fdf0d5;
