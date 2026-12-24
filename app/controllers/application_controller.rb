@@ -36,7 +36,7 @@ class ApplicationController < ActionController::Base
   # Error reports name the user by id and username (accounts have no email),
   # and say which client and language the request came from.
   def set_error_report_context
-    Sentry.set_user(id: current_user.id, username: current_user.username) if user_signed_in?
+    Sentry.set_user(id: current_user.id) if user_signed_in?
     Sentry.set_tags(client: hotwire_native_app? ? "app" : "web", locale: I18n.locale)
   end
 

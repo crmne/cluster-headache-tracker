@@ -31,19 +31,19 @@ class ErrorReportsTest < ActiveSupport::TestCase
     assert_not_includes event.to_h.to_json, "203.0.113.7"
   end
 
-  test "reports keep exception messages, the user and breadcrumbs" do
+  test "reports keep exception messages, the account number and breadcrumbs" do
     assert_includes Sentry.configuration.breadcrumbs_logger, :active_support_logger
     assert Sentry.configuration.data_collection.user_info
     assert_not Sentry.configuration.send_default_pii
 
     event = Sentry.configuration.before_send.call(
       Sentry::ErrorEvent.new(configuration: Sentry.configuration).tap do |e|
-        e.user = { id: 1, username: "carmine" }
+        e.user = { id: 1 }
         e.add_exception_interface(RuntimeError.new("Couldn't save log 42"), mechanism: Sentry::Mechanism.new)
       end, {}
     )
 
-    assert_equal({ id: 1, username: "carmine" }, event.user)
+    assert_equal({ id: 1 }, event.user)
     assert_includes event.to_h.to_json, "Couldn't save log 42"
   end
 
