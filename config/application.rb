@@ -34,6 +34,11 @@ module ClusterHeadacheTracker
     # reading plain text from those columns raises.
     config.active_record.encryption.support_unencrypted_data = false
 
+    # Production consoles ask who is typing and why, keep what was typed for a
+    # year, and show encrypted data only after `decrypt!` and a reason.
+    config.console1984.ask_for_username_if_empty = true
+    config.console1984.incinerate_after = 1.year
+
     # The native apps fetch their navigation rules at launch, so a fix there must
     # reach them right away: revalidate instead of caching for as long as assets.
     config.middleware.insert_before ActionDispatch::Static, Rack::Static,

@@ -112,6 +112,11 @@ GEM
       fiber-annotation
       fiber-local (~> 1.1)
       json
+    console1984 (0.2.7)
+      irb (~> 1.13)
+      parser
+      rails (>= 7.0)
+      rainbow
     crass (1.0.10)
     csv (3.3.6)
     date (3.5.1)
@@ -493,6 +498,7 @@ DEPENDENCIES
   brakeman
   bundler-audit
   capybara
+  console1984
   csv
   debug
   devise
