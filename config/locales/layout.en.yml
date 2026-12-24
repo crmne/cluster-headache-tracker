@@ -38,8 +38,6 @@ en:
       ios_beta: "iOS beta"
       legal: "Legal"
       neurology_visits: "For neurology visits"
-      newsletter_placeholder: "email@example.com"
-      newsletter_title: "Stay updated on new features"
       open_source: "Open source tracker"
       open_source_and_free: "Open source and free"
       oxygen_documentation: "Oxygen documentation"
@@ -47,7 +45,6 @@ en:
       resources: "Resources"
       sample_report: "Sample report"
       sponsor: "Sponsor"
-      subscribe: "Subscribe"
       tagline: "Free, open-source headache tracking built by a fellow sufferer. Your data stays private. Always."
     language_hint:
       message: "This page is also available in English"

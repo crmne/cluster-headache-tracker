@@ -38,8 +38,6 @@ de:
       ios_beta: "iOS-Beta"
       legal: "Rechtliches"
       neurology_visits: "Für den Neurologentermin"
-      newsletter_placeholder: "email@beispiel.de"
-      newsletter_title: "Über neue Funktionen informiert bleiben"
       open_source: "Open-Source-Tracker"
       open_source_and_free: "Open Source und kostenlos"
       oxygen_documentation: "Sauerstoff-Dokumentation"
@@ -47,7 +45,6 @@ de:
       resources: "Ressourcen"
       sample_report: "Beispielbericht"
       sponsor: "Unterstützen"
-      subscribe: "Abonnieren"
       tagline: "Kostenloses Open-Source-Kopfschmerztagebuch, entwickelt von einem Betroffenen. Ihre Daten bleiben privat. Immer."
     language_hint:
       message: "Diese Seite gibt es auch auf Deutsch"

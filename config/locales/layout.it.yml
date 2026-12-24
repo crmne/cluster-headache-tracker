@@ -38,8 +38,6 @@ it:
       ios_beta: "iOS Beta"
       legal: "Note legali"
       neurology_visits: "Per la visita neurologica"
-      newsletter_placeholder: "email@esempio.it"
-      newsletter_title: "Resta aggiornato sulle novità"
       open_source: "Tracker open source"
       open_source_and_free: "Open source e gratuito"
       oxygen_documentation: "Documentazione dell'ossigenoterapia"
@@ -47,7 +45,6 @@ it:
       resources: "Risorse"
       sample_report: "Report di esempio"
       sponsor: "Sostieni"
-      subscribe: "Iscriviti"
       tagline: "Diario della cefalea gratuito e open source, creato da chi ne soffre. I tuoi dati restano privati. Sempre."
     language_hint:
       message: "Questa pagina è disponibile anche in italiano"

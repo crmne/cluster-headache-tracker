@@ -38,8 +38,6 @@ es:
       ios_beta: "iOS Beta"
       legal: "Legal"
       neurology_visits: "Para la consulta de neurología"
-      newsletter_placeholder: "correo@ejemplo.com"
-      newsletter_title: "Recibe novedades sobre nuevas funciones"
       open_source: "Registro de código abierto"
       open_source_and_free: "Código abierto y gratuito"
       oxygen_documentation: "Documentación de la oxigenoterapia"
@@ -47,7 +45,6 @@ es:
       resources: "Recursos"
       sample_report: "Informe de ejemplo"
       sponsor: "Apoyar"
-      subscribe: "Suscribirse"
       tagline: "Registro de cefaleas gratuito y de código abierto, creado por alguien que también las padece. Tus datos siguen siendo privados. Siempre."
     language_hint:
       message: "Esta página también está disponible en español"
