@@ -16,11 +16,19 @@ class PushSubscriptionTest < ActiveSupport::TestCase
 
   test "a browser that's gone is forgotten" do
     subscription = users(:one).push_subscriptions.create!(browser_params(locale: "en"))
-    gone = WebPush::ExpiredSubscription.new(Struct.new(:body, :inspect).new("", "410"), "fcm.googleapis.com")
 
+    travel 1.day
     record_pushes(error: gone) { subscription.push("preventives") }
 
     assert_not PushSubscription.exists?(subscription.id)
+  end
+
+  test "a browser that was only just added is kept, even if its push service doesn't know it yet" do
+    subscription = users(:one).push_subscriptions.create!(browser_params(locale: "en"))
+
+    record_pushes(error: gone) { subscription.push("preventives") }
+
+    assert PushSubscription.exists?(subscription.id)
   end
 
   test "a push service that doesn't answer loses nothing" do
@@ -49,4 +57,7 @@ class PushSubscriptionTest < ActiveSupport::TestCase
       assert_match(/\Avapid t=/, request.headers["Authorization"])
     end
   end
+
+  private
+    def gone = WebPush::ExpiredSubscription.new(Struct.new(:body, :inspect).new("", "410"), "fcm.googleapis.com")
 end

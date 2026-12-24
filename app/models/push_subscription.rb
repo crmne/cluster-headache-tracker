@@ -5,6 +5,8 @@
 class PushSubscription < ApplicationRecord
   # Browsers name the address to send to, so only their own services are allowed.
   SERVICES = %w[ fcm.googleapis.com push.apple.com push.services.mozilla.com notify.windows.com ].freeze
+  # For its first seconds, Google can answer that a new browser is already gone.
+  SETTLING_IN = 5.minutes
   TIMEOUTS = { open_timeout: 5, ssl_timeout: 5, read_timeout: 5 }.freeze
 
   belongs_to :user
@@ -36,7 +38,7 @@ class PushSubscription < ApplicationRecord
     WebPush.payload_send(message: message_for(kind).to_json, endpoint: endpoint, p256dh: p256dh_key, auth: auth_key,
       vapid: { subject: "https://#{AppConstants::CANONICAL_HOST}", **self.class.keys.slice(:public_key, :private_key) }, ttl: Reminder::WINDOW.to_i, **TIMEOUTS)
   rescue WebPush::ExpiredSubscription, WebPush::InvalidSubscription
-    destroy
+    destroy if created_at.before?(SETTLING_IN.ago)
   rescue WebPush::ResponseError, SocketError, SystemCallError, Timeout::Error, OpenSSL::SSL::SSLError => error
     Rails.error.report(error, handled: true)
   end
