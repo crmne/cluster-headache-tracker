@@ -16,7 +16,7 @@ class RemindersTest < ApplicationSystemTestCase
       pick_a_time
 
       assert_text "Reminder saved."
-      assert_equal "08:00", @user.reminders.sole.time_of_day
+      assert_equal "08:00", @user.reload.reminders.sole.time_of_day
       assert_equal "https://fcm.googleapis.com/fcm/send/test", @user.push_subscriptions.sole.endpoint
     end
   end
@@ -28,7 +28,7 @@ class RemindersTest < ApplicationSystemTestCase
       pick_a_time
 
       assert_text "Your browser is blocking notifications from this site."
-      assert_empty @user.reminders.reload
+      assert_empty @user.reload.reminders
     end
   end
 
