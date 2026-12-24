@@ -18,6 +18,10 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
 
   setup do
     Capybara.enable_aria_label = true
+
+    # A page still loading when the last test ended can sign the browser back in
+    # after Capybara cleared it. By now the server has answered everything.
+    page.driver.browser.execute_cdp("Network.clearBrowserCookies")
   end
 
   teardown do
