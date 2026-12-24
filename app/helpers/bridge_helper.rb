@@ -3,10 +3,17 @@ module BridgeHelper
     native_bridge_components.include?(component)
   end
 
+  # Android 2.0 and 2.1 can show a form in a bottom sheet, depending on the path
+  # configuration they last fetched, and crash when a page in it adds a toolbar button or
+  # asks to confirm. They use the form's own submit button and the web view's confirm.
+  def native_form_controls?
+    !(android_native_app? && native_app_older_than?(2, 2, 0) && !native_app_older_than?(2, 0, 0))
+  end
+
   def bridge_body_attributes
     if hotwire_native_app?
       tag.attributes data: {
-        controller: "bridge--theme bridge--alert",
+        controller: token_list("bridge--theme", "bridge--alert": native_form_controls?),
         bridge__alert_confirm_value: t("bridge.alert.confirm"),
         bridge__alert_destructive_confirm_value: t("bridge.alert.destructive_confirm"),
         bridge__alert_dismiss_value: t("bridge.alert.dismiss")

@@ -79,9 +79,11 @@
 
   <%= form.submit t("medication_doses.fields.save"), class: "btn btn-primary w-full" %>
 
-  <% content_for :hotwire_button do %>
-    <div data-controller="bridge--button" data-bridge-title="<%= t("medication_doses.fields.save") %>">
-      <%= form.submit t("medication_doses.fields.save"), class: "btn", form: "medication_dose_form" %>
-    </div>
+  <% if native_form_controls? %>
+    <% content_for :hotwire_button do %>
+      <div data-controller="bridge--button" data-bridge-title="<%= t("medication_doses.fields.save") %>">
+        <%= form.submit t("medication_doses.fields.save"), class: "btn", form: "medication_dose_form" %>
+      </div>
+    <% end %>
   <% end %>
 <% end %>

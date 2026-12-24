@@ -130,6 +130,10 @@ module ApplicationHelper
     request.headers["X-App-Version"].presence || version_from_user_agent
   end
 
+  def native_app_older_than?(*version)
+    (native_app_version_parts <=> version) == -1
+  end
+
   def current_mobile_release_snapshot
     MobileReleaseSnapshot.find_by(platform: current_mobile_app_platform)
   end

@@ -90,10 +90,12 @@
 
       <%= form.submit t("medications.form.save"), class: "btn btn-primary w-full" %>
 
-      <% content_for :hotwire_button do %>
-        <div data-controller="bridge--button" data-bridge-title="<%= t("medications.form.save") %>">
-          <%= form.submit t("medications.form.save"), class: "btn", form: "medication_form" %>
-        </div>
+      <% if native_form_controls? %>
+        <% content_for :hotwire_button do %>
+          <div data-controller="bridge--button" data-bridge-title="<%= t("medications.form.save") %>">
+            <%= form.submit t("medications.form.save"), class: "btn", form: "medication_form" %>
+          </div>
+        <% end %>
       <% end %>
     <% end %>
   </div>

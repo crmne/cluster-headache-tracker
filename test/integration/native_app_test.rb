@@ -163,7 +163,32 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='bridge--button'][data-bridge-native-action='print']"
   end
 
+  test "forms leave out what crashes Android 2.0 and 2.1" do
+    paths = [ new_headache_log_path, edit_headache_log_path(@headache_log), new_medication_path, new_medication_dose_path ]
+
+    paths.each do |path|
+      get path, headers: android_headers(version: "2.1.1")
+
+      assert_response :success
+      assert_select "[data-controller~='bridge--form'], [data-controller~='bridge--button'], [data-controller~='bridge--alert']", { count: 0 }, path
+      assert_select "form input[type=submit]", { minimum: 1 }, path
+    end
+  end
+
+  test "forms keep their native buttons in later Android apps" do
+    get new_headache_log_path, headers: android_headers(version: "2.2.0")
+    assert_select "form[data-controller='bridge--form']"
+    assert_select "body[data-controller='bridge--theme bridge--alert']"
+
+    get new_medication_dose_path, headers: android_headers(version: "2.2.0")
+    assert_select "[data-controller='bridge--button']"
+  end
+
   private
+    def android_headers(version:)
+      { "User-Agent" => "ClusterHeadacheTracker; platform=android; version=#{version}; build=1; Hotwire Native Android; Turbo Native Android; bridge-components: [#{ALL_COMPONENTS.join(" ")}]" }
+    end
+
     def native_headers(components: ALL_COMPONENTS)
       { "User-Agent" => "ClusterHeadacheTracker; platform=ios; version=1.2.0; build=12; Hotwire Native iOS; Turbo Native iOS; bridge-components: [#{components.join(" ")}]" }
     end

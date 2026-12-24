@@ -34,6 +34,12 @@ module ClusterHeadacheTracker
     # reading plain text from those columns raises.
     config.active_record.encryption.support_unencrypted_data = false
 
+    # The native apps fetch their navigation rules at launch, so a fix there must
+    # reach them right away: revalidate instead of caching for as long as assets.
+    config.middleware.insert_before ActionDispatch::Static, Rack::Static,
+      urls: [ "/configurations/" ], root: Rails.root.join("public").to_s,
+      header_rules: [ [ :all, { "cache-control" => "no-cache" } ] ]
+
     config.i18n.available_locales = %i[ en de it es ]
     config.i18n.default_locale = :en
   end
