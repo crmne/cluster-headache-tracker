@@ -67,11 +67,6 @@ es:
       delete: Eliminar
       edit: Editar
       title: Registro
-    stats:
-      average_intensity: Intensidad media
-      none_yet: Ninguna aún
-      time_since_last: Desde la última
-      today: Crisis hoy
     table:
       actions: Acciones
       calculating: calculando…

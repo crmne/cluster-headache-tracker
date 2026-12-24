@@ -84,7 +84,6 @@ de:
         one: "1 abgesetztes Medikament"
         other: "%{count} abgesetzte Medikamente"
     show:
-      status: "Nächste Einnahme"
       history: "Einnahmen"
       no_doses: "Noch keine Einnahmen erfasst."
       during_attack: "Während einer Attacke · %{intensity}/10"
@@ -123,31 +122,8 @@ de:
       destroyed: "%{name} wurde gelöscht."
       merged: "%{name} wurde mit %{target} zusammengeführt."
     insights:
-      title: "Medikation"
-      effectiveness_title: "Wie gut jede Behandlung gewirkt hat"
-      effectiveness_hint: "Aus Ihren Bewertungen der Einnahmen während dieser Attacken."
-      success_rate: "Geholfen"
-      average_relief: "Durchschnittliche Zeit bis zur Linderung"
-      adherence: "Wie geplant eingenommen"
       percentage: "%{value} %"
-      not_rated: "Noch nicht bewertet"
-      breakdown: "Geholfen %{helped} %, keine Wirkung %{no_effect} %, verschlechtert %{made_worse} %"
-      rated:
-        one: "1 Bewertung"
-        other: "%{count} Bewertungen"
-      columns:
-        medication: "Medikament"
-        doses: "Einnahmen"
-        effectiveness: "Wirkung"
-        severe: "Geholfen bei 8+/10"
-        relief: "Ø Linderung"
-        adherence: "Wie geplant eingenommen"
-      adherence_chart:
-        title: "Prophylaxe-Einnahme und Attacken pro Woche"
-        hint: "Der Anteil der Tage, an denen jede geplante Prophylaxe wie vorgesehen eingenommen wurde, neben der Zahl der Attacken in dieser Woche."
-        attacks: "Attacken"
-        adherence: "Prophylaxe wie geplant eingenommen"
-        week: "Woche"
+      not_rated: "noch nicht bewertet"
 
   medication_doses:
     effectiveness:

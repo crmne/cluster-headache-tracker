@@ -16,13 +16,13 @@ class SharedLogsControllerTest < ActionDispatch::IntegrationTest
   test "should show barometric pressure in shared logs" do
     get shared_logs_url(token: @share_token.token)
     assert_select "td", /1008.5 hPa/
-    assert_select "canvas#pressureChart"
+    assert_select "#pressure_chart"
   end
 
   test "shared logs show cycles for the doctor" do
     get shared_logs_url(token: @share_token.token)
 
-    assert_select "#attack_streaks"
+    assert_select "#chart_facts"
     assert_select "#cycles #cycles_table tbody tr", count: 1
     assert_select "#attack_calendar"
   end
@@ -107,7 +107,7 @@ class SharedLogsControllerTest < ActionDispatch::IntegrationTest
   test "shows the medication summary to the doctor" do
     get shared_logs_url(token: @share_token.token)
 
-    assert_select "#medication_insights tr", text: /Sumatriptan/
+    assert_select "#medication_insights li", text: /Sumatriptan/
     assert_select "#headache_log_entries .medication-tag", text: /Oxygen/
   end
 

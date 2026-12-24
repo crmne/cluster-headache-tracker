@@ -67,11 +67,6 @@ it:
       delete: Elimina
       edit: Modifica
       title: Registrazione
-    stats:
-      average_intensity: Intensità media
-      none_yet: Nessuno
-      time_since_last: Dall'ultimo attacco
-      today: Attacchi oggi
     table:
       actions: Azioni
       calculating: calcolo…

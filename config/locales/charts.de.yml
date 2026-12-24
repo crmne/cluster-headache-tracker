@@ -1,56 +1,63 @@
 de:
+  date:
+    formats:
+      day_and_short_month: "%-d. %b"
   charts:
     index:
-      new: Neu
-      title: Diagramme
-  js:
+      new: "Neu"
+      periods:
+        all: "Alle"
+        last_30_days: "30 Tage"
+        this_cycle: "Episode"
+        this_year: "Jahr"
+      title: "Diagramme"
     charts:
-      remission: "Remission · %{days} Tage"
-      attacks_per_day:
-        label: Anzahl der Attacken
-        title: Attacken pro Tag
-      date: Datum
-      duration:
-        axis: Dauer (Stunden)
-        label: Attackendauer
-        tooltip:
-          date: 'Datum: %{date}'
-          duration: 'Dauer: %{duration}'
-          intensity: 'Intensität: %{intensity}/10'
-      hourly:
-        average_intensity: Durchschnittliche Intensität
-        average_intensity_short: Ø Intensität
-        frequency: Häufigkeit
-        time_of_day: Uhrzeit
-        title: Häufigkeit und Intensität nach Tageszeit
-      intensity:
-        label: Schmerzintensität
-      medications:
-        title: Die 5 häufigsten Medikamente
-      triggers:
-        title: Die 5 häufigsten Auslöser
-  shared:
-    charts:
-      attacks_per_day:
-        no_data: Keine Attackendaten vorhanden
-        title: Attacken pro Tag
-      clear_filters: Filter zurücksetzen
-      duration:
-        no_data: Keine Daten zur Dauer vorhanden
-        title: Attackendauer im Verlauf
-      first_log_hint_html: Tippen Sie auf %{new}, um Ihre erste Attacke einzutragen
-      hourly:
-        no_data: Keine Daten zur Tageszeit vorhanden
-        title: Häufigkeit und Intensität nach Tageszeit
-      intensity:
-        no_data: Keine Daten zur Intensität vorhanden
-        title: Schmerzintensität im Verlauf
-      medications:
-        no_data: Keine Daten zu Medikamenten vorhanden
-        title: Die 5 häufigsten Medikamente
-      new: Neu
-      no_data: Noch keine Daten für Diagramme vorhanden
-      no_matches: Keine Einträge passen zu Ihren Filtern
-      triggers:
-        no_data: Keine Daten zu Auslösern vorhanden
-        title: Die 5 häufigsten Auslöser
+      adherence: "Vorbeugung eingenommen, pro Woche"
+      lengths: "Wie lange sie dauerten"
+      none: "Keine Attacken in diesem Zeitraum."
+      per_month: "Attacken pro Monat"
+      per_week: "Attacken pro Woche"
+      pressure: "Attacken nach Luftdruck (hPa)"
+      taken: "Eingenommene Medikamente"
+      triggers: "Notierte Auslöser"
+    facts:
+      attack_days: "Tage mit Attacken"
+      attacks: "Attacken"
+      average_length: "Durchschnittliche Dauer"
+      average_pain: "Durchschnittlicher Schmerz"
+      days_of: "%{count} von %{days}"
+    time_of_day:
+      between: "%{start} bis %{end}"
+      busiest: "%{count} von %{total} begannen zwischen %{start} und %{end}."
+      heading: "Tageszeit"
+      hours_each: "Stunden pro Balken"
+    pain:
+      heading: "Stärkster Schmerz"
+      description:
+        one: "1 Attacke, stärkster Schmerz %{average} von 10"
+        other: "%{count} Attacken, stärkster Schmerz im Schnitt %{average} von 10"
+    calendar:
+      description:
+        one: "1 Tag mit Attacken von %{days}"
+        other: "%{count} Tage mit Attacken von %{days}"
+    lengths:
+      under_30: "Unter 30 min"
+      under_60: "30 bis 60"
+      under_90: "60 bis 90"
+      over_90: "Über 90"
+  cycles:
+    table:
+      day: "Tag %{day}"
+  medications:
+    show:
+      dose_changes: "Dosen im Verlauf"
+      not_why: "Das zeigt, was passiert ist, nicht warum. Episoden enden auch von selbst. Besprechen Sie es mit Ihrer Ärztin oder Ihrem Arzt."
+      reported: "Bisher"
+    insights:
+      as_scheduled: "zu %{percentage} % wie geplant eingenommen"
+      doses:
+        one: "1 Dosis"
+        other: "%{count} Dosen"
+      helped: "half %{helped} von %{count} Mal"
+      relief: "Linderung nach durchschnittlich %{length}"
+      severe: "half %{helped} von %{count} Mal bei Schmerz ab 8"

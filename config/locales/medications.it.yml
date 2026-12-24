@@ -84,7 +84,6 @@ it:
         one: "1 farmaco sospeso"
         other: "%{count} farmaci sospesi"
     show:
-      status: "Prossima assunzione"
       history: "Assunzioni"
       no_doses: "Nessuna assunzione registrata."
       during_attack: "Durante un attacco · %{intensity}/10"
@@ -123,31 +122,8 @@ it:
       destroyed: "%{name} è stato eliminato."
       merged: "%{name} è stato unito a %{target}."
     insights:
-      title: "Farmaci"
-      effectiveness_title: "Quanto ha funzionato ogni trattamento"
-      effectiveness_hint: "In base alle tue valutazioni delle assunzioni durante questi attacchi."
-      success_rate: "Ha aiutato"
-      average_relief: "Tempo medio al sollievo"
-      adherence: "Assunto come previsto"
       percentage: "%{value}%"
-      not_rated: "Non ancora valutato"
-      breakdown: "Ha aiutato %{helped}%, nessun effetto %{no_effect}%, ha peggiorato %{made_worse}%"
-      rated:
-        one: "1 valutazione"
-        other: "%{count} valutazioni"
-      columns:
-        medication: "Farmaco"
-        doses: "Assunzioni"
-        effectiveness: "Effetto"
-        severe: "Ha aiutato a 8+/10"
-        relief: "Sollievo medio"
-        adherence: "Assunto come previsto"
-      adherence_chart:
-        title: "Profilassi assunta e attacchi per settimana"
-        hint: "La quota di giorni in cui ogni profilassi programmata è stata assunta come previsto, accanto al numero di attacchi di quella settimana."
-        attacks: "Attacchi"
-        adherence: "Profilassi assunta come previsto"
-        week: "Settimana"
+      not_rated: "non ancora valutato"
 
   medication_doses:
     effectiveness:

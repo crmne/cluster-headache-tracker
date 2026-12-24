@@ -17,76 +17,69 @@
   <%= render "shared/back", back_path: medications_path %>
 <% end %>
 
-<div class="card bg-base-100 shadow-md mb-4">
-  <div class="card-body p-3 sm:p-4 gap-3">
-    <div class="flex flex-wrap items-center gap-2">
-      <%= medication_tag @medication, size: :lg %>
-      <span class="badge badge-ghost gap-1">
-        <%= medication_kind_icon @medication, class: "w-3 h-3" %>
-        <%= t("medications.kinds.#{@medication.kind}") %>
-      </span>
-      <% if @medication.archived? %>
-        <span class="badge badge-outline"><%= t("medications.archived") %></span>
-      <% end %>
-    </div>
-
-    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-      <div>
-        <dt class="text-xs text-base-content/60"><%= t("medications.form.frequency") %></dt>
-        <dd><%= medication_schedule_label(@medication) %></dd>
-      </div>
-      <div>
-        <dt class="text-xs text-base-content/60"><%= t("medications.form.default_dose") %></dt>
-        <dd><%= @medication.default_dose_label || "–" %></dd>
-      </div>
-      <% if status = medication_status(@medication) %>
-        <div>
-          <dt class="text-xs text-base-content/60"><%= t("medications.show.status") %></dt>
-          <dd><%= status %></dd>
-        </div>
-      <% end %>
-      <% if @summary&.success_rate %>
-        <div>
-          <dt class="text-xs text-base-content/60"><%= t("medications.insights.success_rate") %></dt>
-          <dd><%= t("medications.insights.percentage", value: @summary.success_rate) %>
-            <span class="text-xs text-base-content/60">(<%= t("medications.insights.rated", count: @summary.rated_count) %>)</span></dd>
-        </div>
-      <% end %>
-      <% if @summary&.average_minutes_to_relief %>
-        <div>
-          <dt class="text-xs text-base-content/60"><%= t("medications.insights.average_relief") %></dt>
-          <dd><%= t("medication_doses.review.minutes", count: @summary.average_minutes_to_relief) %></dd>
-        </div>
-      <% end %>
-      <% if @summary&.adherence %>
-        <div>
-          <dt class="text-xs text-base-content/60"><%= t("medications.insights.adherence") %></dt>
-          <dd><%= t("medications.insights.percentage", value: @summary.adherence) %></dd>
-        </div>
-      <% end %>
-    </dl>
-
-    <% unless @medication.archived? %>
-      <%= render "medication_doses/quick_button", medication: @medication, large: true %>
-    <% end %>
-  </div>
-</div>
-
-<h2 class="text-lg font-bold mb-2"><%= t("medications.show.history") %></h2>
-<% if @doses.any? %>
-  <ul class="card bg-base-100 shadow-md divide-y divide-base-200">
-    <% @doses.each do |dose| %>
-      <li class="flex flex-wrap items-center gap-2 px-4 py-2">
-        <span class="text-sm font-medium"><%= dose_time(dose.taken_at) %></span>
-        <span class="text-sm text-base-content/70"><%= [ dose.amount_label, dose.duration_label ].compact.join(" · ") %></span>
-        <%= effectiveness_badge dose %>
-        <% if dose.headache_log %>
-          <span class="badge badge-warning badge-sm"><%= t("medications.show.during_attack", intensity: dose.headache_log.intensity) %></span>
+<div class="mx-auto flex max-w-2xl flex-col gap-4">
+  <section class="panel p-4" aria-label="<%= t("medications.form.default_dose") %>">
+    <div class="flex items-center gap-3">
+      <%= medication_dot @medication %>
+      <div class="min-w-0 grow">
+        <p class="text-xl font-bold"><%= @medication.default_dose_label || t("medications.kinds.#{@medication.kind}") %></p>
+        <p class="text-base-content/70"><%= [ medication_schedule_label(@medication), medication_status(@medication) ].compact_blank.join(" · ") %></p>
+        <% if @medication.archived? %>
+          <p class="text-base-content/70"><%= t("medications.archived") %></p>
         <% end %>
-        <%= link_to t("medications.actions.edit"), edit_medication_dose_path(dose), class: "btn btn-ghost btn-xs ml-auto" %>
-      </li>
+      </div>
+      <%= render "medication_doses/quick_button", medication: @medication unless @medication.archived? %>
+    </div>
+  </section>
+
+  <% if @summary %>
+    <section id="reported" class="panel p-4" aria-labelledby="reported_heading">
+      <h2 id="reported_heading" class="mb-3 text-lg font-bold"><%= t(".reported") %></h2>
+      <%= render "charts/treatment", summary: @summary %>
+    </section>
+  <% end %>
+
+  <% if @medication.scheduled? && @recent_charts.any? %>
+    <section id="recent_attacks" class="panel p-4" aria-labelledby="recent_attacks_heading">
+      <h2 id="recent_attacks_heading" class="mb-3 text-lg font-bold"><%= t("charts.charts.per_week") %></h2>
+      <%= render "charts/columns", heading: t("charts.charts.per_week"), bars: period_bars(@recent_charts) %>
+      <p class="mt-2 text-sm text-base-content/70"><%= t(".not_why") %></p>
+    </section>
+  <% end %>
+
+  <% if @dose_history.changed? %>
+    <section id="dose_history" class="panel p-4" aria-labelledby="dose_history_heading">
+      <h2 id="dose_history_heading" class="mb-1 text-lg font-bold"><%= t(".dose_changes") %></h2>
+      <ul class="divide-y divide-base-content/10">
+        <% @dose_history.stretches.reverse.first(6).each do |stretch| %>
+          <li class="flex flex-wrap justify-between gap-x-3 py-2.5">
+            <span class="font-semibold"><%= stretch.amount %></span>
+            <span class="text-base-content/70"><%= [ stretch.from, stretch.to ].uniq.map { |date| day_label(date) }.join(" – ") %></span>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <section aria-labelledby="doses_heading">
+    <h2 id="doses_heading" class="mb-2 px-1 text-lg font-bold"><%= t("medications.show.history") %></h2>
+    <% if @doses.any? %>
+      <ul class="panel divide-y divide-base-content/10">
+        <% @doses.each do |dose| %>
+          <li>
+            <%= link_to edit_medication_dose_path(dose), class: "flex min-h-13 items-center gap-3 px-4 py-2.5" do %>
+              <span class="min-w-0 grow">
+                <span class="block font-semibold"><%= dose_time(dose.taken_at) %></span>
+                <span class="block text-sm text-base-content/70"><%= [ dose.amount_label, dose.duration_label, (t("medications.show.during_attack", intensity: dose.headache_log.intensity) if dose.headache_log), dose_outcome(dose) ].compact.join(" · ") %></span>
+              </span>
+              <span class="sr-only"><%= t("medications.actions.edit") %></span>
+              <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0 text-base-content/50" %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="panel p-4 text-base-content/70"><%= t("medications.show.no_doses") %></p>
     <% end %>
-  </ul>
-<% else %>
-  <p class="text-sm text-base-content/70"><%= t("medications.show.no_doses") %></p>
-<% end %>
+  </section>
+</div>

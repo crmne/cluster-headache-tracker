@@ -1,0 +1,12 @@
+<%# locals: (id:, heading:, tallies:, total:) %>
+<section id="<%= id %>" class="panel p-4 print:break-inside-avoid" aria-labelledby="<%= id %>_heading">
+  <h2 id="<%= id %>_heading" class="mb-3 text-lg font-bold"><%= heading %></h2>
+  <ul class="space-y-3">
+    <% tallies.each do |tally| %>
+      <li>
+        <p class="flex justify-between gap-3"><span class="font-semibold"><%= tally.name %></span><span class="tabular-nums"><%= tally.count %></span></p>
+        <%= render "charts/share", share: share_of(tally.count, total), color: "color-mix(in oklab, var(--color-primary) 65%, transparent)" %>
+      </li>
+    <% end %>
+  </ul>
+</section>

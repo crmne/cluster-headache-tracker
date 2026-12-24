@@ -16,57 +16,33 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".navbar-center", "Logs"
   end
 
-  test "shows attack-free streaks on the charts" do
-    sign_in users(:carmine)
-    log_attack_for users(:carmine), "2026-06-01 02:00"
-    log_attack_for users(:carmine), "2026-06-03 02:00"
-    log_attack_for users(:carmine), "2026-09-28 02:00"
-
-    travel_to Time.utc(2026, 10, 2, 12, 0) do
-      get charts_url
-    end
-
-    assert_select "#current_streak .stat-value", text: "4 days"
-    assert_select "#longest_streak .stat-value", text: "116 days"
-    assert_select "#attack_days .stat-value", text: "3"
-    assert_select "#attack_days .stat-desc", text: "in 2 cycles"
-  end
-
   test "averages the intensity per attack, however many doses each one took" do
     headache_logs(:three).update!(intensity: 8)
     ShareToken.create!(user: @user)
 
-    [ charts_url, headache_log_print_url, shared_logs_url(token: @user.current_share_token.token) ].each do |page|
+    [ charts_url(period: "all"), headache_log_print_url, shared_logs_url(token: @user.current_share_token.token) ].each do |page|
       get page
 
       assert_response :success
-      assert_select "#headache_stats .stat", text: /Average Intensity\s+6\.5/
+      assert_select "#average_pain_fact dd", text: "6.5"
     end
   end
 
-  test "shows an ongoing attack instead of a streak" do
-    @headache_log.update!(end_time: nil)
-
-    get charts_url
-
-    assert_select "#current_streak .stat-value", text: "Attack ongoing"
-  end
-
-  test "counts streak days in the time zone the browser reports" do
+  test "counts the days since the last attack in the time zone the browser reports" do
     sign_in users(:carmine)
     log_attack_for users(:carmine), "2026-10-02 01:00"
 
     travel_to Time.utc(2026, 10, 2, 20, 0) do
-      get charts_url
-      assert_select "#current_streak .stat-value", text: "0 days"
+      get headache_logs_url
+      assert_select "#logs_summary_heading", text: "You had an attack today"
 
       cookies[:time_zone] = "Pacific/Auckland"
-      get charts_url
-      assert_select "#current_streak .stat-value", text: "1 day"
+      get headache_logs_url
+      assert_select "#logs_summary_heading", text: "1 day since your last attack"
 
       cookies[:time_zone] = "Not/AZone"
-      get charts_url
-      assert_select "#current_streak .stat-value", text: "0 days"
+      get headache_logs_url
+      assert_select "#logs_summary_heading", text: "You had an attack today"
     end
   end
 
@@ -168,7 +144,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     get headache_log_print_url
     assert_select "th", /Pressure/
     assert_select "td", /1008.5 hPa/
-    assert_select "canvas#pressureChart"
+    assert_select "#pressure_chart"
   end
 
   test "should export logs to CSV" do

@@ -8,21 +8,11 @@ de:
       one: "%{count} Tag"
       other: "%{count} Tage"
     streaks:
-      current: "Attackenfreie Tage in Folge"
-      attack_ongoing: "Attacke läuft"
-      since: "Letzter Attackentag: %{date}"
-      longest: "Längste attackenfreie Serie"
-      attack_days: "Attackentage"
-      in_cycles:
-        one: "in %{count} Episode"
-        other: "in %{count} Episoden"
+      longest: "Längste Zeit ohne Attacken"
     summary:
       count: "Episoden"
-      current_since: "Aktuelle Episode seit %{date}"
-      not_in_cycle: "Derzeit keine aktive Episode"
       average_length: "Durchschnittliche Episodendauer"
       average_between: "Durchschnittlicher Abstand zwischen Episoden"
-      needs_two_cycles: "Erfordert mindestens zwei Episoden"
     heatmap:
       title: "Attackenkalender"
       label:
@@ -35,13 +25,12 @@ de:
       fewer: "Weniger"
       more: "Mehr"
     table:
-      title: "Episodenverlauf"
       start: "Beginn"
       end: "Ende"
       length: "Dauer"
       attacks: "Attacken"
-      average_intensity: "Ø Intensität"
-      since_previous: "Seit vorheriger Episode"
+      average_intensity: "Schmerz"
+      since_previous: "Abstand"
       ongoing: "Aktiv"
       ichd_remission: "Remission (ICHD-3)"
       ichd_remission_hint: "Mindestens drei Monate ohne Attacken – die ICHD-3-Definition einer Remission"

@@ -1,56 +1,63 @@
 es:
+  date:
+    formats:
+      day_and_short_month: "%-d %b"
   charts:
     index:
-      new: Nuevo
-      title: Gráficos
-  js:
+      new: "Nuevo"
+      periods:
+        all: "Todo"
+        last_30_days: "30 días"
+        this_cycle: "Este ciclo"
+        this_year: "Año"
+      title: "Gráficos"
     charts:
-      remission: "Remisión · %{days} días"
-      attacks_per_day:
-        label: Número de crisis
-        title: Crisis por día
-      date: Fecha
-      duration:
-        axis: Duración (horas)
-        label: Duración de la crisis
-        tooltip:
-          date: 'Fecha: %{date}'
-          duration: 'Duración: %{duration}'
-          intensity: 'Intensidad: %{intensity}/10'
-      hourly:
-        average_intensity: Intensidad media
-        average_intensity_short: Intensidad media
-        frequency: Frecuencia
-        time_of_day: Hora del día
-        title: Frecuencia e intensidad según la hora del día
-      intensity:
-        label: Intensidad del dolor
-      medications:
-        title: Los 5 medicamentos más usados
-      triggers:
-        title: Los 5 desencadenantes más frecuentes
-  shared:
-    charts:
-      attacks_per_day:
-        no_data: No hay datos de crisis
-        title: Crisis por día
-      clear_filters: Quitar filtros
-      duration:
-        no_data: No hay datos de duración
-        title: Duración de las crisis a lo largo del tiempo
-      first_log_hint_html: Toca %{new} para registrar tu primera crisis
-      hourly:
-        no_data: No hay datos por hora
-        title: Frecuencia e intensidad según la hora del día
-      intensity:
-        no_data: No hay datos de intensidad
-        title: Intensidad del dolor a lo largo del tiempo
-      medications:
-        no_data: No hay datos de medicación
-        title: Los 5 medicamentos más usados
-      new: Nuevo
-      no_data: Todavía no hay datos para los gráficos
-      no_matches: Ninguna crisis coincide con tus filtros
-      triggers:
-        no_data: No hay datos de desencadenantes
-        title: Los 5 desencadenantes más frecuentes
+      adherence: "Preventivos tomados, por semana"
+      lengths: "Cuánto duraron"
+      none: "No hay ataques en este periodo."
+      per_month: "Ataques por mes"
+      per_week: "Ataques por semana"
+      pressure: "Ataques según la presión del aire (hPa)"
+      taken: "Medicación tomada"
+      triggers: "Desencadenantes anotados"
+    facts:
+      attack_days: "Días con ataques"
+      attacks: "Ataques"
+      average_length: "Duración media"
+      average_pain: "Dolor medio"
+      days_of: "%{count} de %{days}"
+    time_of_day:
+      between: "de %{start} a %{end}"
+      busiest: "%{count} de %{total} empezaron entre las %{start} y las %{end}."
+      heading: "Hora del día"
+      hours_each: "Horas por barra"
+    pain:
+      heading: "Dolor máximo"
+      description:
+        one: "1 ataque, dolor máximo %{average} de 10"
+        other: "%{count} ataques, dolor máximo medio %{average} de 10"
+    calendar:
+      description:
+        one: "1 día con ataques de %{days}"
+        other: "%{count} días con ataques de %{days}"
+    lengths:
+      under_30: "Menos de 30 min"
+      under_60: "30 a 60"
+      under_90: "60 a 90"
+      over_90: "Más de 90"
+  cycles:
+    table:
+      day: "Día %{day}"
+  medications:
+    show:
+      dose_changes: "Dosis a lo largo del tiempo"
+      not_why: "Esto muestra qué pasó, no por qué. Los ciclos también terminan solos, así que háblalo con tu médico."
+      reported: "Hasta ahora"
+    insights:
+      as_scheduled: "tomado según lo previsto el %{percentage} % de las veces"
+      doses:
+        one: "1 dosis"
+        other: "%{count} dosis"
+      helped: "ayudó %{helped} de %{count} veces"
+      relief: "alivio tras %{length} de media"
+      severe: "ayudó %{helped} de %{count} veces con dolor de 8 o más"

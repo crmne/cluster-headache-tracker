@@ -67,11 +67,6 @@ en:
       delete: Delete
       edit: Edit
       title: Headache Log
-    stats:
-      average_intensity: Average Intensity
-      none_yet: None yet
-      time_since_last: Time Since Last
-      today: Headaches Today
     table:
       actions: Actions
       calculating: calculating...

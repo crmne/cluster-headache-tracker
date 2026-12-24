@@ -1,0 +1,16 @@
+<%# locals: (heading:, bars:) %>
+<%# Numbers sit on the bars while they fit; with more bars, hovering shows them. %>
+<% tallest = [ bars.map(&:value).max, 1 ].max %>
+<div role="img" aria-label="<%= bars_description(heading, bars) %>" class="flex">
+  <% bars.each do |bar| %>
+    <div class="min-w-0 grow basis-0" title="<%= bar.title %>: <%= bar.display %>">
+      <div class="chart-plot flex h-36 flex-col items-center justify-end border-b border-base-content/15 <%= bars.size > 12 ? "px-px" : "px-1" %> text-sm font-bold tabular-nums">
+        <% if bar.value.positive? %>
+          <% if bars.size <= 12 %><span class="mb-0.5 whitespace-nowrap"><%= bar.display %></span><% end %>
+          <span class="block w-full max-w-10 rounded-t bg-primary" style="height: calc((100% - 1.5rem) * <%= bar.value.fdiv(tallest).round(3) %>)"></span>
+        <% end %>
+      </div>
+      <div class="mt-1 flex h-5 justify-center text-xs text-base-content/70"><span class="whitespace-nowrap"><%= bar.label %></span></div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,4 @@
+<%# locals: (share:, color:) %>
+<div class="chart-share mt-1.5 h-2.5 overflow-hidden rounded-full bg-base-300" aria-hidden="true">
+  <div class="h-full rounded-full" style="width: <%= share.to_i.clamp(0, 100) %>%; background-color: <%= color %>"></div>
+</div>

@@ -9,7 +9,6 @@ class HeadacheLog < ApplicationRecord
   CSV_HEADERS = %w[ start_time end_time intensity medication triggers notes barometric_pressure ].freeze
   BAROMETRIC_PRESSURE_RANGE = 870..1085
   PRESSURE_BAND_WIDTH = 5
-  PRESSURE_CHANGE_WINDOW = 24.hours
 
   belongs_to :user, counter_cache: true
 
@@ -24,9 +23,7 @@ class HeadacheLog < ApplicationRecord
   normalizes :medication, with: ->(value) { value.downcase.split(",").map(&:strip).reject(&:blank?).join(", ") }
   normalizes :triggers, with: ->(value) { value.split(",").map(&:strip).reject(&:blank?).join(", ") }
 
-  after_create_commit :broadcast_create
-  after_update_commit :broadcast_update
-  after_destroy_commit :broadcast_destroy
+  after_commit :broadcast_changes
 
   scope :chronological, -> { order(:start_time) }
   scope :recent_first, -> { order(start_time: :desc) }
@@ -65,24 +62,6 @@ class HeadacheLog < ApplicationRecord
       nil
     end
 
-    def chart_data
-      chart_data_for(chronological.includes(medication_doses: :medication))
-    end
-
-    def chart_data_for(headache_logs)
-      {
-        intensity_data: intensity_data_for(headache_logs),
-        trigger_data: trigger_data_for(headache_logs),
-        medication_data: medication_data_for(headache_logs),
-        medication_colors: medication_colors_for(headache_logs),
-        hourly_data: hourly_data_for(headache_logs),
-        attacks_per_day_data: attacks_per_day_data_for(headache_logs),
-        duration_data: duration_data_for(headache_logs),
-        pressure_data: pressure_data_for(headache_logs),
-        pressure_change_data: pressure_change_data_for(headache_logs)
-      }
-    end
-
     # Narrows to the logs the block picks, checked in Ruby since the columns
     # they're picked by are encrypted. Stays a relation, so it chains.
     def matching(&block)
@@ -91,6 +70,10 @@ class HeadacheLog < ApplicationRecord
 
     def cycles(today: Current.today)
       Cycles.new(all, today: today)
+    end
+
+    def charts(filters = {})
+      Charts.new preload(medication_doses: :medication), from: filter_date(filters[:start_time]), to: filter_date(filters[:end_time])
     end
 
     def report(**options)
@@ -143,54 +126,14 @@ class HeadacheLog < ApplicationRecord
         sample_log(base_date + 13.days, "04:12", "04:49", 8, oxygen.(15), sleep_disruption, I18n.t("headache_log_samples.notes.mild_shadow")),
         sample_log(base_date + 15.days, "01:08", "02:02", 9, oxygen.(20), sleep_disruption, I18n.t("headache_log_samples.notes.typical_overnight"))
       ].tap do |logs|
-        # The marketing sample report feeds these unsaved logs through the
-        # same stats partial as real reports, so quack like a relation.
-        def logs.today = select { |log| log.start_time.today? }
-        def logs.average(attribute) = sum(&attribute) / size.to_f
+        # The marketing sample report shows these unsaved logs like a real
+        # report, so quack like a relation.
+        def logs.charts = HeadacheLog::Charts.new(self)
         def logs.cycles = HeadacheLog::Cycles.new(self)
       end
     end
 
     private
-      def attacks_per_day_data_for(logs)
-        attacks_per_day = logs.group_by { |log| log.start_time.to_date }
-                              .transform_values(&:count)
-
-        attacks_per_day.map { |date, count| { x: date.iso8601, y: count } }
-      end
-
-      def duration_data_for(logs)
-        complete_logs = logs.reject { |log| log.end_time.nil? }
-
-        complete_logs.map do |log|
-          duration_hours = ((log.end_time - log.start_time) / 1.hour).round(2)
-
-          {
-            x: log.start_time.iso8601,
-            y: duration_hours,
-            intensity: log.intensity
-          }
-        end
-      end
-
-      def hourly_data_for(logs)
-        hourly_data = Array.new(12) { { count: 0, total_intensity: 0 } }
-
-        logs.each do |log|
-          interval = log.start_time.hour / 2
-          hourly_data[interval][:count] += 1
-          hourly_data[interval][:total_intensity] += log.intensity
-        end
-
-        hourly_data.map.with_index do |data, index|
-          {
-            start_hour: index * 2,
-            frequency: data[:count],
-            avg_intensity: data[:count].positive? ? (data[:total_intensity].to_f / data[:count]).round(2) : 0
-          }
-        end
-      end
-
       def import_logs(logs_attributes, format:, user:)
         ImportResult.new(format: format).tap do |result|
           logs_attributes.each do |attributes|
@@ -228,26 +171,6 @@ class HeadacheLog < ApplicationRecord
         }
       end
 
-      def intensity_data_for(logs)
-        logs.map { |log| { x: log.start_time.iso8601, y: log.intensity } }
-      end
-
-      def medication_colors_for(logs)
-        logs.flat_map(&:medication_doses).to_h { |dose| [ dose.medication.name, dose.medication.color ] }
-      end
-
-      def medication_data_for(logs)
-        medication_counts = Hash.new(0)
-
-        logs.each do |log|
-          log.medication_names.each do |medication|
-            medication_counts[medication] += 1 unless medication.blank?
-          end
-        end
-
-        medication_counts.sort_by { |_, count| -count }.first(5).to_h
-      end
-
       def native_log_attributes_from(contents)
         CSV.parse(contents, headers: true, header_converters: :symbol).map do |row|
           import_attributes_from(row)
@@ -262,46 +185,6 @@ class HeadacheLog < ApplicationRecord
         end
       end
 
-      def pressure_data_for(logs)
-        bands = logs.select(&:barometric_pressure).group_by { |log| pressure_band_for(log.barometric_pressure) }
-
-        if bands.any?
-          (bands.keys.min..bands.keys.max).step(PRESSURE_BAND_WIDTH).map do |band|
-            band_logs = bands.fetch(band, [])
-
-            {
-              label: "#{band}–#{band + PRESSURE_BAND_WIDTH}",
-              frequency: band_logs.size,
-              avg_intensity: band_logs.any? ? (band_logs.sum(&:intensity).to_f / band_logs.size).round(2) : 0
-            }
-          end
-        else
-          []
-        end
-      end
-
-      def pressure_band_for(pressure)
-        (pressure / PRESSURE_BAND_WIDTH).floor * PRESSURE_BAND_WIDTH
-      end
-
-      def pressure_change_data_for(logs)
-        readings = logs.select(&:barometric_pressure).sort_by(&:start_time)
-
-        readings.each_cons(2).filter_map do |previous, log|
-          elapsed = log.start_time - previous.start_time
-
-          if elapsed <= PRESSURE_CHANGE_WINDOW
-            {
-              x: log.start_time.iso8601,
-              y: (log.barometric_pressure - previous.barometric_pressure).to_f.round(1),
-              pressure: log.barometric_pressure.to_f,
-              hours: (elapsed / 1.hour).round(1),
-              intensity: log.intensity
-            }
-          end
-        end
-      end
-
       def sample_log(date, start_time, end_time, intensity, medication, triggers, notes)
         new(
           start_time: Time.zone.parse("#{date} #{start_time}"),
@@ -311,20 +194,6 @@ class HeadacheLog < ApplicationRecord
           triggers: triggers,
           notes: notes
         )
-      end
-
-      def trigger_data_for(logs)
-        trigger_counts = Hash.new(0)
-
-        logs.each do |log|
-          triggers = log.trigger_list
-
-          triggers.each do |trigger|
-            trigger_counts[trigger] += 1 unless trigger.blank?
-          end
-        end
-
-        trigger_counts.sort_by { |_, count| -count }.first(5).to_h
       end
   end
 
@@ -338,40 +207,11 @@ class HeadacheLog < ApplicationRecord
   def trigger_list = triggers.to_s.split(",").map(&:strip)
 
   private
-    # Logs is fetched again by the pages showing it, which keeps their filters,
-    # language and time zone.
-    def broadcast_create
+    # Logs and Charts are fetched again by the pages showing them, which keeps
+    # their filters, language and time zone.
+    def broadcast_changes
       broadcast_refresh_to [ user, "headache_logs" ]
-
-      broadcast_update_stats
       broadcast_update_ongoing_headaches
-      broadcast_update_charts
-    end
-
-    def broadcast_destroy
-      broadcast_refresh_to [ user, "headache_logs" ]
-
-      broadcast_update_stats
-      broadcast_update_ongoing_headaches
-      broadcast_update_charts
-    end
-
-    def broadcast_update
-      broadcast_refresh_to [ user, "headache_logs" ]
-
-      broadcast_update_stats
-      broadcast_update_ongoing_headaches
-      broadcast_update_charts
-    end
-
-    def broadcast_update_charts
-      headache_logs = user.headache_logs.chronological
-
-      broadcast_replace_to [ user, "charts" ],
-                           target: "charts",
-                           partial: "charts/charts_frame",
-                           locals: { headache_logs: headache_logs, chart_data: headache_logs.chart_data,
-                                     medication_insights: user.medication_insights_for(headache_logs) }
     end
 
     def broadcast_update_ongoing_headaches
@@ -379,16 +219,5 @@ class HeadacheLog < ApplicationRecord
       Turbo::StreamsChannel.broadcast_replace_to [ user, "application" ], target: "ongoing_headaches",
                                                                           partial: "headache_logs/ongoing_headaches",
                                                                           locals: { current_user: user }
-    end
-
-    def broadcast_update_stats
-      headache_logs = user.headache_logs.order(start_time: :desc)
-
-      # The channel-level API passes only these locals, satisfying the
-      # partial's strict locals (instance-level broadcasts would merge
-      # in a headache_log local).
-      Turbo::StreamsChannel.broadcast_replace_to [ user, "charts" ], target: "headache_stats",
-                                                                     partial: "headache_logs/stats",
-                                                                     locals: { headache_logs: headache_logs }
     end
 end

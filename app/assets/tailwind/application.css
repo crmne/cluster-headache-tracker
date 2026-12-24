@@ -189,6 +189,17 @@
   --btn-fg: #ffffff;
 }
 
+/* Time of day in bars of one, two or four hours */
+.time-of-day [data-hours-each] {
+  display: none;
+}
+
+.time-of-day:has([value="1"]:checked) [data-hours-each="1"],
+.time-of-day:has([value="2"]:checked) [data-hours-each="2"],
+.time-of-day:has([value="4"]:checked) [data-hours-each="4"] {
+  display: block;
+}
+
 /* Buttons in the page's own color, outlined clearly enough to find at night */
 .btn-outlined {
   --btn-color: var(--color-base-100);
@@ -265,26 +276,17 @@
     overflow: visible !important;
   }
 
-  /* Chart specific sizing for print */
-  .h-\[300px\] {
-    height: 150px !important;
+  /* Charts keep the heights their bars are measured against */
+  .chart-plot {
+    height: 9rem !important;
   }
 
-  canvas {
-    max-width: 100% !important;
-    height: 150px !important;
+  .chart-share {
+    height: 0.625rem !important;
   }
 
-  /* Let pie charts size naturally */
-  #triggerChartContainer.h-\[300px\],
-  #medicationChartContainer.h-\[300px\] {
-    height: auto !important;
-  }
-
-  #triggerChart,
-  #medicationChart {
-    height: auto !important;
-    max-height: 250px !important;
+  .chart-share > div {
+    height: 100% !important;
   }
 
   /* Card sizing for print */
@@ -302,7 +304,7 @@
     gap: 0.5rem !important;
   }
 
-  /* Maintain grid layout for pie charts */
+  /* Charts side by side */
   .print\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }

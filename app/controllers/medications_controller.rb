@@ -1,4 +1,6 @@
 class MedicationsController < ApplicationController
+  RECENT_WEEKS = 7.weeks
+
   before_action :authenticate_user!
   before_action :set_medication, only: %i[ show edit update destroy ]
 
@@ -8,9 +10,10 @@ class MedicationsController < ApplicationController
   end
 
   def show
-    @doses = @medication.doses.recent_first.includes(:headache_log).limit(100)
-    @insights = Medication::Insights.new(user: current_user, headache_logs: current_user.headache_logs, from: @medication.created_at.to_date)
-    @summary = @insights.summaries.find { |summary| summary.medication == @medication }
+    @doses = @medication.doses.recent_first.includes(:headache_log, :medication).limit(100)
+    @dose_history = Medication::DoseHistory.new(@medication.doses.includes(:medication))
+    @summary = Medication::Insights.new(user: current_user, headache_logs: current_user.headache_logs, from: @medication.doses.minimum(:taken_at)&.to_date).summaries.find { |summary| summary.medication == @medication }
+    @recent_charts = current_user.headache_logs.started_after(RECENT_WEEKS.ago.to_date.beginning_of_week).charts(start_time: RECENT_WEEKS.ago.to_date.beginning_of_week)
   end
 
   def new

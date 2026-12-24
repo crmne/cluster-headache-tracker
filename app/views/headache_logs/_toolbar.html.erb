@@ -12,7 +12,7 @@
             title="<%= t("shared.filter_form.title") %>" aria-label="<%= t("shared.filter_form.title") %>" aria-haspopup="dialog" onclick="filters.showModal()">
       <%= heroicon "funnel", class: "size-6" %>
     </button>
-    <%= render "headache_logs/filters" %>
+    <%= render "headache_logs/filters", url: headache_logs_path, summary: @summary %>
   <% end %>
 
   <%= link_to share_link_path, class: "btn btn-square min-h-13 w-13 bg-base-100", title: t(".share"), aria: { label: t(".share") } do %>

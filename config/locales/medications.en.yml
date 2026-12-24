@@ -84,7 +84,6 @@ en:
         one: "1 stopped medication"
         other: "%{count} stopped medications"
     show:
-      status: "Next dose"
       history: "Doses"
       no_doses: "No doses logged yet."
       during_attack: "During attack · %{intensity}/10"
@@ -123,31 +122,8 @@ en:
       destroyed: "%{name} was deleted."
       merged: "%{name} was merged into %{target}."
     insights:
-      title: "Medication"
-      effectiveness_title: "How well each treatment worked"
-      effectiveness_hint: "From your ratings of the doses taken during these attacks."
-      success_rate: "Helped"
-      average_relief: "Average time to relief"
-      adherence: "Taken as scheduled"
       percentage: "%{value}%"
-      not_rated: "Not rated yet"
-      breakdown: "Helped %{helped}%, no effect %{no_effect}%, made worse %{made_worse}%"
-      rated:
-        one: "1 rating"
-        other: "%{count} ratings"
-      columns:
-        medication: "Medication"
-        doses: "Doses"
-        effectiveness: "Effect"
-        severe: "Helped at 8+/10"
-        relief: "Avg. relief"
-        adherence: "Taken as scheduled"
-      adherence_chart:
-        title: "Preventives taken vs. attacks per week"
-        hint: "The share of days each scheduled preventive was taken as planned, next to the number of attacks that week."
-        attacks: "Attacks"
-        adherence: "Preventives taken as scheduled"
-        week: "Week"
+      not_rated: "not rated yet"
 
   medication_doses:
     effectiveness:

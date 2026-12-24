@@ -6,36 +6,26 @@ class ChartsTest < ApplicationSystemTestCase
     sign_in @user
   end
 
-  test "viewing charts" do
+  test "looking at the time of day in finer or coarser bars" do
     visit charts_url
-    assert_selector "canvas#intensityChart"
-    assert_selector "canvas#triggerChart"
-    assert_selector "canvas#medicationChart"
-    assert_selector "canvas#hourlyChart"
-    assert_selector "canvas#attacksPerDayChart"
-    assert_selector "canvas#pressureChart"
-    assert_text "Log the pressure for attacks less than 24 hours apart"
+
+    within "#time_of_day_chart" do
+      assert_selector "[data-hours-each='2']"
+      assert_no_selector "[data-hours-each='1']"
+
+      find("label", text: "1 h").click
+      assert_selector "[data-hours-each='1']"
+      assert_no_selector "[data-hours-each='2']"
+    end
   end
 
-  test "viewing pressure change between attacks" do
-    headache_logs(:three).update!(start_time: headache_logs(:one).start_time - 6.hours)
-
-    visit charts_url
-    assert_selector "canvas#pressureChangeChart"
-  end
-
-  test "viewing charts in German with a 24-hour clock" do
+  test "reading the charts in German with a 24-hour clock" do
     @user.update!(locale: "de")
-
     visit charts_url
 
-    assert_selector "h2", text: "Schmerzintensität im Verlauf"
-    assert_selector "canvas#hourlyChart"
-
-    hourly_chart = <<~JS
-      window.Stimulus.getControllerForElementAndIdentifier(document.querySelector("[data-controller=charts]"), "charts").charts.hourly
-    JS
-    assert_equal "20:00 – 21:59", evaluate_script("#{hourly_chart}.data.labels[10]")
-    assert_equal "Uhrzeit", evaluate_script("#{hourly_chart}.options.scales.x.title.text")
+    within "#time_of_day_chart" do
+      assert_text "Tageszeit"
+      assert_text "18:00"
+    end
   end
 end

@@ -1,15 +1,15 @@
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
 <% content_for :web_button do %>
-  <%= link_to new_headache_log_path, class: "btn btn-primary" do %>
-    <%= t(".new") %>
+  <%= link_to current_attack_path, class: "btn btn-primary hidden lg:inline-flex" do %>
     <%= heroicon "plus", variant: "mini", class: "w-4 h-4" %>
+    <%= t("headache_logs.index.start_attack") %>
   <% end %>
 <% end %>
 <%# On Android, New log is the floating button beside the tabs. %>
 <% content_for :hotwire_button do %>
   <% unless android_native_app? %>
-    <%= link_to new_headache_log_path, class: "btn btn-primary",
+    <%= link_to current_attack_path, class: "btn btn-primary",
         data: {
           controller: "bridge--button",
           bridge_title: t(".new"),
@@ -22,13 +22,24 @@
   <% end %>
 <% end %>
 
-<%= turbo_stream_from current_user, "charts" %>
+<%= turbo_stream_from current_user, "headache_logs" %>
 
-<div class="join join-vertical w-full mb-4">
-  <%= render "shared/filter_form", url: charts_path %>
+<div class="mb-4 flex items-start gap-1.5 print:hidden sm:gap-2">
+  <nav class="flex grow flex-wrap gap-1.5 sm:gap-2" aria-label="<%= t("shared.filter_form.date_range") %>">
+    <% log_filter_periods(@summary).each do |name, from| %>
+      <% current = params[:start_time] == from.to_s && params[:end_time].blank? %>
+      <%= link_to t(".periods.#{name}"), charts_path(start_time: from), class: "btn min-h-11 rounded-full px-3.5 #{current ? "btn-primary" : "btn-outlined"}", aria: { current: current.presence } %>
+    <% end %>
+    <%= link_to t(".periods.all"), charts_path(period: "all"), class: "btn min-h-11 rounded-full px-3.5 #{filtering_logs? ? "btn-outlined" : "btn-primary"}", aria: { current: (!filtering_logs?).presence } %>
+  </nav>
+
+  <button type="button" class="btn btn-square btn-outlined min-h-11 w-11" title="<%= t("shared.filter_form.title") %>" aria-label="<%= t("shared.filter_form.title") %>" aria-haspopup="dialog" onclick="filters.showModal()">
+    <%= heroicon "funnel", class: "size-5" %>
+  </button>
+  <%= link_to share_link_path, class: "btn btn-square btn-outlined hidden min-h-11 w-11 lg:inline-flex", title: t("headache_logs.toolbar.share"), aria: { label: t("headache_logs.toolbar.share") } do %>
+    <%= heroicon "share", class: "size-5" %>
+  <% end %>
+  <%= render "headache_logs/filters", url: charts_path, summary: @summary %>
 </div>
 
-<%= render "headache_logs/stats", headache_logs: @headache_logs %>
-<%= turbo_frame_tag "charts" do %>
-  <%= render 'shared/charts', { headache_logs: @headache_logs, chart_data: @chart_data, medication_insights: @medication_insights } %>
-<% end %>
+<%= render "charts/charts", charts: @charts, cycles: @cycles, medication_insights: @medication_insights %>

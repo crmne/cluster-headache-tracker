@@ -36,7 +36,7 @@
     <%= render "shared/headache_report",
           user: @sample_user,
           headache_logs: @sample_headache_logs,
-          chart_data: @sample_chart_data,
+          charts: @sample_headache_logs.charts,
           show_filters: false,
           show_print_instructions: false,
           live_updates: false,

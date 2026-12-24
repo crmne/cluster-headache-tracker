@@ -101,15 +101,6 @@ module MedicationsHelper
     [ dose.minutes_until_attack_ended, *RELIEF_CHOICES ].compact.uniq
   end
 
-  def medication_adherence_chart_labels
-    {
-      title: t("medications.insights.adherence_chart.title"),
-      attacks: t("medications.insights.adherence_chart.attacks"),
-      adherence: t("medications.insights.adherence_chart.adherence"),
-      week: t("medications.insights.adherence_chart.week")
-    }
-  end
-
   def dose_time(time)
     l(time, format: :medication_dose)
   end

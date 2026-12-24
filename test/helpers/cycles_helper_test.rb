@@ -25,10 +25,10 @@ class CyclesHelperTest < ActionView::TestCase
 
   test "attack calendar levels" do
     assert_equal "bg-base-300", attack_calendar_cell_class(0)
-    assert_equal "bg-error/30", attack_calendar_cell_class(1)
-    assert_equal "bg-error/50", attack_calendar_cell_class(2)
-    assert_equal "bg-error/75", attack_calendar_cell_class(4)
-    assert_equal "bg-error", attack_calendar_cell_class(8)
+    assert_equal "bg-primary/25", attack_calendar_cell_class(1)
+    assert_equal "bg-primary/45", attack_calendar_cell_class(2)
+    assert_equal "bg-primary/85 text-primary-content", attack_calendar_cell_class(4)
+    assert_equal "bg-primary text-primary-content", attack_calendar_cell_class(8)
   end
 
   test "attack calendar month labels mark the week a month starts" do

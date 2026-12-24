@@ -71,12 +71,12 @@ class HeadacheLogPrintsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unauthorized
   end
 
-  test "print report includes streaks and cycles" do
+  test "print report includes the charts and cycles" do
     get headache_log_print_url
 
     assert_response :success
-    assert_select "#attack_streaks"
-    assert_select "#cycles #attack_calendar"
+    assert_select "#chart_facts"
+    assert_select "#attack_calendar"
     assert_select "#cycles_table tbody tr", count: 1
   end
 
@@ -115,7 +115,7 @@ class HeadacheLogPrintsControllerTest < ActionDispatch::IntegrationTest
     get headache_log_print_url
 
     assert_response :success
-    assert_select "#medication_insights tr", text: /Oxygen/
+    assert_select "#medication_insights li", text: /Oxygen/
     assert_select "#headache_log_entries .medication-tag", text: /Sumatriptan · 6 mg/
   end
 

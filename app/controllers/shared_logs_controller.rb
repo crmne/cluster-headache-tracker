@@ -24,7 +24,7 @@ class SharedLogsController < ApplicationController
 
       respond_to do |format|
         format.html do
-          @chart_data = @headache_logs.chart_data
+          @charts = @headache_logs.charts(params)
           @medication_insights = @user.medication_insights_for(@headache_logs, params)
         end
         format.pdf { send_report @headache_logs }

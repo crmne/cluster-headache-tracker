@@ -1,12 +1,13 @@
+<%# locals: (url:, summary:) %>
 <dialog id="filters" class="modal modal-bottom sm:modal-middle" aria-labelledby="filters_heading">
   <div class="modal-box">
     <h2 id="filters_heading" class="mb-3 text-xl font-bold"><%= t("shared.filter_form.title") %></h2>
     <nav class="mb-4 flex flex-wrap gap-2" aria-label="<%= t("shared.filter_form.date_range") %>">
-      <% log_filter_periods(@summary).each do |name, from| %>
-        <%= link_to t(".#{name}"), headache_logs_path(start_time: from), class: "btn min-h-11 rounded-full #{"btn-primary" if params[:start_time] == from.to_s && params[:end_time].blank?}" %>
+      <% log_filter_periods(summary).each do |name, from| %>
+        <%= link_to t(".#{name}"), "#{url}?#{{ start_time: from }.to_query}", class: "btn min-h-11 rounded-full #{"btn-primary" if params[:start_time] == from.to_s && params[:end_time].blank?}" %>
       <% end %>
     </nav>
-    <%= render "shared/filter_fields", url: headache_logs_path, user: current_user %>
+    <%= render "shared/filter_fields", url: url, user: current_user %>
   </div>
   <form method="dialog" class="modal-backdrop"><button><%= t(".close") %></button></form>
 </dialog>

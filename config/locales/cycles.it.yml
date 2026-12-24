@@ -8,21 +8,11 @@ it:
       one: "%{count} giorno"
       other: "%{count} giorni"
     streaks:
-      current: "Giorni consecutivi senza attacchi"
-      attack_ongoing: "Attacco in corso"
-      since: "Ultimo giorno con attacchi: %{date}"
-      longest: "Serie più lunga senza attacchi"
-      attack_days: "Giorni con attacchi"
-      in_cycles:
-        one: "in %{count} ciclo"
-        other: "in %{count} cicli"
+      longest: "Più tempo senza attacchi"
     summary:
       count: "Cicli"
-      current_since: "Ciclo in corso dal %{date}"
-      not_in_cycle: "Nessun ciclo in corso"
       average_length: "Durata media di un ciclo"
       average_between: "Intervallo medio tra i cicli"
-      needs_two_cycles: "Servono almeno due cicli"
     heatmap:
       title: "Calendario degli attacchi"
       label:
@@ -35,13 +25,12 @@ it:
       fewer: "Meno"
       more: "Più"
     table:
-      title: "Storico dei cicli"
       start: "Inizio"
       end: "Fine"
       length: "Durata"
       attacks: "Attacchi"
-      average_intensity: "Intensità media"
-      since_previous: "Dal ciclo precedente"
+      average_intensity: "Dolore"
+      since_previous: "Intervallo"
       ongoing: "In corso"
       ichd_remission: "Remissione (ICHD-3)"
       ichd_remission_hint: "Almeno tre mesi senza attacchi, la definizione ICHD-3 di remissione"

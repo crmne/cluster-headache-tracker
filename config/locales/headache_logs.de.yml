@@ -67,11 +67,6 @@ de:
       delete: Löschen
       edit: Bearbeiten
       title: Eintrag
-    stats:
-      average_intensity: Durchschnittliche Intensität
-      none_yet: Noch keine
-      time_since_last: Seit der letzten
-      today: Attacken heute
     table:
       actions: Aktionen
       calculating: wird berechnet …

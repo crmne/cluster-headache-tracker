@@ -67,6 +67,7 @@ class MedicationDoseTest < ActiveSupport::TestCase
   end
 
   test "a dose in the minute the attack started treats that attack, though phones leave out the seconds" do
+    @user.headache_logs.destroy_all
     attack = @user.headache_logs.create!(start_time: Time.current.beginning_of_minute + 40.seconds, intensity: 8)
 
     dose = @user.medication_doses.create!(medication: medications(:oxygen), taken_at: Time.current.beginning_of_minute)
