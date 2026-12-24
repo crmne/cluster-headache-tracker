@@ -21,7 +21,6 @@ de:
       weather_change: Wetterwechsel
   home:
     cluster_headache_app:
-      android_beta: Android-Beta
       cta_headline: Nutzen Sie die App auf dem Gerät, das Sie gerade zur Hand haben
       eyebrow: Web, PWA, iOS und Android
       features:
@@ -29,19 +28,16 @@ de:
           body: Sehen Sie Uhrzeit, Dauer, Intensität, Auslöser und Behandlungsnotizen Ihrer Attacken.
           heading: Diagramme und Berichte
         one_tap:
-          body: Starten Sie zuerst den Attacken-Timer. Details können warten, bis Sie wieder klar denken können.
+          body: "Tippen Sie an, wie stark der Schmerz ist, und die Zeit läuft. Details können warten, bis Sie wieder klar denken können."
           heading: Erfassen mit einem Tipp
         private:
           body: Konten nur mit Benutzernamen, keine Werbung, keine E-Mail-Adresse nötig und kein Verkauf von Gesundheitsdaten.
           heading: Standardmäßig privat
       heading: Die Clusterkopfschmerz-App zum schnellen Erfassen von Attacken
       intro: Nutzen Sie Cluster Headache Tracker im Browser, installieren Sie ihn als PWA oder verwenden Sie die Beta-Apps für iOS und Android. Starten Sie den Timer während einer Attacke und ergänzen Sie die Details später.
-      ios_beta: iOS-Beta
       reports:
         body: Der Beispielbericht zeigt dieselben Statistiken, Diagramme und die ausführliche Eintragstabelle, die aus den Daten eines privaten Kontos entstehen.
         heading: Berichte sind Teil der App
-        view_sample_report: Beispielbericht ansehen
-      use_web_app: Web-App nutzen
       why:
         body: Viele Kopfschmerz-Apps sind auf Migräne ausgelegt. Bei Clusterattacken braucht es einen schnelleren Startknopf, genauere Zeitangaben und Berichte, in denen wiederholte kurze Attacken sichtbar werden.
         heading: Warum eine eigene App für Clusterkopfschmerz?
@@ -51,15 +47,9 @@ de:
     cluster_headache_oxygen_documentation:
       cta_headline: Dokumentieren Sie Ihre Attacken vor dem nächsten Gespräch über Sauerstoff
       examples:
-        attack: Attacke
-        duration: Dauer
         first_response: Linderung durch Sauerstoff, bis zum Morgen keine neue Attacke.
         heading: Beispieleinträge zur Wirkung von Sauerstoff
-        intensity: Intensität
-        logged_treatment: Erfasste Behandlung
-        minutes: "%{count} Min."
         oxygen_minutes: Sauerstoff %{count} Min.
-        response_note: Notiz zur Wirkung
         second_response: Linderung nach 18 Min., ein Schatten blieb.
         sumatriptan: Sumatriptan
         third_response: Linderung durch Medikament, kein Sauerstoff verfügbar.
@@ -73,8 +63,6 @@ de:
         american_migraine_foundation: Überblick über Akuttherapie und Prophylaxe bei Clusterkopfschmerz, einschließlich Sauerstoff.
         mayo_clinic: Die Mayo Clinic beschreibt Sauerstoff als eine schnell wirkende Behandlung bei Clusterkopfschmerz unter ärztlicher Betreuung.
         medical_news_today: Fasst die Studienlage zur Sauerstofftherapie, die Verordnung und Hürden beim Zugang zusammen.
-      start_tracking: Jetzt erfassen
-      view_sample_report: Beispielbericht ansehen
       what_to_document:
         attack_length: Wie lange Attacken mit und ohne Sauerstoff oder Medikamente dauern
         attacks_per_period: Wie viele Attacken pro Tag, Woche oder Episode auftreten
@@ -128,7 +116,6 @@ de:
         no_ads: Keine Werbung und kein Verkauf persönlicher Kopfschmerzdaten
         no_email: Keine E-Mail-Adresse für ein Konto nötig
         share_links: Befristete Freigabelinks mit reinem Lesezugriff für Berichte
-      start_tracking: Jetzt erfassen
       view_source: Quellcode ansehen
       why:
         body: Software für Gesundheitsdaten verlangt Vertrauen. Deshalb ist der Code öffentlich – so kann jeder nachvollziehen, wie der Tracker funktioniert, Fehler melden, Verbesserungen vorschlagen oder ihn mit dem nötigen technischen Wissen selbst betreiben.

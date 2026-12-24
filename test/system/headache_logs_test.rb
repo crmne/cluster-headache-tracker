@@ -20,7 +20,6 @@ class HeadacheLogsTest < ApplicationSystemTestCase
   test "logging barometric pressure" do
     visit new_headache_log_url
     choose_pain 6
-    find("summary", text: "Barometric pressure").click
     fill_in "headache_log[barometric_pressure]", with: "1004.6"
     click_button "Save attack"
 

@@ -21,7 +21,6 @@ es:
       weather_change: cambio de tiempo
   home:
     cluster_headache_app:
-      android_beta: Beta de Android
       cta_headline: Usa la app desde el dispositivo que tengas más a mano
       eyebrow: Web, PWA, iOS y Android
       features:
@@ -29,19 +28,16 @@ es:
           body: Consulta el horario, la duración, la intensidad, los desencadenantes y las notas de tratamiento de tus crisis.
           heading: Gráficos e informes
         one_tap:
-          body: Primero inicia el temporizador de la crisis. Los detalles pueden esperar hasta que puedas volver a pensar.
+          body: "Toca cuánto duele y el tiempo empieza a correr. Los detalles pueden esperar hasta que vuelvas a pensar con claridad."
           heading: Registro con un toque
         private:
           body: Cuentas solo con nombre de usuario, sin anuncios, sin correo electrónico y sin venta de datos de salud.
           heading: Privado por defecto
       heading: App para la cefalea en racimos que registra las crisis al instante
       intro: Usa Cluster Headache Tracker desde el navegador, instálalo como PWA o usa las apps beta para iOS y Android. Inicia el temporizador durante la crisis y añade los detalles más tarde.
-      ios_beta: Beta de iOS
       reports:
         body: El informe de ejemplo muestra las mismas estadísticas, gráficos y tabla detallada que se generan con los datos de una cuenta privada.
         heading: Los informes forman parte de la app
-        view_sample_report: Ver informe de ejemplo
-      use_web_app: Usar la app web
       why:
         body: Muchas apps de dolor de cabeza están pensadas para la migraña. Las crisis de cefalea en racimos necesitan un botón de inicio más rápido, horarios más precisos e informes que hagan visibles las crisis cortas y repetidas.
         heading: Por qué importa una app específica para la cefalea en racimos
@@ -51,15 +47,9 @@ es:
     cluster_headache_oxygen_documentation:
       cta_headline: Documenta tus crisis antes de la próxima consulta sobre el oxígeno
       examples:
-        attack: Crisis
-        duration: Duración
         first_response: Alivio con oxígeno, sin nueva crisis hasta la mañana.
         heading: Ejemplos de registros de respuesta al oxígeno
-        intensity: Intensidad
-        logged_treatment: Tratamiento registrado
-        minutes: "%{count} min"
         oxygen_minutes: Oxígeno %{count} min
-        response_note: Nota sobre la respuesta
         second_response: Alivio a los 18 min, quedó una sombra.
         sumatriptan: Sumatriptán
         third_response: Alivio con medicación, no había oxígeno disponible.
@@ -73,8 +63,6 @@ es:
         american_migraine_foundation: Resumen de los tratamientos agudos y preventivos de la cefalea en racimos, incluido el oxígeno.
         mayo_clinic: La Mayo Clinic describe el oxígeno como uno de los tratamientos de acción rápida para la cefalea en racimos bajo supervisión médica.
         medical_news_today: Resume la evidencia sobre la oxigenoterapia, los requisitos de prescripción y las barreras de acceso.
-      start_tracking: Empezar a registrar
-      view_sample_report: Ver informe de ejemplo
       what_to_document:
         attack_length: Cuánto duran las crisis con y sin oxígeno o medicación
         attacks_per_period: Cuántas crisis hay al día, a la semana o por periodo activo
@@ -128,7 +116,6 @@ es:
         no_ads: Sin anuncios y sin venta de datos personales sobre tus cefaleas
         no_email: No hace falta correo electrónico para crear una cuenta
         share_links: Enlaces temporales de solo lectura para compartir informes
-      start_tracking: Empezar a registrar
       view_source: Ver el código
       why:
         body: El software de salud exige confianza. Por eso el código es público, así cualquiera puede revisar cómo funciona, informar de errores, sugerir mejoras o alojarlo por su cuenta si tiene los conocimientos técnicos.

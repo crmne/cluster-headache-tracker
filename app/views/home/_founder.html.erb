@@ -1,19 +1,7 @@
-<section class="py-16 bg-primary text-primary-content sm:py-20">
-  <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-    <div class="grid items-center grid-cols-1 gap-10 sm:gap-16 lg:grid-cols-2">
-      <div class="max-w-md mx-auto lg:mx-0">
-        <%= render 'shared/personal_note', size: 'regular' %>
-      </div>
-
-      <div class="max-w-lg mx-auto text-center lg:max-w-none lg:text-left">
-        <h2 class="text-3xl font-bold sm:text-4xl xl:text-5xl">
-          <%= t(".title") %>
-        </h2>
-
-        <p class="mt-6 text-lg leading-relaxed opacity-80">
-          <%= t(".body") %>
-        </p>
-      </div>
-    </div>
+<section class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" aria-labelledby="founder_heading">
+  <div>
+    <h2 id="founder_heading" class="text-3xl font-bold text-balance sm:text-4xl"><%= t(".title") %></h2>
+    <p class="mt-4 text-lg text-base-content/70"><%= t(".body") %></p>
   </div>
+  <%= render "shared/personal_note" %>
 </section>

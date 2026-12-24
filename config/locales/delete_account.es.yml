@@ -1,21 +1,22 @@
 es:
   home:
     delete_account:
-      heading: Eliminar tu cuenta de Cluster Headache Tracker
-      intro: Puedes eliminar tu cuenta y todos sus datos tú mismo, en cualquier momento, en la app o en la web. No hace falta que nos escribas.
       app:
-        heading: En la app para iOS o Android
-        open_account: Abre la pestaña Cuenta y desplázate hasta Eliminar cuenta.
-        enter_password: Introduce tu contraseña y toca Eliminar cuenta.
-        confirm: Confirma. Se cerrará tu sesión y la cuenta quedará eliminada.
-      web:
-        heading: En la web
-        sign_in_html: Inicia sesión en %{site}.
-        open_settings: Abre Configuración de la cuenta y desplázate hasta Eliminar cuenta.
-        enter_password: Introduce tu contraseña, elige Eliminar cuenta y confirma.
-      keep_a_copy: ¿Quieres conservar tu historial? Antes, expórtalo como archivo CSV desde Configuración de la cuenta en la web. La eliminación no se puede deshacer.
-      deleted:
-        heading: Qué se elimina
+        confirm: "Confirma. Se cerrará tu sesión y la cuenta quedará eliminada."
+        enter_password: "Introduce tu contraseña y toca Eliminar cuenta."
+        heading: "En la app para iOS o Android"
+        open_account: "Abre la pestaña Cuenta y desplázate hasta Eliminar cuenta."
       cant_sign_in:
-        heading: ¿No puedes iniciar sesión?
-        subject: Eliminar mi cuenta
+        heading: "¿No puedes iniciar sesión?"
+        subject: "Eliminar mi cuenta"
+      deleted:
+        heading: "Qué se elimina"
+      heading: "Eliminar tu cuenta de Cluster Headache Tracker"
+      intro: "Puedes eliminar tu cuenta y todos sus datos tú mismo, en cualquier momento, en la app o en la web. No hace falta que nos escribas."
+      keep_a_copy: "¿Quieres conservar tu historial? Expórtalo antes como archivo CSV desde Cuenta en el sitio web. La eliminación no se puede deshacer."
+      short_title: "Eliminar tu cuenta"
+      web:
+        enter_password: "Introduce tu contraseña, elige Eliminar cuenta y confirma."
+        heading: "En la web"
+        open_settings: "Abre Cuenta y elige Eliminar cuenta al final."
+        sign_in_html: "Inicia sesión en %{site}."

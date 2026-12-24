@@ -1,0 +1,53 @@
+<%# The attack screen, to try without an account. Nothing leaves the page. %>
+<section class="panel mx-auto w-full max-w-md p-5 shadow-xl sm:p-6" data-controller="demo" aria-labelledby="demo_heading">
+  <div data-demo-target="start">
+    <h2 id="demo_heading" class="text-2xl font-bold" tabindex="-1" data-demo-target="heading"><%= t(".heading") %></h2>
+    <p class="mt-1 text-base-content/70"><%= t(".explanation") %></p>
+    <div class="mt-5 grid grid-cols-5 gap-2">
+      <% 1.upto(10) do |level| %>
+        <button type="button" class="btn <%= intensity_button_class(level) %> h-20 rounded-box border-0 text-3xl font-bold shadow-none sm:h-24"
+                aria-label="<%= t("current_attacks.ongoing.pain_level", intensity: level) %>"
+                data-action="demo#begin" data-demo-level-param="<%= level %>"><%= level %></button>
+      <% end %>
+    </div>
+    <div class="mt-2 flex justify-between text-base-content/70" aria-hidden="true">
+      <span><%= t("current_attacks.start.mild") %></span>
+      <span><%= t("current_attacks.start.unbearable") %></span>
+    </div>
+  </div>
+
+  <div hidden data-demo-target="attack">
+    <div class="text-center">
+      <h2 class="text-xl font-bold" tabindex="-1" data-demo-target="heading"><%= t("current_attacks.ongoing.heading") %></h2>
+      <p role="timer" class="text-6xl font-bold tabular-nums leading-tight" data-demo-target="clock">0:00</p>
+    </div>
+    <p class="mb-2 mt-3 font-bold"><%= t("current_attacks.ongoing.pain_now") %></p>
+    <div class="grid grid-cols-5 gap-2">
+      <% 1.upto(10) do |level| %>
+        <button type="button" class="chip chip-level" aria-pressed="false"
+                aria-label="<%= t("current_attacks.ongoing.pain_level", intensity: level) %>"
+                data-action="demo#feel" data-demo-target="level" data-demo-level-param="<%= level %>"><%= level %></button>
+      <% end %>
+    </div>
+    <button type="button" class="chip mt-4" aria-pressed="false" data-demo-target="dose" data-action="demo#take"><%= t(".took_oxygen") %></button>
+    <button type="button" class="btn btn-end mt-4 h-16 w-full rounded-box text-2xl font-bold" data-action="demo#end"><%= t("current_attacks.ongoing.end") %></button>
+  </div>
+
+  <div hidden data-demo-target="done">
+    <h2 class="text-2xl font-bold" tabindex="-1" data-demo-target="heading"><%= t(".logged") %></h2>
+    <div class="panel mt-4 flex items-center gap-3 p-3">
+      <% 1.upto(10) do |level| %>
+        <span hidden data-demo-target="badge"><%= pain_badge level %></span>
+      <% end %>
+      <div>
+        <p class="font-semibold"><%= t(".just_now") %>, <span class="tabular-nums" data-demo-target="length"></span></p>
+        <p class="text-base-content/70" hidden data-demo-target="taken"><%= t(".oxygen") %></p>
+      </div>
+    </div>
+    <p class="mt-4 text-base-content/70"><%= t(".not_saved") %></p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <%= render "start_button" %>
+      <button type="button" class="btn btn-ghost h-14 text-lg" data-action="demo#again"><%= t(".again") %></button>
+    </div>
+  </div>
+</section>

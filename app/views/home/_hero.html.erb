@@ -1,85 +1,24 @@
-<section class="pt-12 pb-16 sm:pb-20 lg:pt-8 xl:pt-16 bg-base-200 overflow-hidden">
-  <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-    <div class="grid max-w-6xl grid-cols-1 mx-auto lg:max-w-full lg:items-center lg:grid-cols-2 gap-y-12 lg:gap-x-16">
-      <div>
-        <div class="text-center lg:text-left">
-          <h1 class="text-2xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl lg:leading-tight">
-            <%= t(".title") %>
-            <span class="text-primary"><%= t(".title_highlight") %></span>
-          </h1>
+<section class="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+  <div>
+    <h1 class="text-4xl font-bold leading-tight text-balance sm:text-5xl xl:text-6xl xl:leading-[1.1]">
+      <%= t(".title") %>
+      <span class="text-primary-ink"><%= t(".title_highlight") %></span>
+    </h1>
+    <p class="mt-5 max-w-xl text-lg text-base-content/70 sm:text-xl"><%= t(".subtitle") %></p>
 
-          <p class="mt-6 text-base sm:text-lg opacity-70 max-w-xl mx-auto lg:mx-0">
-            <%= t(".subtitle") %>
-          </p>
-
-          <div class="flex gap-8 justify-center lg:justify-start mt-8 text-sm">
-            <div>
-              <span class="text-2xl font-bold text-primary"><%= @users_count %>+</span>
-              <span class="opacity-70"><%= t(".people_tracking") %></span>
-            </div>
-            <div>
-              <span class="text-2xl font-bold text-primary"><%= number_with_delimiter(@logs_count) %></span>
-              <span class="opacity-70"><%= t(".attacks_logged") %></span>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row flex-wrap gap-4 mt-8 justify-center lg:justify-start">
-            <%= link_to user_signed_in? ? headache_logs_path : new_user_registration_path, class: "btn btn-lg btn-primary" do %>
-              <%= heroicon "arrow-right", variant: "mini", class: "w-5 h-5" %>
-              <%= t(".start_tracking") %>
-            <% end %>
-
-            <div class="flex flex-wrap gap-3">
-              <a href="https://testflight.apple.com/join/GJsAQqz2" target="_blank" rel="noopener noreferrer"
-                 class="btn btn-lg btn-outline">
-                <%= icon "ios", class: "w-5 h-5", fill: "currentColor" %>
-                iOS
-              </a>
-              <a href="<%= android_apk_url %>" target="_blank" rel="noopener noreferrer"
-                 class="btn btn-lg btn-outline">
-                <%= icon "android", class: "w-5 h-5", fill: "currentColor" %>
-                Android
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-10 lg:justify-start">
-          <div class="inline-flex items-center gap-2 border border-base-content/10 bg-base-100 px-4 py-2 text-sm font-medium">
-            <%= heroicon "bolt", variant: "mini", class: "w-4 h-4 text-primary" %> <%= t(".badges.one_tap") %>
-          </div>
-          <div class="inline-flex items-center gap-2 border border-base-content/10 bg-base-100 px-4 py-2 text-sm font-medium">
-            <%= heroicon "shield-check", variant: "mini", class: "w-4 h-4 text-primary" %> <%= t(".badges.no_email") %>
-          </div>
-          <div class="inline-flex items-center gap-2 border border-base-content/10 bg-base-100 px-4 py-2 text-sm font-medium">
-            <%= heroicon "lock-closed", variant: "mini", class: "w-4 h-4 text-primary" %> <%= t(".badges.german_privacy") %>
-          </div>
-          <div class="inline-flex items-center gap-2 border border-base-content/10 bg-base-100 px-4 py-2 text-sm font-medium">
-            <%= heroicon "heart", variant: "mini", class: "w-4 h-4 text-primary" %> <%= t(".badges.free_forever") %>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:self-center">
-        <div class="relative overflow-hidden rounded-2xl border border-base-content/10 shadow-2xl">
-          <div class="relative w-full" style="padding-bottom: 56.25%;">
-            <iframe
-              class="absolute top-0 left-0 w-full h-full"
-              src="https://www.youtube.com/embed/4HlsqANZdv8?cc_load_policy=1&cc_lang_pref=<%= I18n.locale %>&hl=<%= I18n.locale %>"
-              title="<%= t(".video_title") %>"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              loading="lazy"
-              allowfullscreen>
-            </iframe>
-          </div>
-        </div>
-      </div>
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <%= render "start_button" %>
+      <%= link_to t("home.seo_cta.view_sample_report"), sample_report_path, class: "btn btn-outlined h-14 px-6 text-lg" %>
     </div>
-  </div>
-</section>
 
-<% if user_signed_in? %>
-  <%= turbo_stream_from current_user, "homepage" %>
-<% end %>
+    <p class="mt-5 max-w-xl text-base-content/70"><%= t(".used_by", people: number_with_delimiter(@users_count), attacks: number_with_delimiter(@logs_count)) %></p>
+    <% unless user_signed_in? %>
+      <p class="mt-1">
+        <%= t("auth.registrations.new.already_have_account") %>
+        <%= link_to t("auth.shared.sign_in"), new_user_session_path, class: "link inline-block py-2 font-semibold text-primary-ink" %>
+      </p>
+    <% end %>
+  </div>
+
+  <%= render "demo" %>
+</section>

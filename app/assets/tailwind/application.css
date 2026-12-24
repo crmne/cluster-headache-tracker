@@ -238,6 +238,11 @@
   outline-offset: 2px;
 }
 
+/* Square, so they don't pass for radio buttons in our round theme */
+.checkbox {
+  border-radius: 0.4rem;
+}
+
 /* The ten pain levels */
 .chip-level {
   min-height: 3.25rem;

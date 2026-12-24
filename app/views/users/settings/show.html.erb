@@ -18,7 +18,7 @@
   <% end %>
 
   <%= render "users/settings/section", id: "preferences", heading: t("users.settings.show.display") do %>
-    <%= render "users/settings/setting", label: t("users.settings.show.language"), value: current_user.locale ? language_name(current_user.locale) : t("users.settings.show.automatic") do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.language"), value: current_user.locale_in_database ? language_name(current_user.locale_in_database) : t("users.settings.show.automatic") do %>
       <%= render "users/settings/choices", name: :locale, current: current_user.locale,
             choices: { "" => t("users.settings.show.automatic") }.merge(I18n.available_locales.to_h { |locale| [ locale.to_s, language_name(locale) ] }) %>
       <p class="mt-3 text-sm text-base-content/70"><%= t("users.settings.show.automatic_language") %></p>
@@ -50,7 +50,7 @@
       <%= render "users/settings/link", label: t("users.settings.show.privacy_policy"), path: privacy_policy_path(locale: nil) %>
       <%= render "users/settings/link", label: t("users.settings.show.imprint"), path: imprint_path(locale: nil) %>
     <% end %>
-    <p class="mt-3 px-1 text-sm text-base-content/70"><%= t("home.medical_disclaimer.body") %></p>
+    <p class="mt-3 px-1 text-sm text-base-content/70"><strong><%= t("home.medical_disclaimer.title") %>.</strong> <%= t("home.medical_disclaimer.body") %></p>
   </div>
 
   <% unless hotwire_native_app? %>

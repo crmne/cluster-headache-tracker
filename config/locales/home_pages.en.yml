@@ -21,7 +21,6 @@ en:
       weather_change: weather change
   home:
     cluster_headache_app:
-      android_beta: Android Beta
       cta_headline: Use the app from the device nearest you
       eyebrow: Web, PWA, iOS, and Android
       features:
@@ -29,19 +28,16 @@ en:
           body: See attack timing, duration, intensity, triggers, and treatment notes.
           heading: Charts and reports
         one_tap:
-          body: Start with the attack timer first. Details can wait until you can think again.
+          body: "Tap how bad the pain is and the timer starts. Details can wait until you can think again."
           heading: One-tap logging
         private:
           body: Username-only accounts, no ads, no email requirement, and no selling health data.
           heading: Private by default
       heading: Cluster headache app for fast attack logging
       intro: Use Cluster Headache Tracker from the web, install it as a PWA, or use the iOS and Android beta apps. Start the timer during an attack and add details later.
-      ios_beta: iOS Beta
       reports:
         body: The sample report shows the same stats, charts, and detailed log table generated from private account data.
         heading: Reports are part of the app
-        view_sample_report: View Sample Report
-      use_web_app: Use Web App
       why:
         body: Many headache apps are built around migraine workflows. Cluster attacks often need a faster start button, sharper timing data, and reports that make repeated short attacks visible.
         heading: Why a cluster-specific app matters
@@ -51,15 +47,9 @@ en:
     cluster_headache_oxygen_documentation:
       cta_headline: Document attacks before the next oxygen conversation
       examples:
-        attack: Attack
-        duration: Duration
         first_response: Relief after oxygen, no return before morning.
         heading: Example oxygen response entries
-        intensity: Intensity
-        logged_treatment: Logged treatment
-        minutes: "%{count} min"
         oxygen_minutes: Oxygen %{count} min
-        response_note: Response note
         second_response: Relief after 18 min, shadow remained.
         sumatriptan: Sumatriptan
         third_response: Relief after medication, no oxygen available.
@@ -73,8 +63,6 @@ en:
         american_migraine_foundation: Overview of acute and preventive cluster headache treatments, including oxygen.
         mayo_clinic: Mayo Clinic describes oxygen as one fast-acting treatment used for cluster headache under medical care.
         medical_news_today: Summarizes oxygen therapy evidence, prescription requirements, and access barriers.
-      start_tracking: Start Tracking
-      view_sample_report: View Sample Report
       what_to_document:
         attack_length: How long attacks last with and without oxygen or medication
         attacks_per_period: How many attacks happen per day, week, or cluster period
@@ -128,7 +116,6 @@ en:
         no_ads: No ads and no sale of personal headache data
         no_email: No email address required for accounts
         share_links: Temporary read-only share links for reports
-      start_tracking: Start Tracking
       view_source: View Source
       why:
         body: Health tracking software asks for trust. This project keeps the code public so people can inspect how the tracker works, report bugs, suggest improvements, or self-host if they have the technical skill.

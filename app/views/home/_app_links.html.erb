@@ -1,0 +1,15 @@
+<div class="panel divide-y divide-base-content/10 overflow-hidden">
+  <% [ [ AiVisibleContent::IOS_BETA_URL, "ios", t(".ios"), t(".ios_body") ],
+       [ android_apk_url, "android", t(".android"), t(".android_body") ] ].each do |url, icon, name, body| %>
+    <%= link_to url, class: "flex min-h-18 items-center gap-4 px-5 py-3 hover:bg-base-200", target: "_blank", rel: "noopener noreferrer" do %>
+      <%= icon icon, class: "size-7 shrink-0", fill: "currentColor" %>
+      <span class="grow"><span class="block text-lg font-semibold"><%= name %></span><span class="block text-base-content/70"><%= body %></span></span>
+      <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0" %>
+    <% end %>
+  <% end %>
+  <%= link_to user_signed_in? ? headache_logs_path(locale: nil) : new_user_registration_path, class: "flex min-h-18 items-center gap-4 px-5 py-3 hover:bg-base-200" do %>
+    <%= heroicon "globe-alt", class: "size-7 shrink-0" %>
+    <span class="grow"><span class="block text-lg font-semibold"><%= t(".web") %></span><span class="block text-base-content/70"><%= t(".web_body") %></span></span>
+    <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0" %>
+  <% end %>
+</div>

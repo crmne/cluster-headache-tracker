@@ -64,8 +64,8 @@
 
     <div class="flex items-center">
       <%= link_to user_signed_in? ? headache_logs_path : root_path, class: "btn btn-ghost gap-2" do %>
-        <%= image_tag "logo_small.png", size: 32 %>
-        <span class="font-bold text-sm sm:text-base <%= 'hidden sm:inline' if content_for?(:navbar) %>">Cluster Headache Tracker</span>
+        <%= image_tag "logo_small.png", size: 32, alt: t("layout.logo_alt") %>
+        <span class="hidden font-bold sm:inline">Cluster Headache Tracker</span>
       <% end %>
 
       <% if user_signed_in? && !hotwire_native_app? && !static_page? %>
@@ -115,12 +115,9 @@
         <% end %>
       <% end %>
     <% else %>
-      <div class="flex items-center gap-3">
-        <%= link_to t("layout.navbar.login"), new_user_session_path, class: "hidden sm:inline-flex" %>
-        <%= link_to new_user_registration_path, class: "btn btn-primary" do %>
-          <span class="sm:hidden"><%= t("layout.navbar.start_free") %></span>
-          <span class="hidden sm:inline"><%= t("layout.navbar.start_free_tracking") %></span>
-        <% end %>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <%= link_to t("auth.shared.sign_in"), new_user_session_path, class: "btn btn-ghost" %>
+        <%= link_to t("layout.navbar.start_free"), new_user_registration_path, class: "btn btn-primary" %>
       </div>
     <% end %>
   </div>

@@ -1,0 +1,4 @@
+<%# locals: (label: nil) %>
+<%= link_to user_signed_in? ? headache_logs_path(locale: nil) : new_user_registration_path, class: "btn btn-primary h-14 px-7 text-lg" do %>
+  <%= user_signed_in? ? t("home.seo_cta.go_to_logs") : (label || t("home.seo_cta.start_tracking")) %>
+<% end %>

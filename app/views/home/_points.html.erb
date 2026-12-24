@@ -1,0 +1,9 @@
+<%# locals: (points:) %>
+<ul class="panel divide-y divide-base-content/10 overflow-hidden text-lg">
+  <% points.each do |point| %>
+    <li class="flex items-start gap-3 px-5 py-3">
+      <%= heroicon "check", variant: "mini", class: "mt-1 size-5 shrink-0 text-success-ink" %>
+      <span><%= point %></span>
+    </li>
+  <% end %>
+</ul>

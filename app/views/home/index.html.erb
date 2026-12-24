@@ -1,12 +1,14 @@
-<div class="overflow-x-hidden">
+<div class="mx-auto flex max-w-6xl flex-col gap-16 px-4 pb-16 pt-8 sm:gap-24 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8">
   <%= render "hero" %>
-  <%= render "features" %>
-  <%= render "seo_resources" %>
+  <%= render "timing" %>
+  <%= render "reports" %>
+  <%= render "privacy" %>
   <%= render "testimonials" %>
-  <%= render "providers" %>
-  <%= render "devices" %>
   <%= render "founder" %>
-  <%= render "open_source" %>
-  <%= render "faq" %>
+  <%= render "apps" %>
+  <%= render "questions" %>
+  <%= render "guides" %>
   <%= render "cta" %>
 </div>
+
+<%= turbo_stream_from current_user, "homepage" if user_signed_in? %>

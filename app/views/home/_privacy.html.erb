@@ -1,0 +1,13 @@
+<section class="panel p-6 sm:p-10" aria-labelledby="privacy_heading">
+  <h2 id="privacy_heading" class="text-3xl font-bold text-balance sm:text-4xl"><%= t(".title") %></h2>
+  <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <% { "user" => :no_name, "lock-closed" => :encrypted, "no-symbol" => :no_ads, "arrow-down-tray" => :yours }.each do |icon, promise| %>
+      <li>
+        <%= heroicon icon, class: "size-7 text-primary-ink" %>
+        <h3 class="mt-2 text-lg font-bold"><%= t(".#{promise}.title") %></h3>
+        <p class="mt-1 text-base-content/70"><%= t(".#{promise}.body") %></p>
+      </li>
+    <% end %>
+  </ul>
+  <p class="mt-6"><%= link_to t("layout.footer.privacy_policy"), privacy_policy_path, class: "link font-semibold text-primary-ink" %></p>
+</section>

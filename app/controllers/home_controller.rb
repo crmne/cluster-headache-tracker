@@ -7,6 +7,8 @@ class HomeController < ApplicationController
     @users_count = User.count
     @logs_count = HeadacheLog.count
     @github_stars = fetch_github_stars
+    @sample_headache_logs = HeadacheLog.sample_logs
+    @sample_charts = @sample_headache_logs.charts
   end
 
   def privacy_policy

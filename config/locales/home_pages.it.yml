@@ -21,7 +21,6 @@ it:
       weather_change: cambio di tempo
   home:
     cluster_headache_app:
-      android_beta: Beta Android
       cta_headline: Usa l'app dal dispositivo che hai più a portata di mano
       eyebrow: Web, PWA, iOS e Android
       features:
@@ -29,19 +28,16 @@ it:
           body: Visualizza orari, durata, intensità, fattori scatenanti e note sulle terapie dei tuoi attacchi.
           heading: Grafici e report
         one_tap:
-          body: Prima avvia il timer dell'attacco. I dettagli possono aspettare finché non riesci di nuovo a pensare.
+          body: "Tocca quanto fa male e il tempo parte. I dettagli possono aspettare finché non torni a pensare con lucidità."
           heading: Registrazione con un tocco
         private:
           body: Account con solo nome utente, niente pubblicità, nessuna email richiesta e nessuna vendita di dati sanitari.
           heading: Privato per impostazione predefinita
       heading: L'app per la cefalea a grappolo che registra gli attacchi in un attimo
       intro: Usa Cluster Headache Tracker dal browser, installalo come PWA oppure usa le app beta per iOS e Android. Avvia il timer durante l'attacco e aggiungi i dettagli più tardi.
-      ios_beta: Beta iOS
       reports:
         body: Il report di esempio mostra le stesse statistiche, gli stessi grafici e la stessa tabella dettagliata generati dai dati di un account privato.
         heading: I report fanno parte dell'app
-        view_sample_report: Vedi il report di esempio
-      use_web_app: Usa la web app
       why:
         body: Molte app per il mal di testa sono pensate per l'emicrania. Gli attacchi di cefalea a grappolo richiedono un pulsante di avvio più rapido, orari più precisi e report che rendano visibili gli attacchi brevi e ripetuti.
         heading: Perché serve un'app dedicata alla cefalea a grappolo
@@ -51,15 +47,9 @@ it:
     cluster_headache_oxygen_documentation:
       cta_headline: Documenta gli attacchi prima del prossimo colloquio sull'ossigeno
       examples:
-        attack: Attacco
-        duration: Durata
         first_response: Sollievo con l'ossigeno, nessuna ripresa fino al mattino.
         heading: Esempi di registrazioni sulla risposta all'ossigeno
-        intensity: Intensità
-        logged_treatment: Terapia registrata
-        minutes: "%{count} min"
         oxygen_minutes: Ossigeno %{count} min
-        response_note: Nota sulla risposta
         second_response: Sollievo dopo 18 min, è rimasta un'ombra.
         sumatriptan: Sumatriptan
         third_response: Sollievo dopo il farmaco, ossigeno non disponibile.
@@ -73,8 +63,6 @@ it:
         american_migraine_foundation: Panoramica delle terapie sintomatiche e di profilassi della cefalea a grappolo, ossigeno compreso.
         mayo_clinic: La Mayo Clinic descrive l'ossigeno come una delle terapie ad azione rapida per la cefalea a grappolo, sotto controllo medico.
         medical_news_today: Riassume le evidenze sull'ossigenoterapia, i requisiti di prescrizione e le difficoltà di accesso.
-      start_tracking: Inizia a registrare
-      view_sample_report: Vedi il report di esempio
       what_to_document:
         attack_length: Quanto durano gli attacchi con e senza ossigeno o farmaci
         attacks_per_period: Quanti attacchi si verificano al giorno, alla settimana o per periodo attivo
@@ -128,7 +116,6 @@ it:
         no_ads: Niente pubblicità e nessuna vendita dei dati personali sul mal di testa
         no_email: Nessun indirizzo email richiesto per l'account
         share_links: Link temporanei in sola lettura per condividere i report
-      start_tracking: Inizia a registrare
       view_source: Vedi il codice
       why:
         body: Un software per i dati sanitari chiede fiducia. Per questo il codice è pubblico, così chiunque può verificare come funziona il tracker, segnalare bug, proporre miglioramenti o installarlo sul proprio server, se ha le competenze tecniche.

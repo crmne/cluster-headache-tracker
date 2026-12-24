@@ -1,5 +1,5 @@
 <% content_for :title, "Imprint / Impressum" %>
-<article class="prose">
+<article class="prose prose-lg mx-auto max-w-3xl py-6 sm:py-10">
   <h1><%= t(".heading") %></h1>
 
   <% if I18n.locale != I18n.default_locale %>
@@ -34,5 +34,5 @@
   <p><%= t(".responsibility.body") %></p>
 
   <h2><%= t(".privacy.heading") %></h2>
-  <p><%= t(".privacy.body_html", privacy_policy: link_to(t(".privacy.link"), privacy_policy_path, class: "text-indigo-600 hover:text-indigo-800")) %></p>
+  <p><%= t(".privacy.body_html", privacy_policy: link_to(t(".privacy.link"), privacy_policy_path, class: "link")) %></p>
 </article>

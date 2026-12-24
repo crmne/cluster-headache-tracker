@@ -1,0 +1,12 @@
+<section class="mx-auto w-full max-w-3xl" aria-labelledby="questions_heading">
+  <h2 id="questions_heading" class="text-3xl font-bold sm:text-4xl"><%= t("home.faq_section.title") %></h2>
+  <div class="panel mt-6 divide-y divide-base-content/10 overflow-hidden">
+    <% %i[ during_attack privacy free oxygen ].each do |topic| %>
+      <%= render "question", question: t("home.faq_section.#{topic}.question"), answer: t("home.faq_section.#{topic}.answer") %>
+    <% end %>
+    <%= link_to faq_path, class: "flex min-h-14 items-center gap-3 px-5 py-3 text-lg font-semibold text-primary-ink hover:bg-base-200" do %>
+      <span class="grow"><%= t("home.faq_section.see_all") %></span>
+      <%= heroicon "chevron-right", variant: "mini", class: "size-5" %>
+    <% end %>
+  </div>
+</section>

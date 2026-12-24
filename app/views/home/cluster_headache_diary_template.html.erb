@@ -1,64 +1,35 @@
 <% content_for :title, "Cluster Headache Diary Template" %>
 <% content_for :meta_description, "Printable cluster headache diary template for attack time, duration, intensity, medication, oxygen response, triggers, and notes." %>
 
-<section class="py-16 bg-base-200 sm:py-20 print:hidden">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8 text-center">
-    <p class="font-semibold text-primary mb-3"><%= t(".eyebrow") %></p>
-    <h1 class="text-4xl font-bold sm:text-5xl"><%= t(".heading") %></h1>
-    <p class="mt-6 text-lg text-base-content/70">
-      <%= t(".intro") %>
-    </p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8 print:hidden">
-      <button type="button" class="btn btn-primary btn-lg" onclick="window.print()">
-        <%= heroicon "printer", variant: "mini", class: "w-5 h-5" %>
-        <%= t(".print_template") %>
-      </button>
-      <%= link_to user_signed_in? ? headache_logs_path : new_user_registration_path, class: "btn btn-outline btn-lg" do %>
-        <%= heroicon "arrow-right", variant: "mini", class: "w-5 h-5" %>
-        <%= t(".start_tracking") %>
-      <% end %>
-    </div>
+<article class="mx-auto flex max-w-3xl flex-col gap-10 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-14 print:max-w-none print:p-0">
+  <%= render "page_heading", eyebrow: t(".eyebrow"), heading: t(".heading"), intro: t(".intro") %>
+
+  <div class="-mt-3 flex flex-wrap gap-3 print:hidden">
+    <button type="button" class="btn btn-primary h-14 px-7 text-lg" onclick="window.print()">
+      <%= heroicon "printer", variant: "mini", class: "size-5" %>
+      <%= t(".print_template") %>
+    </button>
   </div>
-</section>
 
-<section class="py-12 bg-base-100 print:py-0 print:bg-white">
-  <div class="px-4 mx-auto max-w-6xl sm:px-6 lg:px-8">
-    <div class="hidden print:block print:mb-8">
-      <h2 class="text-2xl font-bold text-black"><%= t(".print_heading") %></h2>
-      <p class="mt-2 text-sm text-black">
-        <%= t(".print_fields") %>
-      </p>
+  <section aria-labelledby="sheet_heading">
+    <div class="hidden print:mb-8 print:block">
+      <p class="text-2xl font-bold text-black"><%= t(".print_heading") %></p>
+      <p class="mt-2 text-sm text-black"><%= t(".print_fields") %></p>
     </div>
-
-    <div class="mb-6 print:hidden">
-      <h2 class="text-2xl font-bold mb-2"><%= t(".sheet.heading") %></h2>
-      <p class="text-base-content/70">
-        <%= t(".sheet.body") %>
-      </p>
+    <div class="mb-4 print:hidden">
+      <h2 id="sheet_heading" class="text-2xl font-bold sm:text-3xl"><%= t(".sheet.heading") %></h2>
+      <p class="mt-3 text-lg"><%= t(".sheet.body") %></p>
     </div>
-
     <%= render "diary_template_table" %>
-  </div>
-</section>
+  </section>
 
-<section class="py-16 bg-base-200 print:hidden">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8">
-    <div class="prose prose-lg mx-auto">
-      <h2><%= t(".app_vs_paper.heading") %></h2>
-      <p>
-        <%= t(".app_vs_paper.body") %>
-      </p>
-    </div>
-  </div>
-</section>
+  <section class="text-lg print:hidden" aria-labelledby="app_vs_paper_heading">
+    <h2 id="app_vs_paper_heading" class="text-2xl font-bold sm:text-3xl"><%= t(".app_vs_paper.heading") %></h2>
+    <p class="mt-3"><%= t(".app_vs_paper.body") %></p>
+  </section>
 
-<section class="py-12 bg-base-100 print:hidden">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8">
-    <%= render "medical_disclaimer" %>
-  </div>
-</section>
+  <%= render "medical_disclaimer" %>
 
-<div class="print:hidden">
   <%= render "references", references: [
     {
       name: "Harvard Health - Keeping a headache diary",
@@ -71,6 +42,6 @@
       description: t(".references.tracking_diaries")
     }
   ] %>
-</div>
 
-<%= render "seo_cta", headline: t(".cta_headline") %>
+  <%= render "seo_cta", headline: t(".cta_headline") %>
+</article>

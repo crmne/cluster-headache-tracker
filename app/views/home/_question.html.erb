@@ -1,0 +1,8 @@
+<%# locals: (question:, answer:) %>
+<details class="group">
+  <summary class="flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 py-3 text-lg font-semibold hover:bg-base-200 [&::-webkit-details-marker]:hidden">
+    <span class="grow"><%= question %></span>
+    <%= heroicon "chevron-down", variant: "mini", class: "size-5 shrink-0 transition-transform group-open:rotate-180" %>
+  </summary>
+  <p class="px-5 pb-4 text-lg text-base-content/80"><%= answer %></p>
+</details>

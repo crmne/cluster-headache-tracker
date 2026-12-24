@@ -1,0 +1,5 @@
+<%# locals: (path:, title:, body:) %>
+<%= link_to path, class: "panel flex items-center gap-4 p-5 hover:bg-base-300" do %>
+  <span class="grow"><span class="block text-lg font-bold"><%= title %></span><span class="mt-1 block text-base-content/70"><%= body %></span></span>
+  <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0" %>
+<% end %>
