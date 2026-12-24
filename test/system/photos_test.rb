@@ -18,7 +18,7 @@ class PhotosTest < ApplicationSystemTestCase
     wait_until { @user.headache_logs.count == 3 }
 
     visit headache_logs_url
-    find("#headache_logs li a", match: :first).click
+    find("#headache_logs a[href='#{headache_log_path(@user.headache_logs.order(:id).last)}']").click
     assert_selector "img[alt^='Photo 1 from the attack']"
     assert_photos_loaded
 
