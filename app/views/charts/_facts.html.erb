@@ -1,5 +1,5 @@
 <%# locals: (charts:, shadows: []) %>
-<dl id="chart_facts" class="panel grid grid-cols-2 gap-x-4 gap-y-3 p-4 md:grid-cols-4 print:grid-cols-4">
+<dl id="chart_facts" class="panel grid grid-cols-2 gap-x-4 gap-y-3 p-4 md:auto-cols-fr md:grid-flow-col md:grid-cols-none print:auto-cols-fr print:grid-flow-col print:grid-cols-none">
   <% {
     attacks: charts.attacks,
     attack_days: t(".days_of", count: charts.attack_days, days: charts.days),
