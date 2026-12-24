@@ -82,7 +82,7 @@ en:
       share: "Share"
       share_text: "My cluster headache attacks and charts"
       share_title: "My attacks"
-      stops_in: "Stops in %{time}"
+      stops_on: "Stops working on %{date}"
       title: "Share with your doctor"
       to: "To"
       turn_off: "Turn off"

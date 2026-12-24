@@ -1,59 +1,60 @@
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
+<% content_for :narrow, "true" %>
 <% content_for :hotwire_button do %>
   <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "btn",
         data: { controller: "bridge--button", bridge_title: t(".sign_out"), bridge_native_action: "sign-out" } %>
 <% end %>
 
-<div class="mx-auto flex max-w-2xl flex-col gap-6">
-  <%= render "users/settings/section", id: "you", heading: t(".you") do %>
-    <%= render "users/settings/setting", label: t(".username"), value: current_user.username_in_database, open: controller_name == "usernames" do %>
+<div class="flex flex-col gap-6">
+  <%= render "users/settings/section", id: "you", heading: t("users.settings.show.you") do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.username"), value: current_user.username_in_database, open: controller_name == "usernames" do %>
       <%= render "users/settings/username" %>
     <% end %>
-    <%= render "users/settings/setting", label: t(".password"), open: controller_name == "passwords" do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.password"), open: controller_name == "passwords" do %>
       <%= render "users/settings/password" %>
     <% end %>
-    <%= render "users/settings/link", label: t(".recovery_code"), path: recovery_code_path, value: current_user.recovery_code? ? t(".recovery_code_created") : t(".create_one") %>
+    <%= render "users/settings/link", label: t("users.settings.show.recovery_code"), path: recovery_code_path, value: current_user.recovery_code? ? t("users.settings.show.recovery_code_created") : t("users.settings.show.create_one") %>
   <% end %>
 
-  <%= render "users/settings/section", id: "preferences", heading: t(".display") do %>
-    <%= render "users/settings/setting", label: t(".language"), value: current_user.locale ? language_name(current_user.locale) : t(".automatic") do %>
+  <%= render "users/settings/section", id: "preferences", heading: t("users.settings.show.display") do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.language"), value: current_user.locale ? language_name(current_user.locale) : t("users.settings.show.automatic") do %>
       <%= render "users/settings/choices", name: :locale, current: current_user.locale,
-            choices: { "" => t(".automatic") }.merge(I18n.available_locales.to_h { |locale| [ locale.to_s, language_name(locale) ] }) %>
-      <p class="mt-3 text-sm text-base-content/70"><%= t(".automatic_language") %></p>
+            choices: { "" => t("users.settings.show.automatic") }.merge(I18n.available_locales.to_h { |locale| [ locale.to_s, language_name(locale) ] }) %>
+      <p class="mt-3 text-sm text-base-content/70"><%= t("users.settings.show.automatic_language") %></p>
     <% end %>
-    <%= render "users/settings/setting", label: t(".time"), value: { "12h" => t(".twelve_hour"), "24h" => t(".twenty_four_hour") }.fetch(current_user.time_format, t(".automatic")) do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.time"), value: { "12h" => t("users.settings.show.twelve_hour"), "24h" => t("users.settings.show.twenty_four_hour") }.fetch(current_user.time_format, t("users.settings.show.automatic")) do %>
       <%= render "users/settings/choices", name: :time_format, current: current_user.time_format,
-            choices: { "" => t(".automatic"), "12h" => t(".twelve_hour"), "24h" => t(".twenty_four_hour") } %>
-      <p class="mt-3 text-sm text-base-content/70"><%= t(".automatic_time") %></p>
+            choices: { "" => t("users.settings.show.automatic"), "12h" => t("users.settings.show.twelve_hour"), "24h" => t("users.settings.show.twenty_four_hour") } %>
+      <p class="mt-3 text-sm text-base-content/70"><%= t("users.settings.show.automatic_time") %></p>
     <% end %>
   <% end %>
 
   <% unless native_app_with_tabs? %>
-    <%= render "users/settings/section", id: "your_data", heading: t(".your_data") do %>
-      <%= render "users/settings/setting", label: t(".import"), value: "Migraine Buddy, CSV" do %>
+    <%= render "users/settings/section", id: "your_data", heading: t("users.settings.show.your_data") do %>
+      <%= render "users/settings/setting", label: t("users.settings.show.import"), value: "Migraine Buddy, CSV" do %>
         <%= render "users/settings/import" %>
       <% end %>
-      <%= render "users/settings/link", label: t(".export_attacks"), path: headache_log_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
-      <%= render "users/settings/link", label: t(".export_doses"), path: medication_dose_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <%= render "users/settings/link", label: t("users.settings.show.export_attacks"), path: headache_log_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <%= render "users/settings/link", label: t("users.settings.show.export_doses"), path: medication_dose_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
     <% end %>
   <% end %>
 
   <div id="about">
-    <%= render "users/settings/section", id: "about_links", heading: t(".about") do %>
-      <%= render "users/settings/link", label: t(".help"), path: faq_path(locale: nil) %>
+    <%= render "users/settings/section", id: "about_links", heading: t("users.settings.show.about") do %>
+      <%= render "users/settings/link", label: t("users.settings.show.help"), path: faq_path(locale: nil) %>
       <% unless native_app_with_tabs? %>
         <%= render "users/settings/link", label: t("layout.navbar.feedback"), path: feedback_path %>
       <% end %>
-      <%= render "users/settings/link", label: t(".contact"), path: "mailto:#{AiVisibleContent::CONTACT_EMAIL}" %>
-      <%= render "users/settings/link", label: t(".privacy_policy"), path: privacy_policy_path(locale: nil) %>
-      <%= render "users/settings/link", label: t(".imprint"), path: imprint_path(locale: nil) %>
+      <%= render "users/settings/link", label: t("users.settings.show.contact"), path: "mailto:#{AiVisibleContent::CONTACT_EMAIL}" %>
+      <%= render "users/settings/link", label: t("users.settings.show.privacy_policy"), path: privacy_policy_path(locale: nil) %>
+      <%= render "users/settings/link", label: t("users.settings.show.imprint"), path: imprint_path(locale: nil) %>
     <% end %>
     <p class="mt-3 px-1 text-sm text-base-content/70"><%= t("home.medical_disclaimer.body") %></p>
   </div>
 
   <% unless hotwire_native_app? %>
-    <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outlined h-14 w-full text-lg" %>
+    <%= button_to t("users.settings.show.sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outlined h-14 w-full text-lg" %>
   <% end %>
   <%= render "users/settings/delete_account" %>
 </div>

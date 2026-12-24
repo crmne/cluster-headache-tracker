@@ -68,7 +68,7 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
   test "sign up page follows the browser language" do
     get new_user_registration_url, headers: { "Accept-Language" => "es-ES,es;q=0.9,en;q=0.8" }
 
-    assert_select "h2", "Empieza gratis"
+    assert_select "h1", "Crea tu cuenta"
   end
 
   test "sign up page says the app is no substitute for medical advice and links the privacy policy" do

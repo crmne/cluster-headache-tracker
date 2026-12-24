@@ -1,5 +1,6 @@
 <% content_for :title, @medication.name %>
 <% content_for :navbar, @medication.name %>
+<% content_for :narrow, "true" %>
 <% content_for :web_button do %>
   <%= link_to edit_medication_path(@medication), class: "btn" do %>
     <%= heroicon "pencil-square", variant: "mini", class: "w-4 h-4" %>
@@ -13,11 +14,9 @@
   <% end %>
 <% end %>
 
-<% unless hotwire_native_app? %>
-  <%= render "shared/back", back_path: medications_path %>
-<% end %>
+<%= render "shared/back", back_path: medications_path %>
 
-<div class="mx-auto flex max-w-2xl flex-col gap-4">
+<div class="flex flex-col gap-4">
   <section class="panel p-4" aria-label="<%= t("medications.form.default_dose") %>">
     <div class="flex items-center gap-3">
       <%= medication_dot @medication %>

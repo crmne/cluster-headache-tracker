@@ -1,6 +1,6 @@
 <%# locals: (medication_dose:, medications:) %>
 <% adding = medication_dose.medication_id.nil? && (medications.none? || medication_dose.medication_name.present?) %>
-<%= form_with model: medication_dose, class: "mx-auto flex max-w-2xl flex-col gap-4", id: "medication_dose_form", data: { controller: "dose" } do |form| %>
+<%= form_with model: medication_dose, class: "flex flex-col gap-4", id: "medication_dose_form", data: { controller: "dose" } do |form| %>
   <%= render "shared/errors", record: medication_dose %>
 
   <fieldset class="panel p-4">

@@ -4,7 +4,7 @@ class LanguageChromeTest < ActionDispatch::IntegrationTest
   test "sign in page follows the browser language" do
     get new_user_session_url, headers: { "Accept-Language" => "de-DE,de;q=0.9" }
 
-    assert_select "h2", "Willkommen zurück"
+    assert_select "h1", "Willkommen zurück"
     assert_select "input[type=submit][value=?]", "Anmelden"
   end
 

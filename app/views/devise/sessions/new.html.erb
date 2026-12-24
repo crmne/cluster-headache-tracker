@@ -1,54 +1,27 @@
 <% content_for :title, t("auth.sessions.new.title") %>
 
-<div class="flex items-center justify-center min-h-[70vh]">
-  <div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 w-full max-w-md mx-4">
-    <div class="card-body">
-      <div class="text-center mb-6">
-        <h2 class="text-2xl font-bold"><%= t("auth.sessions.new.heading") %></h2>
-        <p class="text-base-content/60"><%= t("auth.sessions.new.subtitle") %></p>
-      </div>
+<div class="mx-auto w-full max-w-md py-4 sm:py-12">
+  <%= render "shared/account_heading", heading: t("auth.sessions.new.heading") %>
 
-      <%= form_for(resource, as: resource_name, url: session_path(resource_name), data: { turbo: false }) do |f| %>
-        <div class="space-y-4">
-          <div class="form-control">
-            <%= f.label :username, class: "label" do %>
-              <span class="label-text font-semibold flex items-center gap-2">
-                <%= heroicon "user", variant: "mini", class: "w-4 h-4" %>
-                <%= t("auth.shared.username") %>
-              </span>
-            <% end %>
-            <%= f.text_field :username, class: "input input-bordered w-full", required: true %>
-          </div>
-
-          <div class="form-control">
-            <%= f.label :password, class: "label" do %>
-              <span class="label-text font-semibold flex items-center gap-2">
-                <%= heroicon "key", variant: "mini", class: "w-4 h-4" %>
-                <%= t("auth.shared.password") %>
-              </span>
-            <% end %>
-            <%= f.password_field :password, class: "input input-bordered w-full", required: true %>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <% if devise_mapping.rememberable? %>
-              <label class="label cursor-pointer gap-2">
-                <%= f.check_box :remember_me, class: "checkbox checkbox-primary", checked: true %>
-                <span class="label-text"><%= t("auth.sessions.new.remember_me") %></span>
-              </label>
-            <% end %>
-          </div>
-
-          <%= f.submit t("auth.shared.sign_in"), class: "btn btn-primary w-full mt-4" %>
-          <p class="text-center"><%= link_to t("users.password_recoveries.new.title"), new_password_recovery_path, class: "link" %></p>
-        </div>
-      <% end %>
-
-      <div class="divider my-4"><%= t("auth.sessions.new.no_account") %></div>
-
-      <div class="text-center">
-        <%= link_to t("auth.shared.create_account"), new_registration_path(resource_name), class: "btn btn-outline btn-wide" %>
-      </div>
+  <%= form_for resource, as: resource_name, url: session_path(resource_name), html: { class: "panel flex flex-col gap-4 p-5" }, data: { turbo: false } do |form| %>
+    <div>
+      <%= form.label :username, t("auth.shared.username"), class: "mb-1 block font-semibold" %>
+      <%= form.text_field :username, class: "input h-12 w-full text-base", required: true, autocomplete: "username", autocapitalize: "none", spellcheck: false %>
     </div>
-  </div>
+    <div>
+      <%= form.label :password, t("auth.shared.password"), class: "mb-1 block font-semibold" %>
+      <%= form.password_field :password, class: "input h-12 w-full text-base", required: true, autocomplete: "current-password" %>
+    </div>
+    <label class="flex min-h-11 cursor-pointer items-center gap-3">
+      <%= form.check_box :remember_me, class: "checkbox checkbox-primary", checked: true %>
+      <%= t("auth.sessions.new.remember_me") %>
+    </label>
+    <%= form.submit t("auth.shared.sign_in"), class: "btn btn-primary h-14 text-lg" %>
+    <p class="text-center"><%= link_to t("users.password_recoveries.new.title"), new_password_recovery_path, class: "link inline-block py-2 font-semibold text-primary-ink" %></p>
+  <% end %>
+
+  <p class="mt-5 text-center text-lg">
+    <%= t("auth.sessions.new.no_account") %>
+    <%= link_to t("auth.shared.create_account"), new_registration_path(resource_name), class: "link font-semibold text-primary-ink" %>
+  </p>
 </div>

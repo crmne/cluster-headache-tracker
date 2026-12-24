@@ -43,7 +43,7 @@ class Users::PasswordRecoveriesControllerTest < ActionDispatch::IntegrationTest
   test "the page is translated" do
     get new_password_recovery_url(locale: "es")
 
-    assert_select "h2", "¿Has olvidado tu contraseña?"
+    assert_select "h1", "¿Has olvidado tu contraseña?"
   end
 
   private

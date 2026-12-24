@@ -156,6 +156,7 @@
   .pain-strong { --pain-tint: #fad5ba; --pain-ink: #862c04; }
   .pain-severe { --pain-tint: #f9c9c9; --pain-ink: #8c1212; }
 
+  .text-primary-ink { color: #4338ca; }
   .text-success-ink { color: #0b6b4a; }
   .text-warning-ink { color: #6b3e00; }
   .text-error-ink { color: #b42318; }
@@ -172,6 +173,7 @@
     .pain-strong { --pain-tint: #47230f; --pain-ink: #fdb48a; }
     .pain-severe { --pain-tint: #4a1720; --pain-ink: #fda4a4; }
 
+    .text-primary-ink { color: #a5b4fc; }
     .text-success-ink { color: #7fe3bc; }
     .text-warning-ink { color: #fbcb74; }
     .text-error-ink { color: #fda4a4; }

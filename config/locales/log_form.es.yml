@@ -82,7 +82,7 @@ es:
       share: "Compartir"
       share_text: "Mis ataques de cefalea en racimos y gráficos"
       share_title: "Mis ataques"
-      stops_in: "Caduca en %{time}"
+      stops_on: "Deja de funcionar el %{date}"
       title: "Compartir con tu médico"
       to: "Hasta"
       turn_off: "Desactivar"

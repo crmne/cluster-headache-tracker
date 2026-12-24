@@ -82,7 +82,7 @@ it:
       share: "Condividi"
       share_text: "I miei attacchi di cefalea a grappolo e i grafici"
       share_title: "I miei attacchi"
-      stops_in: "Scade tra %{time}"
+      stops_on: "Smette di funzionare il %{date}"
       title: "Condividi con il medico"
       to: "Al"
       turn_off: "Disattiva"

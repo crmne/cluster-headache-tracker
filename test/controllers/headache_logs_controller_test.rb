@@ -72,7 +72,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
   test "edit keeps the end time of a finished headache" do
     get edit_headache_log_url(@headache_log)
 
-    assert_select "input[name='headache_log[end_time]'][value=?]", @headache_log.end_time.strftime("%Y-%m-%dT%H:%M:%S")
+    assert_select "input[name='headache_log[end_time]'][value=?]", @headache_log.end_time.strftime("%Y-%m-%dT%H:%M")
   end
 
   test "should show ongoing headaches alert" do
@@ -316,10 +316,9 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
 
     get new_headache_log_url
     assert_response :success
-    assert_select "h3", /Beginn/
-    assert_select "h3", /Schmerzintensität/
-    assert_select "h3", /Medikation/
-    assert_select "input[type=submit][value='Eintrag erstellen']"
+    assert_select "label", "Beginn"
+    assert_select "legend", "Stärkster Schmerz"
+    assert_select "input[type=submit][value='Attacke speichern']"
   end
 
   test "times honor a 12-hour preference regardless of language" do
@@ -348,7 +347,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".alert-error li", /Ora di inizio/
 
     post headache_logs_url, params: { headache_log: { start_time: "2026-03-14T19:05", intensity: 5 } }
-    assert_equal "Registrazione salvata.", flash[:notice]
+    assert_equal "Attacco salvato.", flash[:notice]
   end
 
   test "import notice pluralizes the count" do
@@ -363,7 +362,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     get new_headache_log_url
 
     assert_response :success
-    options = css_select("button.medication-option").map { |button| button.text.squish }
+    options = css_select("button[data-action='medication-picker#add']").map { |button| button.text.squish }
     assert_equal "Zolmitriptan", options.first
     assert options.index("Oxygen") < options.index("Lithium")
     assert_select "template#dose_template_medication_#{medications(:oxygen).id} input[name=?][value=?]",
@@ -375,7 +374,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
 
     get new_headache_log_url
 
-    assert_equal %w[ Oxygen Sumatriptan Zolmitriptan ], css_select("button.medication-option").map { |button| button.text.squish }
+    assert_equal %w[ Oxygen Sumatriptan Zolmitriptan ], css_select("button[data-action='medication-picker#add']").map { |button| button.text.squish }
   end
 
   test "creates a log with doses picked in the form, including a new medication" do
@@ -417,7 +416,7 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#dose_review_headache_log_#{@headache_log.id}" do
       assert_select "button", text: /Helped/
       assert_select "button", text: /No effect/
-      assert_select "button", text: /Made worse/
+      assert_select "button", text: /Made it worse/
     end
   end
 

@@ -1,5 +1,6 @@
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
+<% content_for :narrow, "true" %>
 
 <%= render "shared/back", back_path: medications_path %>
 <%= render "form", medication_dose: @medication_dose, medications: @medications %>

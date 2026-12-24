@@ -1,5 +1,6 @@
 <% content_for :title, t(".title") %>
 <% content_for :navbar, l(@headache_log.start_time.to_date, format: :attack_day) %>
+<% content_for :narrow, "true" %>
 
 <%= render 'shared/back', back_path: headache_logs_path %>
 
@@ -18,7 +19,7 @@
   </div>
 <% end %>
 
-<%= tag.article id: dom_id(@headache_log), class: "mx-auto flex max-w-2xl flex-col gap-4" do %>
+<%= tag.article id: dom_id(@headache_log), class: "flex flex-col gap-4" do %>
   <header class="flex items-center gap-4">
     <%= pain_badge @headache_log.intensity, size: "size-16 text-3xl" %>
     <div>

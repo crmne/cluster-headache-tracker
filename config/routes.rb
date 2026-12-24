@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     }
   end
 
+  get "users/edit", to: redirect("/settings")
   devise_for :users, controllers: {
     sessions: "users/sessions",
     registrations: "users/registrations"

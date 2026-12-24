@@ -82,7 +82,7 @@ de:
       share: "Teilen"
       share_text: "Meine Clusterkopfschmerz-Attacken und Diagramme"
       share_title: "Meine Attacken"
-      stops_in: "Endet in %{time}"
+      stops_on: "Funktioniert bis %{date}"
       title: "Mit Ärztin oder Arzt teilen"
       to: "Bis"
       turn_off: "Abschalten"

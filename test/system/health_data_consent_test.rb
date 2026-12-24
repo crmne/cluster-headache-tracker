@@ -5,14 +5,13 @@ class HealthDataConsentTest < ApplicationSystemTestCase
     visit new_user_registration_url
     fill_in "Username", with: "newpatient"
     fill_in "user[password]", with: "password123"
-    fill_in "user[password_confirmation]", with: "password123"
-    click_button "Start Free Tracking"
+    click_button "Create account"
 
     # The browser won't submit the form while the required box is unticked
     assert_current_path new_user_registration_path
 
     check "health_data_consent"
-    click_button "Start Free Tracking"
+    click_button "Create account"
 
     assert_current_path recovery_code_path
     assert User.find_by(username: "newpatient").consented?

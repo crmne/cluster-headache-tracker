@@ -13,7 +13,7 @@ class Users::HealthDataConsentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to health_data_consent_path
     follow_redirect!
-    assert_select "h2", "Before you continue"
+    assert_select "h1", "Before you continue"
     assert_select "input[type=checkbox][name=health_data_consent][required]:not([checked])"
     assert_select "label[for=health_data_consent] a[href='#{privacy_policy_path}']", "Privacy Policy"
   end
@@ -94,7 +94,7 @@ class Users::HealthDataConsentsControllerTest < ActionDispatch::IntegrationTest
 
     get health_data_consent_url
 
-    assert_select "h2", "Prima di continuare"
+    assert_select "h1", "Prima di continuare"
     assert_select "label[for=health_data_consent]", /Acconsento al trattamento/
   end
 

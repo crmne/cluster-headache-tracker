@@ -1,5 +1,5 @@
 <%# locals: (headache_log:) %>
-<%= form_with model: headache_log, class: "mx-auto flex max-w-2xl flex-col gap-4", id: "headache_log", data: ({
+<%= form_with model: headache_log, class: "flex flex-col gap-4", id: "headache_log", data: ({
       controller: "bridge--form",
       action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd"
     } if native_form_controls?) do |form| %>
@@ -66,7 +66,7 @@
 <% end %>
 
 <% if headache_log.persisted? %>
-  <%= button_to headache_log_path(headache_log), method: :delete, form_class: "mx-auto mt-4 max-w-2xl",
+  <%= button_to headache_log_path(headache_log), method: :delete, form_class: "mt-4",
         class: "btn btn-outline btn-error h-14 w-full text-lg", data: { turbo_confirm: t("headache_logs.delete_confirmation") } do %>
     <%= heroicon "trash", class: "size-5" %>
     <%= t(".delete") %>

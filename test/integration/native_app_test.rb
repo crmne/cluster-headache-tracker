@@ -25,7 +25,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     patch headache_log_url(@headache_log), params: { headache_log: { intensity: 4 } }, headers: native_headers(components: %w[ button ])
     follow_redirect! headers: native_headers(components: %w[ button ])
 
-    assert_select ".alert-success", text: /successfully updated/
+    assert_select ".alert-success", text: "Attack saved."
     assert_select "[data-controller='bridge--toast']", count: 0
     assert_select "[data-controller='bridge--haptic']", count: 0
   end
@@ -34,7 +34,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     patch headache_log_url(@headache_log), params: { headache_log: { intensity: 4 } }
     follow_redirect!
 
-    assert_select ".alert-success", text: /successfully updated/
+    assert_select ".alert-success", text: "Attack saved."
     assert_select "[data-controller~='bridge--toast']", count: 0
   end
 
@@ -66,7 +66,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     get new_headache_log_url, headers: native_headers
 
     assert_select "form#headache_log[data-controller='bridge--form']" do
-      assert_select "[type=submit][data-bridge--form-target='submit'][data-bridge-title='Create']"
+      assert_select "[type=submit][data-bridge--form-target='submit'][data-bridge-title='Save']"
     end
     assert_select "[data-controller='bridge--button']", count: 0
     assert_select "a", text: "Back", count: 0
@@ -75,7 +75,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
   test "log forms fall back to a native button when the app has no form component" do
     get edit_headache_log_url(@headache_log), headers: native_headers(components: %w[ button ])
 
-    assert_select "[data-controller='bridge--button'][data-bridge-title='Update']"
+    assert_select "[data-controller='bridge--button'][data-bridge-title='Save']"
   end
 
   test "log details move their actions into a native menu" do

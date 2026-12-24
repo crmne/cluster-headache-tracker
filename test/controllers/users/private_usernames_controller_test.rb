@@ -16,7 +16,7 @@ class Users::PrivateUsernamesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to private_username_path
     follow_redirect!
-    assert_select "h2", "Choose a new username"
+    assert_select "h1", "Choose a new username"
     assert_select "input[name='user[username]'][required]:not([value])"
   end
 
@@ -88,6 +88,6 @@ class Users::PrivateUsernamesControllerTest < ActionDispatch::IntegrationTest
 
     get private_username_url
 
-    assert_select "h2", "Wählen Sie einen neuen Benutzernamen"
+    assert_select "h1", "Wählen Sie einen neuen Benutzernamen"
   end
 end

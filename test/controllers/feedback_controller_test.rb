@@ -56,7 +56,7 @@ class FeedbackControllerTest < ActionDispatch::IntegrationTest
     post feedback_url, params: { feedback_survey: { usage_duration: "" } }
 
     assert_response :unprocessable_entity
-    assert_select ".alert-error", /Cuánto tiempo llevas usando el registro/
+    assert_select ".alert-error", /Cuánto tiempo llevas usándola/
   end
 
   test "the thank you page is translated" do

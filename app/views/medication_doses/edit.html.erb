@@ -1,11 +1,12 @@
 <% title = t(".title", name: @medication_dose.medication.name) %>
 <% content_for :title, title %>
 <% content_for :navbar, title %>
+<% content_for :narrow, "true" %>
 
 <%= render "shared/back", back_path: timeline_path %>
 <%= render "form", medication_dose: @medication_dose, medications: current_user.medications.alphabetically %>
 
-<%= button_to medication_dose_path(@medication_dose), method: :delete, form_class: "mx-auto mt-4 max-w-2xl",
+<%= button_to medication_dose_path(@medication_dose), method: :delete, form_class: "mt-4",
       class: "btn btn-outline btn-error h-14 w-full text-lg", data: { turbo_confirm: t("medication_doses.destroy.confirm") } do %>
   <%= heroicon "trash", class: "size-5" %>
   <%= t("medication_doses.destroy.button") %>

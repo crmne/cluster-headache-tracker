@@ -78,10 +78,10 @@
   %>
   <main class="w-full <%= main_spacing_class %> flex-grow print:flex-none print:h-auto print:overflow-visible print:pt-0 print:pb-0">
     <%= render "language_hint" %>
-    <% if full_width_static_page? || current_page?(feedback_path) %>
+    <% if full_width_static_page? %>
     <%= yield %>
     <% else %>
-    <div class="container mx-auto mt-4 px-4 <%= native_app_with_tabs? ? '' : (user_signed_in? && !static_page? && !native_app_form_page? ? 'pb-safe pb-24' : 'pb-4') %> print:m-0 print:w-full print:p-0 print:max-w-none print:h-auto print:overflow-visible">
+    <div class="<%= content_for?(:narrow) ? "w-full max-w-[44rem]" : "container" %> mx-auto mt-4 px-4 <%= native_app_with_tabs? ? '' : (user_signed_in? && !static_page? && !native_app_form_page? ? 'pb-safe pb-24' : 'pb-4') %> print:m-0 print:w-full print:p-0 print:max-w-none print:h-auto print:overflow-visible">
       <% if current_user %>
         <%= turbo_stream_from current_user, "application" %>
         <%= render "headache_logs/ongoing_headaches", current_user: current_user unless content_for?(:hide_ongoing_headaches) %>
