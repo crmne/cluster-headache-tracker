@@ -99,11 +99,13 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "clusterheadachetracker.com" }
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
+  # Amazon SES in Frankfurt, with an SMTP user allowed to send as this domain only
+  # (crmne/terraform, aws/ses_clusterheadachetracker.tf). Replies still reach
+  # hello@ through Forward Email.
   config.action_mailer.smtp_settings = {
-    user_name: Rails.application.credentials.dig(:smtp, :user_name),
-    password: Rails.application.credentials.dig(:smtp, :password),
-    address: "smtp.forwardemail.net",
+    user_name: Rails.application.credentials.dig(:ses, :user_name),
+    password: Rails.application.credentials.dig(:ses, :password),
+    address: "email-smtp.eu-central-1.amazonaws.com",
     port: 587,
     authentication: :plain,
     enable_starttls_auto: true

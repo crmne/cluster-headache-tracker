@@ -50,7 +50,7 @@ es:
         heading: 7. Compartir
         no_sale: No vendemos, intercambiamos ni alquilamos tus datos a nadie.
         share_links: Tú decides qué compartir. Un enlace para compartir que crees permite a cualquiera que lo tenga ver tus registros y gráficos, solo lectura y sin fotos, hasta que lo revoques o caduque a los 30 días.
-        email: Cuando alguien se registra o envía su opinión, recibimos un aviso por correo a través de nuestro proveedor de correo, Forward Email. Los avisos de registro contienen el nombre de usuario; los de opinión, también las respuestas de la encuesta.
+        email: "Enviamos correos a través de Amazon SES en Fráncfort (Alemania) y los recibimos a través de Forward Email. Cuando alguien se registra o envía su opinión, recibimos un aviso por correo: los avisos de registro contienen el nombre de usuario; los de opinión, también las respuestas de la encuesta. Si tu nombre de usuario era una dirección de correo cuando dejamos de permitirlo, te escribimos una vez para pedirte que lo cambiaras."
         legal: Podemos revelar información si lo exige la ley o para proteger nuestros derechos, bienes o seguridad.
       storage:
         heading: 8. Dónde y cómo se guardan

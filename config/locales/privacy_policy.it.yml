@@ -50,7 +50,7 @@ it:
         heading: 7. Condivisione
         no_sale: Non vendiamo, scambiamo né affittiamo i tuoi dati a nessuno.
         share_links: Decidi tu cosa condividere. Un link di condivisione che crei permette a chiunque lo abbia di vedere le tue registrazioni e i grafici, in sola lettura e senza foto, finché non lo revochi o scade dopo 30 giorni.
-        email: Quando qualcuno si iscrive o invia un feedback, riceviamo una notifica via email tramite il nostro fornitore di posta, Forward Email. Le notifiche di iscrizione contengono il nome utente; quelle di feedback anche le risposte al questionario.
+        email: "Inviamo le email tramite Amazon SES a Francoforte, in Germania, e le riceviamo tramite Forward Email. Quando qualcuno si iscrive o invia un feedback, riceviamo una notifica via email: quelle di iscrizione contengono il nome utente, quelle di feedback anche le risposte al questionario. Se il tuo nome utente era un indirizzo email quando abbiamo smesso di permetterlo, ti abbiamo scritto una volta per chiederti di cambiarlo."
         legal: Potremmo divulgare informazioni se richiesto dalla legge o per proteggere i nostri diritti, beni o la nostra sicurezza.
       storage:
         heading: 8. Dove e come vengono conservati

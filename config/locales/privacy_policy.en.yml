@@ -50,7 +50,7 @@ en:
         heading: 7. Sharing
         no_sale: We do not sell, trade, or rent your data to anyone.
         share_links: You decide what to share. A share link you create lets anyone who has it see your logs and charts, read-only and without photos, until you revoke it or it expires after 30 days.
-        email: When someone signs up or sends feedback, we're notified by email through our email provider, Forward Email. Sign-up notices contain the username; feedback notices also contain the survey answers.
+        email: "We send email through Amazon SES in Frankfurt, Germany, and receive it through Forward Email. When someone signs up or sends feedback, we're notified by email: sign-up notices contain the username, and feedback notices also contain the survey answers. If your username was an email address when we stopped allowing that, we wrote to it once to ask you to change it."
         legal: We may disclose information if required by law or to protect our rights, property, or safety.
       storage:
         heading: 8. Where and how it's stored

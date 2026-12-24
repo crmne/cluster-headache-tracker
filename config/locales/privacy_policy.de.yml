@@ -50,7 +50,7 @@ de:
         heading: 7. Weitergabe
         no_sale: Wir verkaufen, tauschen oder vermieten Ihre Daten an niemanden.
         share_links: Sie entscheiden, was Sie teilen. Ein von Ihnen erstellter Freigabelink zeigt allen, die ihn haben, Ihre Einträge und Diagramme, nur zum Lesen und ohne Fotos, bis Sie ihn widerrufen oder er nach 30 Tagen abläuft.
-        email: Wenn sich jemand registriert oder Feedback sendet, werden wir per E-Mail über unseren E-Mail-Anbieter Forward Email benachrichtigt. Registrierungshinweise enthalten den Benutzernamen, Feedback-Hinweise zusätzlich die Antworten der Umfrage.
+        email: "Wir versenden E-Mails über Amazon SES in Frankfurt und empfangen sie über Forward Email. Wenn sich jemand registriert oder Feedback sendet, werden wir per E-Mail benachrichtigt: Registrierungshinweise enthalten den Benutzernamen, Feedback-Hinweise zusätzlich die Antworten der Umfrage. Falls Ihr Benutzername eine E-Mail-Adresse war, als wir das nicht mehr zugelassen haben, haben wir einmal dorthin geschrieben und Sie gebeten, ihn zu ändern."
         legal: Wir können Daten offenlegen, wenn dies gesetzlich vorgeschrieben ist oder zum Schutz unserer Rechte, unseres Eigentums oder unserer Sicherheit erforderlich ist.
       storage:
         heading: 8. Wo und wie die Daten gespeichert werden
