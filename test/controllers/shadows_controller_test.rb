@@ -73,11 +73,13 @@ class ShadowsControllerTest < ActionDispatch::IntegrationTest
   test "can't touch another person's shadow" do
     shadow = users(:two).shadows.create!
 
+    get headache_logs_url
     get edit_shadow_url(shadow)
     assert_response :not_found
 
     delete shadow_url(shadow)
     assert_response :not_found
+    assert Shadow.exists?(shadow.id)
   end
 
   test "they're in the doctor's report, and can be exported" do
