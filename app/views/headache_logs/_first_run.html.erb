@@ -10,9 +10,11 @@
 <section class="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
   <div class="grow">
     <h2 class="font-bold"><%= t(".import_heading") %></h2>
-    <p class="text-sm text-base-content/70"><%= t(".import_explanation") %></p>
+    <p class="text-sm text-base-content/70"><%= native_app_with_tabs? ? t(".import_on_website") : t(".import_explanation") %></p>
   </div>
-  <%= link_to t(".import"), settings_path, class: "btn min-h-12" %>
+  <% unless native_app_with_tabs? %>
+    <%= link_to t(".import"), settings_path, class: "btn min-h-12" %>
+  <% end %>
 </section>
 
 <section class="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center">

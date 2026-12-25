@@ -497,6 +497,16 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#logs_summary", count: 0
     assert_select "#headache_logs h2", "No attacks yet"
     assert_select "#headache_logs a[href=?]", current_attack_path
+    assert_select "#headache_logs a[href=?]", settings_path, "Import"
+  end
+
+  test "someone without attacks in the apps is sent to the website to import, where it's offered" do
+    @user.headache_logs.destroy_all
+
+    get headache_logs_url, headers: { "User-Agent" => "ClusterHeadacheTracker; platform=android; version=2.2.0; build=20200; Hotwire Native Android; bridge-components: [button]" }
+
+    assert_select "#headache_logs a[href=?]", settings_path, count: 0
+    assert_select "#headache_logs p", /Sign in at clusterheadachetracker.com in a browser/
   end
 
   test "an attack left open is asked about, and doesn't count as in progress" do

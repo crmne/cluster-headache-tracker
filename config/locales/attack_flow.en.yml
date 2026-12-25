@@ -38,6 +38,7 @@ en:
       import: "Import"
       import_explanation: "Bring your attacks with you from Migraine Buddy or any CSV file."
       import_heading: "Coming from another app?"
+      import_on_website: "Sign in at clusterheadachetracker.com in a browser and bring your attacks with you from Migraine Buddy or any CSV file."
       preventive_explanation: "Add it, and it shows up here on the days it’s due."
       preventive_heading: "Taking a preventive?"
     forgotten:
