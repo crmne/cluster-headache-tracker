@@ -15,7 +15,7 @@
         },
         "windows": {
             "picture_aspect": "no_change",
-            "background_color": "#da532c",
+            "background_color": "#4f46e5",
             "on_conflict": "override",
             "assets": {
                 "windows_80_ie_10_tile": false,
@@ -44,7 +44,7 @@
         "safari_pinned_tab": {
             "picture_aspect": "black_and_white",
             "threshold": 51.25,
-            "theme_color": "#5bbad5"
+            "theme_color": "#4f46e5"
         }
     },
     "settings": {
