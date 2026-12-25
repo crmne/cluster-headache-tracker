@@ -167,12 +167,17 @@ module ApplicationHelper
     end
   end
 
+  # Unless the app can't go on without it, an update waits until an attack is over.
   def show_mobile_app_update_modal?
     if current_mobile_release_snapshot
-      mobile_app_update_url.present? && (mobile_app_update_required? || (mobile_app_update_available? && !mobile_app_from_store?))
+      mobile_app_update_url.present? && (mobile_app_update_required? || mobile_app_update_offered?)
     else
       false
     end
+  end
+
+  def mobile_app_update_offered?
+    mobile_app_update_available? && !mobile_app_from_store? && !current_user.current_attack
   end
 
   # The iOS app only comes from the App Store (or TestFlight) and the Android app says when Google
@@ -190,6 +195,11 @@ module ApplicationHelper
     else
       current_mobile_release_snapshot&.release_url
     end
+  end
+
+  # Before 2.2 the Android app had another package name, so Android takes a newer one for another app.
+  def mobile_app_update_installs_beside?
+    android_native_app? && native_app_older_than?(2, 2, 0)
   end
 
   # The App Store and Google Play only let an app take donations through their own

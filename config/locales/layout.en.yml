@@ -1,19 +1,15 @@
 en:
   layout:
     app_update_modal:
-      available_title: "New %{platform} App Available!"
-      behind_minimum: "The installed app version is behind the minimum supported release."
-      newer_shell_body: "The web app keeps moving on its own, but this update improves the native wrapper around it."
-      newer_shell_title: "A newer native shell is available"
-      open_update: "Open update"
-      release_notes: "View release notes"
+      available_title: "New %{platform} app available"
+      beside_body: "Sign in to the new one with the same username and password, then uninstall the old one. Your logs are in your account, so nothing is lost."
+      beside_password: "Don't remember your password? Get a recovery code first."
+      beside_title: "It installs beside the old app."
+      open_update: "Download the new version"
+      release_notes: "What's new"
       remind_later: "Remind me later"
       required_title: "Update required"
-      separate_body: "Most new features arrive through Rails. This prompt is only for native app updates."
-      separate_title: "This is separate from website changes."
       unsupported_body: "Update the %{platform} app to keep using the latest tracker experience."
-      unsupported_title: "This version is no longer supported"
-      update_before_continuing: "Please update before continuing."
       update_now: "Update now"
       version: "Version %{version}"
     bottom_navbar:

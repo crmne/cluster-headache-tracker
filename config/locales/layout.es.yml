@@ -1,19 +1,15 @@
 es:
   layout:
     app_update_modal:
-      available_title: "¡Nueva app de %{platform} disponible!"
-      behind_minimum: "La versión instalada es anterior a la versión mínima compatible."
-      newer_shell_body: "La web app se actualiza sola, pero esta actualización mejora la app nativa que la contiene."
-      newer_shell_title: "Hay una nueva versión de la app"
-      open_update: "Abrir actualización"
-      release_notes: "Ver notas de la versión"
+      available_title: "Nueva app de %{platform} disponible"
+      beside_body: "Inicia sesión en la nueva con el mismo nombre de usuario y la misma contraseña, y luego desinstala la antigua. Tus ataques están en tu cuenta, así que no se pierde nada."
+      beside_password: "¿No recuerdas tu contraseña? Consigue antes un código de recuperación."
+      beside_title: "Se instala junto a la app antigua."
+      open_update: "Descargar la nueva versión"
+      release_notes: "Qué hay de nuevo"
       remind_later: "Recordármelo más tarde"
       required_title: "Actualización necesaria"
-      separate_body: "La mayoría de las novedades llegan directamente a través de la web app. Este aviso es solo para actualizaciones de la app nativa."
-      separate_title: "Esto es independiente de los cambios en la web."
       unsupported_body: "Actualiza la app de %{platform} para seguir usando el registro en su versión más reciente."
-      unsupported_title: "Esta versión ya no es compatible"
-      update_before_continuing: "Actualiza la app antes de continuar."
       update_now: "Actualizar ahora"
       version: "Versión %{version}"
     bottom_navbar:

@@ -20,6 +20,30 @@ class MobileAppUpdatesTest < ActionDispatch::IntegrationTest
     assert_select "#appUpdateModal a[href='#{@apk_url}']"
   end
 
+  test "Android apps from before the package name changed hear that the new one installs beside them" do
+    get headache_logs_url, headers: { "User-Agent" => GITHUB_ANDROID }
+
+    assert_select "#appUpdateModal", text: /installs beside the old app/
+    assert_select "#appUpdateModal a[href='#{recovery_code_path}']"
+  end
+
+  test "Android apps with the new package name update in place" do
+    MobileReleaseSnapshot.find_by(platform: "android").update!(latest_version: "2.3.0")
+
+    get headache_logs_url, headers: { "User-Agent" => GITHUB_ANDROID.sub("version=2.1.0", "version=2.2.0") }
+
+    assert_select "#appUpdateModal a[href='#{@apk_url}']"
+    assert_select "#appUpdateModal", text: /beside the old app/, count: 0
+  end
+
+  test "an update waits until the attack is over" do
+    users(:one).headache_logs.create!(start_time: 10.minutes.ago, intensity: 8)
+
+    get headache_logs_url, headers: { "User-Agent" => GITHUB_ANDROID }
+
+    assert_select "#appUpdateModal", count: 0
+  end
+
   test "Google Play installs never hear about GitHub releases" do
     get headache_logs_url, headers: { "User-Agent" => PLAY_ANDROID }
 

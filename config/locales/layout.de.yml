@@ -1,19 +1,15 @@
 de:
   layout:
     app_update_modal:
-      available_title: "Neue %{platform}-App verfügbar!"
-      behind_minimum: "Die installierte App-Version ist älter als die mindestens unterstützte Version."
-      newer_shell_body: "Die Web-App wird laufend von selbst aktualisiert – dieses Update verbessert die native App, in der sie läuft."
-      newer_shell_title: "Eine neuere Version der App ist verfügbar"
-      open_update: "Update öffnen"
-      release_notes: "Versionshinweise ansehen"
+      available_title: "Neue %{platform}-App verfügbar"
+      beside_body: "Melden Sie sich in der neuen App mit demselben Benutzernamen und Passwort an und deinstallieren Sie dann die alte. Ihre Einträge sind in Ihrem Konto gespeichert, es geht nichts verloren."
+      beside_password: "Passwort vergessen? Holen Sie sich vorher einen Wiederherstellungscode."
+      beside_title: "Sie wird neben der alten App installiert."
+      open_update: "Neue Version herunterladen"
+      release_notes: "Was ist neu"
       remind_later: "Später erinnern"
       required_title: "Update erforderlich"
-      separate_body: "Die meisten neuen Funktionen kommen direkt über die Web-App. Dieser Hinweis betrifft nur Updates der nativen App."
-      separate_title: "Das ist unabhängig von Änderungen an der Website."
       unsupported_body: "Aktualisieren Sie die %{platform}-App, um den Tracker weiterhin in der neuesten Version zu nutzen."
-      unsupported_title: "Diese Version wird nicht mehr unterstützt"
-      update_before_continuing: "Bitte aktualisieren Sie die App, bevor Sie fortfahren."
       update_now: "Jetzt aktualisieren"
       version: "Version %{version}"
     bottom_navbar:
