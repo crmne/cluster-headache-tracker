@@ -73,11 +73,19 @@ export default class extends Controller {
 
   // One the server doesn't know is one its push service has dropped, so it's replaced.
   async #newSubscription() {
-    await navigator.serviceWorker.register("/service-worker")
-    const registration = await navigator.serviceWorker.ready
-    await (await registration.pushManager.getSubscription())?.unsubscribe()
+    const { pushManager } = await this.#registration()
+    await (await pushManager.getSubscription())?.unsubscribe()
 
-    return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.keyValue })
+    return pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.keyValue })
+  }
+
+  // Registering a service worker the browser already has can leave Chrome without an answer.
+  async #registration() {
+    const registration = await navigator.serviceWorker.getRegistration()
+    if (registration?.active) return registration
+
+    await navigator.serviceWorker.register("/service-worker")
+    return navigator.serviceWorker.ready
   }
 
   async #knownSubscription() {

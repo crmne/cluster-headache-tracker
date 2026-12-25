@@ -32,6 +32,24 @@ class RemindersTest < ApplicationSystemTestCase
     end
   end
 
+  test "a browser that already has the service worker uses it" do
+    with_web_push do
+      visit settings_url
+      evaluate_async_script <<~JS
+        const [ done ] = arguments
+        navigator.serviceWorker.getRegistration()
+          .then((registration) => registration || navigator.serviceWorker.register("/service-worker"))
+          .then(() => navigator.serviceWorker.ready).then(() => done())
+      JS
+      execute_script "ServiceWorkerContainer.prototype.register = () => new Promise(() => {})"
+      browser_answers "granted"
+      pick_a_time
+
+      assert_text "Reminder saved."
+      assert_equal 1, @user.push_subscriptions.count
+    end
+  end
+
   test "a browser that can't receive reminders says so" do
     with_web_push do
       visit settings_url
@@ -86,7 +104,8 @@ class RemindersTest < ApplicationSystemTestCase
       visit settings_url
       execute_script <<~JS, endpoint
         const subscription = { endpoint: arguments[0], unsubscribe: async () => window.unsubscribed = true }
-        ServiceWorkerContainer.prototype.getRegistration = async () => ({ pushManager: { getSubscription: async () => subscription } })
+        const pushManager = { getSubscription: async () => subscription, subscribe: (options) => PushManager.prototype.subscribe(options) }
+        ServiceWorkerContainer.prototype.getRegistration = async () => ({ active: true, pushManager })
         PushManager.prototype.getSubscription = async () => subscription
         const section = document.querySelector("[data-controller=reminders]")
         section.replaceWith(section.cloneNode(true))
