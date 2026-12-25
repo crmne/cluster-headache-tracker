@@ -76,11 +76,11 @@ en:
       this_week: "This week"
       this_year: "This year"
     toolbar:
+      attacks: "Attacks"
+      everything: "Everything"
       filtered: "Showing the attacks that match your filters."
       label: "View"
-      list: "List"
       share: "Share with your doctor"
-      timeline: "Timeline"
     weeks:
       across_months: "%{first_month} %{first} to %{last_month} %{last}"
       attacks:

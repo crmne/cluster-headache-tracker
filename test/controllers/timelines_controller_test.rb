@@ -10,6 +10,8 @@ class TimelinesControllerTest < ActionDispatch::IntegrationTest
     get timeline_url
 
     assert_response :success
+    assert_select "nav[aria-label=View] a[aria-current=page]", "Everything"
+    assert_select "nav[aria-label=View] a[href=?]", headache_logs_path, "Attacks"
     assert_select "#timeline_headache_log_#{headache_logs(:three).id}" do
       assert_select "li", text: /Oxygen/
       assert_select "[role=img][aria-label=?]", "2 doses during this attack"

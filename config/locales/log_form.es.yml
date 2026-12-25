@@ -99,7 +99,7 @@ es:
       empty: "Aún no hay nada registrado. Los ataques y las tomas aparecerán aquí."
       no_attack: "Ningún ataque registrado"
       no_attack_so_far: "Ningún ataque registrado por ahora"
-      title: "Cronología"
+      title: "Todo"
       today: "Hoy"
       yesterday: "Ayer"
   users:

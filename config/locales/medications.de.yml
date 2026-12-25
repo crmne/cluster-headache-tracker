@@ -130,10 +130,10 @@ de:
       target: "Zusammenführen mit"
       title: "Doppelte Einträge zusammenführen"
     navigation:
+      everything: "Alle Einträge"
       label: "Medikation"
       log_dose: "Einnahme erfassen"
       medications: "Medikamente"
-      timeline: "Verlauf"
     new:
       title: "Neues Medikament"
     notices:

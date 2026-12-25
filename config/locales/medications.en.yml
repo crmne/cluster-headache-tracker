@@ -130,10 +130,10 @@ en:
       target: "Merge into"
       title: "Merge duplicates"
     navigation:
+      everything: "Everything you logged"
       label: "Medication"
       log_dose: "Log dose"
       medications: "Medications"
-      timeline: "Timeline"
     new:
       title: "New Medication"
     notices:

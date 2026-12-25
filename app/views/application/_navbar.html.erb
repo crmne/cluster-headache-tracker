@@ -14,7 +14,7 @@
             <li><%= link_to current_attack_path do %><%= heroicon "plus-circle", variant: "micro" %> <%= t("headache_logs.index.start_attack") %><% end %></li>
             <li><%= link_to new_headache_log_path do %><%= heroicon "clock", variant: "micro" %> <%= t("current_attacks.start.past_attack") %><% end %></li>
             <li><%= link_to medications_path do %><%= heroicon "beaker", variant: "micro" %> <%= t("medications.navigation.medications") %><% end %></li>
-            <li><%= link_to timeline_path do %><%= heroicon "queue-list", variant: "micro" %> <%= t("medications.navigation.timeline") %><% end %></li>
+            <li><%= link_to timeline_path do %><%= heroicon "queue-list", variant: "micro" %> <%= t("medications.navigation.everything") %><% end %></li>
             <li><%= link_to settings_path do %><%= heroicon "user", variant: "micro" %> <%= t("layout.navbar.account_settings") %><% end %></li>
             <li><%= link_to feedback_path do %><%= heroicon "chat-bubble-left-ellipsis", variant: "micro" %> <%= t("layout.navbar.feedback") %><% end %></li>
             <% if current_user.admin? %>

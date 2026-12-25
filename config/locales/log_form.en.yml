@@ -99,7 +99,7 @@ en:
       empty: "Nothing logged yet. Attacks and doses will appear here."
       no_attack: "No attack logged"
       no_attack_so_far: "No attack logged so far"
-      title: "Timeline"
+      title: "Everything"
       today: "Today"
       yesterday: "Yesterday"
   users:

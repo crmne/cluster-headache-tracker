@@ -1,8 +1,8 @@
 <div class="flex flex-wrap items-center gap-2 print:hidden">
   <nav class="flex grow rounded-field bg-base-300 p-1" aria-label="<%= t(".label") %>">
-    <% { headache_logs_path => t(".list"), timeline_path => t(".timeline") }.each do |path, label| %>
+    <% { headache_logs_path => t(".attacks"), timeline_path => t(".everything") }.each do |path, label| %>
       <%= link_to label, path,
-            class: "flex min-h-11 grow items-center justify-center rounded-lg px-4 font-semibold #{current_page?(path) ? "bg-base-100 shadow-sm" : "text-base-content/70 hover:text-base-content"}",
+            class: "flex min-h-11 grow items-center justify-center rounded-lg px-2 font-semibold #{current_page?(path) ? "bg-base-100 shadow-sm" : "text-base-content/70 hover:text-base-content"}",
             aria: { current: ("page" if current_page?(path)) } %>
     <% end %>
   </nav>

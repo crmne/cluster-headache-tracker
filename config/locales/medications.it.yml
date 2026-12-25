@@ -130,10 +130,10 @@ it:
       target: "Unisci a"
       title: "Unisci i duplicati"
     navigation:
+      everything: "Tutte le registrazioni"
       label: "Farmaci"
       log_dose: "Registra assunzione"
       medications: "Farmaci"
-      timeline: "Cronologia"
     new:
       title: "Nuovo farmaco"
     notices:

@@ -130,10 +130,10 @@ es:
       target: "Unir con"
       title: "Unir duplicados"
     navigation:
+      everything: "Todos los registros"
       label: "Medicación"
       log_dose: "Registrar toma"
       medications: "Medicamentos"
-      timeline: "Cronología"
     new:
       title: "Nuevo medicamento"
     notices:

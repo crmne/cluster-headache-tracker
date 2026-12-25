@@ -99,7 +99,7 @@ it:
       empty: "Ancora nessuna registrazione. Attacchi e assunzioni appariranno qui."
       no_attack: "Nessun attacco registrato"
       no_attack_so_far: "Nessun attacco registrato finora"
-      title: "Cronologia"
+      title: "Tutto"
       today: "Oggi"
       yesterday: "Ieri"
   users:
