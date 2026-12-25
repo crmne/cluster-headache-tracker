@@ -1,0 +1,6 @@
+---
+ignore:
+  # pdf-reader: a crafted PDF keeps text extraction busy forever. Only the tests read PDFs, and
+  # only ones this app has just made. The fix is merged but in no release after 2.17.0 yet:
+  # remove this line once there is one.
+  - CVE-2026-159134
