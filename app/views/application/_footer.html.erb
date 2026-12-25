@@ -22,9 +22,6 @@
             <li><%= link_to t("layout.footer.oxygen_documentation"), cluster_headache_oxygen_documentation_path, class: link %></li>
             <li><%= link_to t("layout.footer.for_neurologists"), neurologist_path, class: link %></li>
             <li><%= link_to t("layout.footer.faq"), faq_path, class: link %></li>
-            <% if HelpChat.available? %>
-              <li><%= help_link(class: link) { t("help_chat.ask") } %></li>
-            <% end %>
           </ul>
         </nav>
         <nav aria-labelledby="footer_apps">

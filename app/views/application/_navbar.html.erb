@@ -93,9 +93,8 @@
           <%= t("headache_logs.index.start_attack") %>
         <% end %>
       <% end %>
-      <%= help_link class: "help-button btn btn-ghost btn-circle ml-1", title: t("help_chat.help"), aria: { label: t("help_chat.help") } do %>
+      <%= link_to faq_path(locale: nil), class: "btn btn-ghost btn-circle ml-1", title: t("users.settings.show.help"), aria: { label: t("users.settings.show.help") } do %>
         <%= heroicon "question-mark-circle", class: "size-7" %>
-        <span class="help-dot"></span>
       <% end %>
     <% else %>
       <div class="flex items-center gap-1 sm:gap-2">

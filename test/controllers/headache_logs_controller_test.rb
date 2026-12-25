@@ -9,6 +9,12 @@ class HeadacheLogsControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
+  test "the question mark opens the questions page" do
+    get headache_logs_url
+
+    assert_select "nav a[href='#{faq_path}'][aria-label='Help and questions']"
+  end
+
   test "should get index" do
     get headache_logs_url
     assert_response :success

@@ -13,7 +13,6 @@ module ActiveSupport
 
     # Add more helper methods to be used by all tests here...
     include Devise::Test::IntegrationHelpers
-    include HelpChatTestHelper
 
     def pdf_text(pdf)
       PDF::Reader.new(StringIO.new(pdf)).pages.map(&:text).join("\n").squish

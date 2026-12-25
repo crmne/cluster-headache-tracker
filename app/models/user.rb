@@ -5,7 +5,6 @@ class User < ApplicationRecord
   include HealthDataConsent
   include PrivateUsername
   include RecoveryCode
-  include SupportIdentity
   include Reminding
 
   # Include default devise modules. Others available are:
