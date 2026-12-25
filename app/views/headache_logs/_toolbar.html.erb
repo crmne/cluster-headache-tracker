@@ -28,4 +28,4 @@
   </p>
 <% end %>
 
-<%= render "medications/navigation" if native_app_with_tabs? %>
+<%= render "medications/navigation" if native_app_with_tabs? && !native_app_with_medications_tab? %>

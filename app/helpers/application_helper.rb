@@ -104,6 +104,11 @@ module ApplicationHelper
     false
   end
 
+  # The apps' tabs since iOS 2.3 and Android 2.2: Medications, where earlier ones have Feedback
+  def native_app_with_medications_tab?
+    native_app_with_tabs? && !native_app_older_than?(2, ios_native_app? ? 3 : 2, 0)
+  end
+
   def android_native_app?
     current_mobile_app_platform == "android"
   end

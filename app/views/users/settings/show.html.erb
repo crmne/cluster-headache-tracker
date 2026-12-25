@@ -56,7 +56,7 @@
   <div id="about">
     <%= render "users/settings/section", id: "about_links", heading: t("users.settings.show.about") do %>
       <%= render "users/settings/link", label: t("users.settings.show.help"), path: faq_path(locale: nil) %>
-      <% unless native_app_with_tabs? %>
+      <% if !native_app_with_tabs? || native_app_with_medications_tab? %>
         <%= render "users/settings/link", label: t("layout.navbar.feedback"), path: feedback_path %>
       <% end %>
       <%= render "users/settings/link", label: t("users.settings.show.contact"), path: "mailto:#{AiVisibleContent::CONTACT_EMAIL}" %>
