@@ -16,6 +16,14 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", text: /Cluster Headache Tracker/
   end
 
+  test "shared links show the share card" do
+    get root_url
+
+    assert_select "meta[property='og:image'][content*='/assets/share-card']"
+    assert_select "meta[property='og:image:alt']"
+    assert_select "meta[name='twitter:image'][content*='/assets/share-card']"
+  end
+
   test "www host redirects to apex canonical host" do
     host! "www.clusterheadachetracker.com"
 
