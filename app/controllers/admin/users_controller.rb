@@ -1,12 +1,11 @@
 class Admin::UsersController < Admin::BaseController
   def index
-    @users = User.all
+    @users = User.order(created_at: :desc)
 
+    # Usernames are encrypted, so the database can't search them
     if params[:search].present?
-      @users = @users.where("username ILIKE ?", "%#{params[:search]}%")
+      @users = @users.select { |user| user.username.downcase.include?(params[:search].strip.downcase) }
     end
-
-    @users = @users.order(created_at: :desc)
   end
 
   def destroy

@@ -1,0 +1,23 @@
+<section class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" aria-labelledby="reports_heading">
+  <div class="lg:order-last">
+    <h2 id="reports_heading" class="text-3xl font-bold text-balance sm:text-4xl"><%= t(".title") %></h2>
+    <p class="mt-4 text-lg text-base-content/70"><%= t(".body") %></p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <%= link_to t("home.seo_cta.view_sample_report"), sample_report_path, class: "btn btn-outlined h-12" %>
+      <%= link_to t(".prepare_appointment"), headache_diary_for_neurologist_path, class: "btn btn-ghost h-12" %>
+    </div>
+  </div>
+  <figure class="min-w-0">
+    <div class="flex flex-col gap-3">
+      <%= render "charts/facts", charts: @sample_charts %>
+      <ul class="panel divide-y divide-base-content/10 overflow-hidden">
+        <% @sample_headache_logs.last(3).reverse_each do |log| %>
+          <li class="flex items-start gap-3 p-3">
+            <%= render "headache_logs/attack", headache_log: log %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+    <figcaption class="mt-2 px-1 text-sm text-base-content/70"><%= t("home.index.made_up") %></figcaption>
+  </figure>
+</section>

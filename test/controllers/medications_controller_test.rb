@@ -12,9 +12,9 @@ class MedicationsControllerTest < ActionDispatch::IntegrationTest
     get medications_url
 
     assert_response :success
-    assert_select "#medications .medication-tag", text: "Oxygen"
+    assert_select "#medications .medication-name", text: "Oxygen"
     assert_select "#medications button[aria-label=?]", "Log a dose of Lithium taken now"
-    assert_select "#medications .medication-tag", text: "Zolmitriptan", count: 0
+    assert_select "#medications .medication-name", text: "Zolmitriptan", count: 0
     assert_select "details summary", text: "1 stopped medication"
   end
 
@@ -22,8 +22,17 @@ class MedicationsControllerTest < ActionDispatch::IntegrationTest
     get medication_url(medications(:oxygen))
 
     assert_response :success
-    assert_select "dd", text: /100%/
+    assert_select "#reported", text: /helped 1 of 1 times/
     assert_select "li", text: /15 L\/min · 15 min/
+  end
+
+  test "counts doses from before the medication was added, like imported ones" do
+    verapamil = @user.medications.create!(name: "Verapamil", kind: "preventive", default_dose: 240, unit: "mg", frequency: "once_daily")
+    [ 3, 2, 1, 0 ].each { |days| @user.medication_doses.create!(medication: verapamil, taken_at: days.days.ago, amount: 240) }
+
+    get medication_url(verapamil)
+
+    assert_select "#reported", text: /taken as planned 100% of the time.*4 doses/m
   end
 
   test "creates a medication" do

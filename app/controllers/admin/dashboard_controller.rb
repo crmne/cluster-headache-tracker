@@ -10,7 +10,7 @@ class Admin::DashboardController < Admin::BaseController
 
     # Changelog stats
     current_entry = ChangelogEntry.current
-    @users_seen_changelog = User.where(last_seen_changelog: current_entry.seen_keys).count
+    @users_seen_changelog = User.where(last_seen_changelog: current_entry.key).count
     @changelog_percentage = @total_users > 0 ? ((@users_seen_changelog.to_f / @total_users) * 100).round : 0
 
     # Feedback stats

@@ -31,10 +31,19 @@ class PathConfigurationTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "android_v2 renders modals in the modal fragment" do
-    assert_equal "hotwire://fragment/web/modal", resolve("android_v2", "/headache_logs/new")["uri"]
-    assert_equal "hotwire://fragment/web/modal", resolve("android_v2", "/current_attack")["uri"]
-    assert_equal "hotwire://fragment/web", resolve("android_v2", "/charts")["uri"]
+  # In Android 2.1.1, hotwire://fragment/web/modal is a bottom sheet, and the app crashes
+  # as soon as a page in it sends a toolbar button (or a confirm) over the bridge.
+  test "android_v2 renders every page in the full-screen fragment" do
+    [ "/headache_logs/new", "/headache_logs/new?quick=1", "/headache_logs/12/edit", "/current_attack", "/medications/new",
+      "/medication_doses/new", "/users/sign_in", "/users/sign_up", "/charts" ].each do |path|
+      assert_equal "hotwire://fragment/web", resolve("android_v2", path)["uri"], path
+    end
+  end
+
+  test "configurations are revalidated so fixes reach installed apps" do
+    get "/configurations/android_v2.json"
+
+    assert_equal "no-cache", response.headers["cache-control"]
   end
 
   test "ios_v2 presents log forms and the current attack as page sheets" do

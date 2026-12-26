@@ -1,20 +1,13 @@
-<% headline = local_assigns.fetch(:headline) { t(".headline") } %>
-<% body = local_assigns.fetch(:body) { t(".body") } %>
-
-<section class="py-16 bg-neutral text-neutral-content print:hidden">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8 text-center">
-    <h2 class="text-3xl font-bold sm:text-4xl"><%= headline %></h2>
-    <p class="mt-4 text-lg opacity-70"><%= body %></p>
-
-    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-      <%= link_to user_signed_in? ? headache_logs_path : new_user_registration_path, class: "btn btn-primary" do %>
-        <%= heroicon "arrow-right", variant: "mini", class: "w-5 h-5" %>
-        <%= user_signed_in? ? t(".go_to_logs") : t(".start_tracking") %>
-      <% end %>
-      <%= link_to sample_report_path, class: "btn btn-outline border-neutral-content/40 text-neutral-content hover:bg-neutral-content hover:text-neutral" do %>
-        <%= heroicon "document-chart-bar", variant: "mini", class: "w-5 h-5" %>
-        <%= t(".view_sample_report") %>
-      <% end %>
-    </div>
+<%# locals: (headline: nil) %>
+<section class="rounded-box bg-primary p-6 text-primary-content sm:p-10 print:hidden">
+  <h2 class="text-2xl font-bold text-balance sm:text-3xl"><%= headline || t(".headline") %></h2>
+  <p class="mt-2 text-lg"><%= t(".body") %></p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <%= link_to user_signed_in? ? headache_logs_path(locale: nil) : new_user_registration_path, class: "btn h-12 border-0 bg-white px-6 text-base text-[#4338ca] shadow-none hover:bg-white/90" do %>
+      <%= user_signed_in? ? t(".go_to_logs") : t(".start_tracking") %>
+    <% end %>
+    <% unless current_page?(sample_report_path) %>
+      <%= link_to t(".view_sample_report"), sample_report_path, class: "btn h-12 border-white/60 bg-transparent px-6 text-base text-white shadow-none hover:bg-white/10" %>
+    <% end %>
   </div>
 </section>

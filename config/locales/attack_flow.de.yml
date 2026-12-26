@@ -1,0 +1,117 @@
+de:
+  current_attacks:
+    medications:
+      again: "Nochmal"
+      again_aria: "Weitere Einnahme von %{name} erfassen"
+      heading: "Etwas eingenommen?"
+      taken_at: "Eingenommen um %{times}"
+    ongoing:
+      add_details: "Notizen oder weiteres Medikament ergänzen"
+      end: "Attacke beenden"
+      pain_level: "Schmerzstärke %{intensity} von 10"
+      pain_now: "Schmerz jetzt"
+      since: "Seit %{time}"
+    start:
+      only_a_shadow: "Es ist nur ein Schatten"
+      otherwise: "Etwas anderes eintragen"
+      past_attack: "Vergangene Attacke eintragen"
+  date:
+    formats:
+      attack_day: "%a, %-d. %B"
+      day_and_month: "%-d. %B"
+  durations:
+    hours: "%{count} Std."
+    minutes: "%{count} Min."
+  headache_logs:
+    endings:
+      create:
+        ended: "Danke. Die Attacke ist abgeschlossen."
+    filters:
+      close: "Schließen"
+      last_30_days: "Letzte 30 Tage"
+      this_cycle: "Diese Episode"
+      this_year: "Dieses Jahr"
+    first_run:
+      add_medication: "Medikament hinzufügen"
+      explanation: "Wenn eine beginnt, drücken Sie auf + und tippen an, wie stark der Schmerz ist. Alles andere hat Zeit, bis sie vorbei ist."
+      heading: "Noch keine Attacken"
+      import: "Importieren"
+      import_explanation: "Bringen Sie Ihre Attacken aus Migraine Buddy oder einer beliebigen CSV-Datei mit."
+      import_heading: "Kommen Sie von einer anderen App?"
+      import_on_website: "Melden Sie sich im Browser auf clusterheadachetracker.com an und bringen Sie Ihre Attacken aus Migraine Buddy oder einer beliebigen CSV-Datei mit."
+      preventive_explanation: "Fügen Sie es hinzu, dann erscheint es hier an den Tagen, an denen es fällig ist."
+      preventive_heading: "Nehmen Sie ein Mittel zur Vorbeugung?"
+    forgotten:
+      explanation: "Sie haben sie am %{time} gestartet, und sie ist noch offen. Wie lange hat sie ungefähr gedauert?"
+      heading: "Ist diese Attacke vorbei?"
+      set_time: "Uhrzeit angeben"
+    index:
+      start_attack: "Attacke starten"
+    new:
+      happening_now: "Passiert es gerade?"
+    ongoing_headaches:
+      open: "Öffnen"
+      started: "Begonnen um %{time}. Schmerz %{intensity}."
+    pain_curve:
+      heading: "Schmerz"
+      step: "%{time}: %{intensity} von 10"
+      taken: "%{name} eingenommen um %{time}"
+    row:
+      in_progress: "Läuft"
+      pain: "Schmerzstärke %{intensity} von 10"
+      still_open: "Noch offen"
+    show:
+      details: "Einzelheiten"
+      from_to: "%{start} bis %{end}"
+      length_and_pain: "%{length}, stärkster Schmerz %{intensity}"
+      taken: "Eingenommen"
+    summary:
+      between_cycles: "Ihre letzte Episode endete am %{date}"
+      in_cycle: "Tag %{day} dieser Episode, seit %{date}"
+      since_last_attack:
+        one: "1 Tag seit Ihrer letzten Attacke"
+        other: "%{count} Tage seit Ihrer letzten Attacke"
+        zero: "Sie hatten heute eine Attacke"
+      this_month: "Dieser Monat"
+      this_week: "Diese Woche"
+      this_year: "Dieses Jahr"
+    toolbar:
+      attacks: "Attacken"
+      everything: "Alles"
+      filtered: "Sie sehen die Attacken, die zu Ihren Filtern passen."
+      label: "Ansicht"
+      share: "Mit Ärztin oder Arzt teilen"
+    weeks:
+      across_months: "%{first}. %{first_month} bis %{last}. %{last_month}"
+      attacks:
+        one: "1 Attacke"
+        other: "%{count} Attacken"
+      this_week: "Diese Woche"
+      with_year: "%{week} %{year}"
+      within_month: "%{first}. bis %{last}. %{month}"
+    wrap_ups:
+      show:
+        any_trigger: "Gab es einen Auslöser?"
+        change: "Ändern"
+        did_it_help: "Hat es geholfen?"
+        done: "Fertig"
+        later: "Später ergänzen"
+        notes: "Notizen"
+        summary: "%{start} bis %{end}, stärkster Schmerz %{intensity}."
+        title: "Attacke gespeichert"
+      update:
+        saved: "Attacke gespeichert."
+  medication_doses:
+    outcome:
+      helped_after: "Geholfen nach %{length}"
+  medications:
+    index:
+      for_attacks: "Bei Attacken"
+      scheduled: "Nach Plan"
+    never_taken: "Noch nicht eingenommen"
+    status:
+      taken_once_today: "Heute eingenommen"
+  time:
+    formats:
+      attack_row_12h: "%a, %-d. %b, %-I:%M %p"
+      attack_row_24h: "%a, %-d. %b, %H:%M"

@@ -1,8 +1,8 @@
 <% content_for :title, "Privacy Policy for Cluster Headache Tracker" %>
-<article class="prose">
+<article class="prose prose-lg mx-auto max-w-3xl py-6 sm:py-10">
   <h1><%= t(".heading") %></h1>
 
-  <p><%= t(".last_updated", date: l(Date.new(2026, 10, 17), format: :long_date)) %></p>
+  <p><%= t(".last_updated", date: l(Date.new(2026, 12, 25), format: :long_date)) %></p>
 
   <% if I18n.locale != I18n.default_locale %>
     <p><em><%= t(".translation_notice_html", english_version: link_to(t(".english_version"), privacy_policy_path(locale: nil))) %></em></p>
@@ -22,6 +22,7 @@
     <li><%= t(".collect.provided.medications") %></li>
     <li><%= t(".collect.provided.photos") %></li>
     <li><%= t(".collect.provided.feedback") %></li>
+    <li><%= t(".collect.provided.reminders") %></li>
     <li><%= t(".collect.provided.preferences") %></li>
   </ul>
 
@@ -63,6 +64,7 @@
     <li><%= t(".sharing.no_sale") %></li>
     <li><%= t(".sharing.share_links") %></li>
     <li><%= t(".sharing.email") %></li>
+    <li><%= t(".sharing.reminders") %></li>
     <li><%= t(".sharing.legal") %></li>
   </ul>
 

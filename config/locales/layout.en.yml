@@ -1,99 +1,81 @@
 en:
   layout:
     app_update_modal:
-      available_title: New %{platform} App Available!
-      behind_minimum: The installed app version is behind the minimum supported release.
-      newer_shell_body: The web app keeps moving on its own, but this update improves the native wrapper around it.
-      newer_shell_title: A newer native shell is available
-      open_update: Open Update
-      release_notes: View Release Notes
-      remind_later: Remind Me Later
-      required_title: Update Required
-      separate_body: Most new features arrive through Rails. This prompt is only for native app updates.
-      separate_title: This is separate from website changes.
-      unsupported_body: Update the %{platform} app to keep using the latest tracker experience.
-      unsupported_title: This version is no longer supported
-      update_before_continuing: Please update before continuing.
-      update_now: Update Now
-      version: Version %{version}
+      available_title: "New %{platform} app available"
+      beside_body: "Sign in to the new one with the same username and password, then uninstall the old one. Your logs are in your account, so nothing is lost."
+      beside_password: "Don't remember your password? Get a recovery code first."
+      beside_title: "It installs beside the old app."
+      open_update: "Download the new version"
+      release_notes: "What's new"
+      remind_later: "Remind me later"
+      required_title: "Update required"
+      unsupported_body: "Update the %{platform} app to keep using the latest tracker experience."
+      update_now: "Update now"
+      version: "Version %{version}"
     bottom_navbar:
-      account: Account
-      charts: Charts
-      feedback: Feedback
-      logs: Logs
-      new: New
+      account: "Account"
+      charts: "Charts"
+      logs: "Logs"
     changelog_modal:
-      continue: Continue to App
-      copied: Copied!
+      continue: "Got it"
+      copied: "Copied!"
+      share: "Share with friends"
+      sponsor: "Sponsor"
     flash:
-      close: Close
+      close: "Close"
     footer:
-      android_beta: Android Beta
-      app: Cluster Headache App
-      apps: Apps
-      diary: Cluster Headache Diary
-      diary_template: Diary Template
-      faq: FAQ
-      for_neurologists: For Neurologists
-      github: View on GitHub
-      imprint: Imprint
-      ios_beta: iOS Beta
-      legal: Legal
-      neurology_visits: For Neurology Visits
-      newsletter_placeholder: email@example.com
-      newsletter_title: Stay updated on new features
-      open_source: Open Source Tracker
-      open_source_and_free: Open Source and Free
-      oxygen_documentation: Oxygen Documentation
-      privacy_policy: Privacy Policy
-      resources: Resources
-      sample_report: Sample Report
-      sponsor: Sponsor
-      subscribe: Subscribe
-      tagline: Free, open-source headache tracking built by a fellow sufferer. Your data stays private. Always.
+      android_beta: "Android beta"
+      app: "Cluster headache app"
+      apps: "Apps"
+      diary: "Cluster headache diary"
+      diary_template: "Diary template"
+      faq: "FAQ"
+      for_neurologists: "For neurologists"
+      github: "View on GitHub"
+      imprint: "Imprint"
+      ios_beta: "iOS beta"
+      legal: "Legal"
+      neurology_visits: "For neurology visits"
+      open_source: "Open source tracker"
+      open_source_and_free: "Open source and free"
+      oxygen_documentation: "Oxygen documentation"
+      privacy_policy: "Privacy policy"
+      resources: "Resources"
+      sample_report: "Sample report"
+      sponsor: "Sponsor"
+      tagline: "Free, open-source headache tracking built by a fellow sufferer. Your data stays private. Always."
     language_hint:
-      message: This page is also available in English
+      message: "This page is also available in English"
     language_switcher:
-      title: Language
-    logo_alt: Cluster Headache Tracker Logo
+      title: "Language"
+    logo_alt: "Cluster Headache Tracker logo"
     modal:
-      close: close
+      close: "close"
     navbar:
-      account_settings: Account Settings
-      admin: Admin
-      android_beta: Android Beta
-      app: App
-      charts: Charts
-      diary: Diary
-      faq: FAQ
-      feedback: Feedback
-      for_neurologists: For Neurologists
-      imprint: Imprint
-      ios_beta: iOS Beta
-      legal: Legal
-      login: Login
-      logs: Logs
-      mobile_apps: Mobile Apps
-      new: New
-      new_log: New Log
-      open_source: Open Source
-      privacy_policy: Privacy Policy
-      resources: Resources
-      sample: Sample
-      sample_report: Sample Report
-      source_code: Source Code
-      sponsor: Sponsor
-      start_free: Start Free
-      start_free_tracking: Start Free Tracking
-      template: Template
+      account_settings: "Account settings"
+      admin: "Admin"
+      app: "App"
+      charts: "Charts"
+      diary: "Diary"
+      faq: "FAQ"
+      feedback: "Feedback"
+      for_neurologists: "For neurologists"
+      imprint: "Imprint"
+      logs: "Logs"
+      open_source: "Open source"
+      privacy_policy: "Privacy policy"
+      resources: "Resources"
+      sample_report: "Sample report"
+      sponsor: "Sponsor"
+      start_free: "Start free"
+      template: "Template"
     welcome_modal:
-      password_warning_html: "<strong>Write down your password.</strong> No email = real privacy, but also no password resets. That's the trade-off."
-      start: Start Tracking
-      step_1_body: One tap when the beast arrives.
-      step_1_title: Hit the New button when it hits
-      step_2_body: After it passes, add what helped (or didn't)
-      step_2_title: Edit details when you can breathe
-      step_3_body: Charts and reports for treatment conversations
-      step_3_title: Share real data with your doctor
-      subtitle: "Here's how it works:"
-      title: Track your headaches in 3 steps
+      password_warning_html: "<strong>Write down a recovery code.</strong> We don’t have your email address, so it’s the only way back in if you forget your password. You can create it in Account."
+      start: "Got it"
+      step_1_body: "Then tap how bad it is. The timer runs until you end it."
+      step_1_title: "When an attack starts, tap +"
+      step_2_body: "What you took, whether it helped, and what may have set it off."
+      step_2_title: "Add the rest when it’s over"
+      step_3_body: "Print it, save it as a PDF or share a link."
+      step_3_title: "Take a report to your doctor"
+      title: "How it works"

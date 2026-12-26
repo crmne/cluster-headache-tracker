@@ -4,6 +4,6 @@
 
 <% if headache_log = @medication_dose.headache_log %>
   <%= turbo_stream.replace headache_log do %>
-    <%= render "headache_logs/headache_log", headache_log: headache_log %>
+    <%= render "headache_logs/row", headache_log: headache_log %>
   <% end %>
 <% end %>

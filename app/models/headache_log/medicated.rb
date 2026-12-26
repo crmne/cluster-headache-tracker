@@ -17,8 +17,10 @@ module HeadacheLog::Medicated
       includes(medication_doses: :medication).matching { |log| log.medication_mentioned?(name) }
     }
 
+    # Phones send a dose's time without its seconds, so one taken in the minute
+    # the attack started counts as taken during it.
     scope :in_progress_at, ->(time, window:) {
-      where(start_time: ..time)
+      where(start_time: ...time.beginning_of_minute + 1.minute)
         .where("headache_logs.end_time >= :time OR (headache_logs.end_time IS NULL AND headache_logs.start_time >= :earliest)", time: time, earliest: time - window)
     }
 

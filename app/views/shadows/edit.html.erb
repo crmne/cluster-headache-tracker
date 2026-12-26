@@ -1,0 +1,25 @@
+<% content_for :title, t(".title") %>
+<% content_for :navbar, t(".title") %>
+<% content_for :narrow, "true" %>
+
+<%= render "shared/back", back_path: headache_logs_path %>
+
+<div class="flex flex-col gap-4">
+  <p class="text-base-content/70"><%= t(".explanation") %></p>
+
+  <%= form_with model: @shadow, class: "flex flex-col gap-4" do |form| %>
+    <%= render "shared/errors", record: @shadow %>
+    <div class="panel p-4">
+      <%= form.label :noticed_at, t(".when"), class: "mb-1 block font-semibold" %>
+      <%= form.datetime_local_field :noticed_at, class: "input h-12 w-full text-base", required: true,
+            value: @shadow.noticed_at&.strftime("%Y-%m-%dT%H:%M") %>
+    </div>
+    <%= form.button t(".save"), type: "submit", class: "btn btn-primary h-14 w-full text-lg" %>
+  <% end %>
+
+  <%= button_to shadow_path(@shadow), method: :delete, class: "btn btn-outline btn-error h-14 w-full text-lg",
+        data: { turbo_confirm: t(".confirm") } do %>
+    <%= heroicon "trash", class: "size-5" %>
+    <%= t(".delete") %>
+  <% end %>
+</div>

@@ -1,10 +1,20 @@
 class Users::SessionsController < Devise::SessionsController
   def create
     super do |resource|
+      tell_new_username(resource)
+
       if resource.persisted? && helpers.native_app_with_tabs?
         # For Hotwire Native app with tabs, redirect to recede_historical_location
         redirect_to "/recede_historical_location" and return
       end
+    end
+  end
+
+  # Someone who signed in with the address they used as a username before it was
+  # replaced (User::PrivateUsername) needs to know the new one.
+  def tell_new_username(user)
+    if User.find_by_former_username(params.dig(:user, :username)) == user
+      flash[:notice] = t("users.sessions.create.new_username", username: user.username)
     end
   end
 

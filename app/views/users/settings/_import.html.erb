@@ -1,0 +1,12 @@
+<%= form_with url: headache_log_import_path, multipart: true, id: "import", class: "flex max-w-lg flex-col gap-3" do |form| %>
+  <p><%= t("headache_log_imports.modal.migraine_buddy") %></p>
+  <p><%= t(".our_files") %></p>
+  <%= form.label :file, t(".choose"), class: "sr-only" %>
+  <%= form.file_field :file, accept: ".csv", required: true, class: "file-input h-12 w-full" %>
+  <%= form.submit t(".import"), class: "btn btn-primary h-12" %>
+  <details class="text-sm text-base-content/70">
+    <summary class="cursor-pointer py-2 font-semibold"><%= t(".other_files") %></summary>
+    <p><%= t(".columns") %></p>
+    <p class="mt-1 break-words font-mono"><%= HeadacheLog::CSV_HEADERS.join(", ") %></p>
+  </details>
+<% end %>

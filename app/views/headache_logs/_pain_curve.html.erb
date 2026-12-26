@@ -1,0 +1,28 @@
+<%# locals: (curve:) %>
+<%
+  left, right, top, bottom = 30, 392, 10, 130
+  x = ->(minutes) { (left + (right - left) * minutes.fdiv(curve.length)).round(1) }
+  y = ->(level) { (bottom - (bottom - top) * level / 10.0).round(1) }
+  outline = curve.steps.flat_map { |step| [ "#{x[step.from]},#{y[step.level]}", "#{x[step.to]},#{y[step.level]}" ] }
+%>
+<section class="panel p-4" aria-labelledby="pain_curve_heading">
+  <h2 id="pain_curve_heading" class="text-lg font-bold"><%= t(".heading") %></h2>
+  <svg viewBox="0 0 400 172" class="mt-3 w-full <%= pain_class(curve.headache_log.intensity) %>" role="img"
+       aria-label="<%= curve.steps.map { |step| t(".step", time: format_time(curve.headache_log.start_time + step.from.minutes), intensity: step.level) }.join(", ") %>">
+    <% [ 0, 5, 10 ].each do |level| %>
+      <line x1="<%= left %>" x2="<%= right %>" y1="<%= y[level] %>" y2="<%= y[level] %>" stroke="currentColor" stroke-opacity="0.12" />
+      <text x="<%= left - 8 %>" y="<%= y[level] + 4 %>" text-anchor="end" font-size="13" fill="currentColor" fill-opacity="0.7"><%= level %></text>
+    <% end %>
+    <polygon points="<%= left %>,<%= bottom %> <%= outline.join(" ") %> <%= right %>,<%= bottom %>" fill="var(--pain-tint)" fill-opacity="0.7" />
+    <polyline points="<%= outline.join(" ") %>" fill="none" stroke="var(--pain-ink)" stroke-width="2" stroke-linejoin="round" />
+    <% curve.marks.each do |mark| %>
+      <g>
+        <title><%= t(".taken", name: mark.dose.medication.name, time: format_time(mark.dose.taken_at)) %></title>
+        <line x1="<%= x[mark.at] %>" x2="<%= x[mark.at] %>" y1="<%= top %>" y2="<%= bottom + 6 %>" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="<%= x[mark.at] %>" cy="<%= bottom + 13 %>" r="5" fill="<%= mark.dose.medication.display_color %>" />
+      </g>
+    <% end %>
+    <text x="<%= left %>" y="168" font-size="13" fill="currentColor" fill-opacity="0.7"><%= format_time(curve.headache_log.start_time) %></text>
+    <text x="<%= right %>" y="168" text-anchor="end" font-size="13" fill="currentColor" fill-opacity="0.7"><%= format_time(curve.headache_log.start_time + curve.length.minutes) %></text>
+  </svg>
+</section>

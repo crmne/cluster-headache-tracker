@@ -14,9 +14,6 @@ class AiVisibleContent
   IOS_BETA_URL = "https://testflight.apple.com/join/GJsAQqz2"
   FOUNDER_URL = "https://paolino.me"
   CONTACT_EMAIL = "hello@clusterheadachetracker.com"
-  DEMO_VIDEO_EMBED_URL = "https://www.youtube.com/embed/4HlsqANZdv8"
-  DEMO_VIDEO_THUMBNAIL_URL = "https://i.ytimg.com/vi/4HlsqANZdv8/maxresdefault.jpg"
-  DEMO_VIDEO_UPLOAD_DATE = "2024-12-21T13:39:46-08:00"
 
   config = YAML.safe_load(Rails.root.join("config/ai_visible_pages.yml").read)
 
@@ -160,13 +157,11 @@ class AiVisibleContent
 
       if page && translation
         nodes << translated_web_page_schema(page, **translation)
-        nodes << video_schema if page[:slug] == "home"
       elsif page
         nodes << web_page_schema(page)
         nodes << breadcrumb_schema(page)
         nodes << faq_schema(page) if page[:faq].present?
         nodes << how_to_schema(page) if page[:how_to].present?
-        nodes << video_schema if page[:slug] == "home"
       end
 
       {
@@ -431,19 +426,6 @@ class AiVisibleContent
           }
         end
       }
-    end
-
-    def video_schema
-      {
-        "@type" => "VideoObject",
-        "@id" => "#{SITE_URL}/#demo-video",
-        "name" => "Cluster Headache Tracker Demo",
-        "description" => "A short demo of the Cluster Headache Tracker web app.",
-        "embedUrl" => DEMO_VIDEO_EMBED_URL,
-        "thumbnailUrl" => DEMO_VIDEO_THUMBNAIL_URL,
-        "uploadDate" => DEMO_VIDEO_UPLOAD_DATE,
-        "publisher" => { "@id" => ENTITY_ID }
-      }.compact
     end
 
     def medical_page?(page)

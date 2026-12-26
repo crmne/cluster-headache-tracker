@@ -1,0 +1,18 @@
+<%# locals: (form:, headache_log:) %>
+<%= tag.details class: "panel group", open: records_air_pressure?(headache_log) do %>
+  <summary class="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 font-semibold [&::-webkit-details-marker]:hidden">
+    <%= heroicon "cloud", class: "size-6 shrink-0" %>
+    <span class="grow"><%= t("barometric_pressure.form.label") %></span>
+    <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0 transition-transform group-open:rotate-90" %>
+  </summary>
+  <div class="px-4 pb-4">
+    <label class="input h-12 w-full text-base">
+      <%= form.number_field :barometric_pressure, class: "grow", inputmode: "decimal", step: 0.1,
+            min: HeadacheLog::BAROMETRIC_PRESSURE_RANGE.min, max: HeadacheLog::BAROMETRIC_PRESSURE_RANGE.max,
+            placeholder: t("barometric_pressure.form.placeholder"),
+            aria: { label: t("barometric_pressure.form.label"), describedby: "pressure_hint" } %>
+      <span class="text-base-content/70"><%= t("barometric_pressure.unit") %></span>
+    </label>
+    <p id="pressure_hint" class="mt-2 text-sm text-base-content/70"><%= t("barometric_pressure.form.hint") %></p>
+  </div>
+<% end %>

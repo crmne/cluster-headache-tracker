@@ -14,6 +14,6 @@ class Users::PreferencesController < ApplicationController
   private
 
   def preferences_params
-    params.expect(user: [ :locale, :time_format ])
+    params.expect(user: [ :locale, :time_format, :appearance ])
   end
 end

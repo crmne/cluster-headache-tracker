@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto w-full max-w-md py-4 sm:py-12">
+  <%= render "shared/account_heading", heading: t(".heading"), explanation: t(".explanation") %>
+
+  <% if current_user.recovery_code? %>
+    <p class="px-1"><%= t(".replaces") %></p>
+  <% end %>
+  <%#- Shown once in the response, never at an address that can be opened again %>
+  <%= button_to current_user.recovery_code? ? t(".create_another") : t(".create"), recovery_code_path,
+        form: { data: { turbo: false }, class: "mt-5" }, class: "btn btn-primary h-14 w-full text-lg" %>
+  <%= link_to t(".later"), headache_logs_path, class: "btn btn-ghost mt-2 h-12 w-full" %>
+</div>

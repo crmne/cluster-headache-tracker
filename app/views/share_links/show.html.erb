@@ -1,0 +1,77 @@
+<% content_for :title, t(".title") %>
+<% content_for :navbar, t(".title") %>
+<% content_for :narrow, "true" %>
+
+<%= render "shared/back", back_path: headache_logs_path %>
+
+<div class="flex flex-col gap-4">
+  <section id="report" class="panel overflow-hidden" aria-labelledby="report_heading">
+    <div class="p-4">
+      <h2 id="report_heading" class="text-lg font-bold"><%= t(".report") %></h2>
+      <nav class="mt-3 flex flex-wrap gap-2" aria-label="<%= t(".what_to_include") %>">
+        <% @periods.each do |name, from| %>
+          <%= link_to t(".periods.#{name}"), share_link_path(start_time: from), class: "chip", aria: { current: ("true" if @filters == { start_time: from.to_s }) } %>
+        <% end %>
+      </nav>
+      <% custom = @periods.values.none? { |from| @filters == { start_time: from.to_s } } %>
+      <%= tag.details class: "mt-2", open: custom do %>
+        <summary class="chip list-none [&::-webkit-details-marker]:hidden" <%= "aria-current=true" if custom %>><%= t(".custom_dates") %></summary>
+        <%= form_with url: share_link_path, method: :get, class: "mt-3 grid grid-cols-2 gap-3" do |form| %>
+          <div>
+            <%= form.label :start_time, t(".from"), class: "mb-1 block font-semibold" %>
+            <%= form.date_field :start_time, value: @filters[:start_time], class: "input h-12 w-full text-base" %>
+          </div>
+          <div>
+            <%= form.label :end_time, t(".to"), class: "mb-1 block font-semibold" %>
+            <%= form.date_field :end_time, value: @filters[:end_time], class: "input h-12 w-full text-base" %>
+          </div>
+          <%= form.button t(".use_dates"), type: "submit", name: nil, class: "btn btn-outlined col-span-2 h-12" %>
+        <% end %>
+      <% end %>
+      <p class="mt-3 text-base-content/70"><%= report_coverage(@filters, @headache_logs) %></p>
+    </div>
+
+    <div class="divide-y divide-base-content/10 border-t border-base-content/10">
+      <button type="button" class="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-2 text-left hover:bg-base-200 <%= "native-download" if hotwire_native_app? %>"
+              aria-haspopup="dialog" onclick="pdf_report_modal.showModal()">
+        <%= heroicon "document-arrow-down", class: "size-6 shrink-0" %>
+        <span class="grow"><span class="block font-semibold"><%= t("pdf_reports.download.button") %></span><span class="block text-sm text-base-content/70"><%= t(".pdf_explanation") %></span></span>
+        <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0" %>
+      </button>
+      <%= link_to headache_log_print_path(@filters), class: "flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-base-200", data: { turbo: false } do %>
+        <%= heroicon "printer", class: "size-6 shrink-0" %>
+        <span class="grow font-semibold"><%= t(".print") %></span>
+        <%= heroicon "chevron-right", variant: "mini", class: "size-5 shrink-0" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section id="share_link" class="panel p-4" aria-labelledby="share_link_heading" data-controller="share-link bridge--share">
+    <h2 id="share_link_heading" class="text-lg font-bold"><%= t(".link") %></h2>
+    <p class="mt-1 text-base-content/70"><%= t(".link_explanation") %></p>
+
+    <% if @share_token %>
+      <% url = shared_logs_url(token: @share_token.token) %>
+      <template data-share-link-target="shareTemplate"><%= heroicon "share", variant: "mini", class: "size-5" %> <%= t(".share") %></template>
+      <template data-share-link-target="copiedTemplate"><%= heroicon "check", variant: "mini", class: "size-5" %> <%= t(".copied") %></template>
+
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+        <input type="text" readonly value="<%= url %>" autocomplete="off" aria-label="<%= t(".link") %>" class="input h-12 w-full min-w-0 grow" data-share-link-target="input">
+        <button type="button" class="btn btn-primary h-12"
+                data-share-link-target="shareButton" data-bridge--share-target="shareButton"
+                data-action="click->bridge--share#shareViaBridge click->share-link#share"
+                data-share-url="<%= url %>" data-share-title="<%= t(".share_title") %>" data-share-text="<%= t(".share_text") %>">
+          <%= heroicon "share", variant: "mini", class: "size-5" %> <%= t(".share") %>
+        </button>
+      </div>
+      <div class="mt-3 flex items-center justify-between gap-3">
+        <p class="text-sm text-base-content/70"><%= t(".stops_on", date: day_label(@share_token.expires_at.to_date)) %></p>
+        <%= button_to t(".turn_off"), share_link_path, method: :delete, class: "btn btn-outlined h-11" %>
+      </div>
+    <% else %>
+      <%= button_to t(".create_link"), share_link_path, form_class: "mt-3", class: "btn btn-primary h-12 w-full" %>
+    <% end %>
+  </section>
+</div>
+
+<%= render "shared/pdf_report_dialog", url: headache_log_print_path(format: :pdf), filters: @filters %>

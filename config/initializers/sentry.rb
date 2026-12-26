@@ -4,7 +4,7 @@
 #
 # Reports are full, so a problem can be fixed from the report alone: the
 # exception and its message, the request's URL, query, body, and headers, the
-# breadcrumbs leading up to it, the user's id and username
+# breadcrumbs leading up to it, the user's id
 # (ApplicationController), and tags. That can include health data a person
 # was saving when the request failed; the privacy policy says so.
 #

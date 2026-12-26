@@ -51,6 +51,15 @@ class HeadacheLog::CyclesTest < ActiveSupport::TestCase
     assert_equal [ Date.new(2026, 9, 20), Date.new(2026, 10, 1) ], cycles.attack_days
   end
 
+  test "an attack nobody ended doesn't hold the streak at zero for good" do
+    log_attack "2026-09-29 23:30", nil
+
+    cycles = cycles_for
+
+    assert_not cycles.ongoing_attack?
+    assert_equal 3, cycles.current_streak
+  end
+
   test "an attack spanning midnight makes both days attack days" do
     log_attack "2026-09-10 23:30", "2026-09-11 00:45", intensity: 8
 

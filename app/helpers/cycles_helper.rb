@@ -1,5 +1,5 @@
 module CyclesHelper
-  HEATMAP_LEVEL_CLASSES = [ "bg-base-300", "bg-error/30", "bg-error/50", "bg-error/75", "bg-error" ].freeze
+  HEATMAP_LEVEL_CLASSES = [ "bg-base-300", "bg-primary/25", "bg-primary/45", "bg-primary/85 text-primary-content", "bg-primary text-primary-content" ].freeze
 
   # Weeks of days for the attack calendar: the last year up to today, or up to
   # the last attack when the logs shown are older than that (a filtered report).

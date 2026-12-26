@@ -1,6 +1,6 @@
-<section class="flex flex-col gap-5" aria-labelledby="start_attack_heading">
+<section class="flex flex-col gap-6" aria-labelledby="start_attack_heading">
   <header class="text-center">
-    <h1 id="start_attack_heading" class="text-3xl sm:text-4xl font-black"><%= t(".heading") %></h1>
+    <h1 id="start_attack_heading" class="text-3xl sm:text-4xl font-bold"><%= t(".heading") %></h1>
     <p class="mt-1 text-lg text-base-content/70"><%= t(".instructions") %></p>
   </header>
 
@@ -13,15 +13,30 @@
           <%= form.button intensity,
                 name: "intensity",
                 value: intensity,
-                class: "btn #{intensity_button_class(intensity)} h-24 sm:h-28 text-3xl sm:text-4xl font-black rounded-box shadow-md",
+                class: "btn #{intensity_button_class(intensity)} h-28 text-3xl sm:text-4xl font-bold rounded-box border-0 shadow-none",
                 aria: { label: t(".start_with_intensity", intensity: intensity) } %>
         <% end %>
       </div>
 
-      <div class="mt-2 flex justify-between text-sm font-semibold text-base-content/70" aria-hidden="true">
+      <div class="mt-2 flex justify-between text-base text-base-content/70" aria-hidden="true">
         <span><%= t(".mild") %></span>
         <span><%= t(".unbearable") %></span>
       </div>
     </fieldset>
   <% end %>
+
+  <%= button_to t(".only_a_shadow"), shadows_path, class: "btn btn-outlined h-14 w-full text-lg" %>
+
+  <nav class="panel divide-y divide-base-content/10 overflow-hidden" aria-label="<%= t(".otherwise") %>">
+    <%= link_to new_headache_log_path(past: 1), class: "flex min-h-18 items-center gap-3 px-4 text-lg font-semibold hover:bg-base-200" do %>
+      <%= heroicon "clock", class: "size-6" %>
+      <span class="grow"><%= t(".past_attack") %></span>
+      <%= heroicon "chevron-right", variant: "mini", class: "size-5 text-base-content/70" %>
+    <% end %>
+    <%= link_to new_medication_dose_path, class: "flex min-h-18 items-center gap-3 px-4 text-lg font-semibold hover:bg-base-200" do %>
+      <%= heroicon "beaker", class: "size-6" %>
+      <span class="grow"><%= t("medications.navigation.log_dose") %></span>
+      <%= heroicon "chevron-right", variant: "mini", class: "size-5 text-base-content/70" %>
+    <% end %>
+  </nav>
 </section>

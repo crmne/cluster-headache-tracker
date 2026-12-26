@@ -1,6 +1,9 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
+  # What signs the reminders browsers show (PushSubscription): a public_key and private_key
+  config.x.web_push = Rails.application.credentials.web_push
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.
@@ -94,15 +97,18 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = true
   config.action_mailer.perform_deliveries = true
   config.action_mailer.delivery_method = :smtp
+  config.action_mailer.delivery_job = "MailDeliveryJob"
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "clusterheadachetracker.com" }
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
+  # Amazon SES in Frankfurt, with an SMTP user allowed to send as this domain only
+  # (crmne/terraform, aws/ses_clusterheadachetracker.tf). Replies still reach
+  # hello@ through Forward Email.
   config.action_mailer.smtp_settings = {
-    user_name: Rails.application.credentials.dig(:smtp, :user_name),
-    password: Rails.application.credentials.dig(:smtp, :password),
-    address: "smtp.forwardemail.net",
+    user_name: Rails.application.credentials.dig(:ses, :user_name),
+    password: Rails.application.credentials.dig(:ses, :password),
+    address: "email-smtp.eu-central-1.amazonaws.com",
     port: 587,
     authentication: :plain,
     enable_starttls_auto: true

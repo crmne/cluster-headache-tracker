@@ -1,0 +1,9 @@
+<%# locals: (insights:) %>
+<section id="medication_insights" class="panel p-4 print:break-inside-avoid" aria-labelledby="medication_insights_heading">
+  <h2 id="medication_insights_heading" class="mb-3 text-lg font-bold"><%= t("charts.charts.taken") %></h2>
+  <ul class="space-y-4">
+    <% insights.summaries.each do |summary| %>
+      <li><%= render "charts/treatment", summary: summary %></li>
+    <% end %>
+  </ul>
+</section>

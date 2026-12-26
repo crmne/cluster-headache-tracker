@@ -15,7 +15,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     follow_redirect! headers: native_headers
 
     assert_select "#flash-messages[hidden]" do
-      assert_select "[data-controller='bridge--toast'][data-bridge-message='Headache log was successfully updated.']"
+      assert_select "[data-controller='bridge--toast'][data-bridge-message='Attack saved.']"
       assert_select "[data-controller='bridge--haptic'][data-bridge-feedback='success']"
     end
     assert_select ".alert-success", count: 0
@@ -25,7 +25,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     patch headache_log_url(@headache_log), params: { headache_log: { intensity: 4 } }, headers: native_headers(components: %w[ button ])
     follow_redirect! headers: native_headers(components: %w[ button ])
 
-    assert_select ".alert-success", text: /successfully updated/
+    assert_select ".alert-success", text: "Attack saved."
     assert_select "[data-controller='bridge--toast']", count: 0
     assert_select "[data-controller='bridge--haptic']", count: 0
   end
@@ -34,7 +34,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     patch headache_log_url(@headache_log), params: { headache_log: { intensity: 4 } }
     follow_redirect!
 
-    assert_select ".alert-success", text: /successfully updated/
+    assert_select ".alert-success", text: "Attack saved."
     assert_select "[data-controller~='bridge--toast']", count: 0
   end
 
@@ -63,10 +63,10 @@ class NativeAppTest < ActionDispatch::IntegrationTest
   end
 
   test "log forms put their submit button in the native navigation bar" do
-    get new_headache_log_url, headers: native_headers
+    get new_headache_log_url(past: 1), headers: native_headers
 
     assert_select "form#headache_log[data-controller='bridge--form']" do
-      assert_select "[type=submit][data-bridge--form-target='submit'][data-bridge-title='Create']"
+      assert_select "[type=submit][data-bridge--form-target='submit'][data-bridge-title='Save']"
     end
     assert_select "[data-controller='bridge--button']", count: 0
     assert_select "a", text: "Back", count: 0
@@ -75,7 +75,7 @@ class NativeAppTest < ActionDispatch::IntegrationTest
   test "log forms fall back to a native button when the app has no form component" do
     get edit_headache_log_url(@headache_log), headers: native_headers(components: %w[ button ])
 
-    assert_select "[data-controller='bridge--button'][data-bridge-title='Update']"
+    assert_select "[data-controller='bridge--button'][data-bridge-title='Save']"
   end
 
   test "log details move their actions into a native menu" do
@@ -163,7 +163,58 @@ class NativeAppTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='bridge--button'][data-bridge-native-action='print']"
   end
 
+  test "the New tab starts an attack, and leads to the form for a past one" do
+    get new_headache_log_path, headers: android_headers(version: "2.1.1")
+
+    assert_select "form#start_attack button[name=intensity]", count: 10
+    assert_select "form#headache_log", count: 0
+    assert_select "a[href=?]", new_headache_log_path(past: 1)
+    assert_select "[data-controller~='bridge--form'], [data-controller~='bridge--button'], [data-controller~='bridge--alert']", count: 0
+
+    get new_headache_log_path(past: 1), headers: android_headers(version: "2.1.1")
+    assert_select "form#headache_log"
+  end
+
+  test "Account offers light or dark except in Android 2.0 and 2.1" do
+    choice = "#preferences input[value=dark]"
+
+    get settings_path, headers: android_headers(version: "2.1.1")
+    assert_response :success
+    assert_select choice, count: 0
+
+    get settings_path, headers: android_headers(version: "2.2.0")
+    assert_select choice
+
+    get settings_path
+    assert_select choice
+  end
+
+  test "forms leave out what crashes Android 2.0 and 2.1" do
+    paths = [ new_headache_log_path(past: 1), edit_headache_log_path(@headache_log), new_medication_path, new_medication_dose_path ]
+
+    paths.each do |path|
+      get path, headers: android_headers(version: "2.1.1")
+
+      assert_response :success
+      assert_select "[data-controller~='bridge--form'], [data-controller~='bridge--button'], [data-controller~='bridge--alert']", { count: 0 }, path
+      assert_select "form input[type=submit]", { minimum: 1 }, path
+    end
+  end
+
+  test "forms keep their native buttons in later Android apps" do
+    get new_headache_log_path(past: 1), headers: android_headers(version: "2.2.0")
+    assert_select "form[data-controller='bridge--form']"
+    assert_select "body[data-controller='bridge--theme bridge--alert']"
+
+    get new_medication_dose_path, headers: android_headers(version: "2.2.0")
+    assert_select "[data-controller='bridge--button']"
+  end
+
   private
+    def android_headers(version:)
+      { "User-Agent" => "ClusterHeadacheTracker; platform=android; version=#{version}; build=1; Hotwire Native Android; Turbo Native Android; bridge-components: [#{ALL_COMPONENTS.join(" ")}]" }
+    end
+
     def native_headers(components: ALL_COMPONENTS)
       { "User-Agent" => "ClusterHeadacheTracker; platform=ios; version=1.2.0; build=12; Hotwire Native iOS; Turbo Native iOS; bridge-components: [#{components.join(" ")}]" }
     end

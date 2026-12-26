@@ -1,253 +1,73 @@
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
-<% content_for :web_button do %>
-  <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "btn" %>
-<% end %>
+<% content_for :narrow, "true" %>
 <% content_for :hotwire_button do %>
   <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "btn",
-      data: {
-        controller: "bridge--button",
-        bridge_title: t(".sign_out"),
-        bridge_native_action: "sign-out"
-      } %>
+        data: { controller: "bridge--button", bridge_title: t(".sign_out"), bridge_native_action: "sign-out" } %>
 <% end %>
 
-<!-- Language and Time Section -->
-<div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 mb-4" id="preferences">
-  <div class="card-body p-3 sm:p-4">
-    <h2 class="text-sm sm:text-base font-semibold flex items-center gap-2 mb-3">
-      <%= heroicon "language", variant: "mini", class: "w-4 h-4 text-secondary" %>
-      <%= t(".preferences.title") %>
-    </h2>
-    <%= form_with model: current_user, url: settings_preferences_path, method: :patch, class: "grid grid-cols-1 md:grid-cols-2 gap-3" do |form| %>
-      <div class="bg-base-200/50 rounded-lg p-3">
-        <%= form.label :locale, t(".preferences.language"), class: "text-sm font-semibold mb-2 block" %>
-        <%= form.select :locale,
-              [ [ t(".preferences.automatic_language"), "" ] ] + I18n.available_locales.map { |locale| [ language_name(locale), locale ] },
-              {},
-              class: "select select-bordered w-full" %>
-        <p class="text-xs text-base-content/60 mt-2"><%= t(".preferences.automatic_language_hint") %></p>
-      </div>
-
-      <fieldset class="bg-base-200/50 rounded-lg p-3">
-        <legend class="text-sm font-semibold mb-2 float-left w-full"><%= t(".preferences.time_format") %></legend>
-        <div class="flex flex-col gap-1 clear-both">
-          <label class="label cursor-pointer justify-start gap-3 py-2">
-            <%= form.radio_button :time_format, "", checked: current_user.time_format.nil?, class: "radio radio-sm" %>
-            <span><%= t(".preferences.automatic_time_format") %></span>
-          </label>
-          <label class="label cursor-pointer justify-start gap-3 py-2">
-            <%= form.radio_button :time_format, "12h", class: "radio radio-sm" %>
-            <span><%= t(".preferences.twelve_hour", example: l(Time.zone.parse("19:05"), format: :time_12h)) %></span>
-          </label>
-          <label class="label cursor-pointer justify-start gap-3 py-2">
-            <%= form.radio_button :time_format, "24h", class: "radio radio-sm" %>
-            <span><%= t(".preferences.twenty_four_hour", example: l(Time.zone.parse("19:05"), format: :time_24h)) %></span>
-          </label>
-        </div>
-      </fieldset>
-
-      <div class="md:col-span-2">
-        <%= form.submit t(".preferences.save"), class: "btn btn-primary btn-sm w-full md:w-auto" %>
-      </div>
+<div class="flex flex-col gap-6">
+  <%= render "users/settings/section", id: "you", heading: t("users.settings.show.you") do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.username"), value: current_user.username_in_database, open: controller_name == "usernames" do %>
+      <%= render "users/settings/username" %>
     <% end %>
-  </div>
-</div>
-
-<!-- Data Management Section -->
-<% unless native_app_with_tabs? %>
-  <div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 mb-4">
-    <div class="card-body p-3 sm:p-4">
-      <h2 class="text-sm sm:text-base font-semibold flex items-center gap-2 mb-3">
-        <%= heroicon "circle-stack", variant: "mini", class: "w-4 h-4 text-primary" %>
-        <%= t(".data_management.title") %>
-      </h2>
-      <div class="flex flex-col sm:flex-row gap-2">
-        <button onclick="import_modal.showModal()" class="btn btn-outline btn-sm">
-          <%= heroicon "arrow-up-tray", variant: "mini", class: "w-4 h-4" %>
-          <%= t(".data_management.import") %>
-        </button>
-        <%= link_to headache_log_export_path(format: :csv),
-                    class: "btn btn-primary btn-sm",
-                    data: {
-                      controller: "download",
-                      download_url_value: headache_log_export_path(format: :csv),
-                      action: "click->download#export"
-                    } do %>
-          <%= heroicon "arrow-down-tray", variant: "mini", class: "w-4 h-4" %>
-          <%= t(".data_management.export") %>
-        <% end %>
-        <%= link_to medication_dose_export_path(format: :csv),
-                    class: "btn btn-outline btn-sm",
-                    data: {
-                      controller: "download",
-                      download_url_value: medication_dose_export_path(format: :csv),
-                      action: "click->download#export"
-                    } do %>
-          <%= heroicon "arrow-down-tray", variant: "mini", class: "w-4 h-4" %>
-          <%= t("medication_doses.export.button") %>
-        <% end %>
-      </div>
-    </div>
-  </div>
-<% end %>
-
-<!-- User Management Section -->
-<div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 mb-4">
-  <div class="card-body p-3 sm:p-4">
-    <h2 class="text-sm sm:text-base font-semibold flex items-center gap-2 mb-3">
-      <%= heroicon "user-circle", variant: "mini", class: "w-4 h-4 text-accent" %>
-      <%= t(".account.title") %>
-    </h2>
-    <% if current_user.errors.any? %>
-      <div class="alert alert-error mb-3">
-        <%= heroicon "x-circle", variant: "mini", class: "w-5 h-5" %>
-        <ul class="list-disc list-inside">
-          <% current_user.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
+    <%= render "users/settings/setting", label: t("users.settings.show.password"), open: controller_name == "passwords" do %>
+      <%= render "users/settings/password" %>
     <% end %>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-      <%= form_for(current_user, url: settings_username_path, method: :patch) do |f| %>
-        <div class="bg-base-200/50 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-3"><%= t(".account.update_username") %></h3>
+    <%= render "users/settings/link", label: t("users.settings.show.recovery_code"), path: recovery_code_path, value: current_user.recovery_code? ? t("users.settings.show.recovery_code_created") : t("users.settings.show.create_one") %>
+  <% end %>
 
-          <div class="space-y-3">
-            <div>
-              <label class="text-xs text-base-content/60 mb-1 block"><%= t(".account.new_username") %></label>
-              <%= f.text_field :username, class: "input input-bordered input-sm w-full" %>
-            </div>
+  <% if PushSubscription.available? && !hotwire_native_app? %>
+    <%= render "users/settings/reminders" %>
+  <% end %>
 
-            <div>
-              <label class="text-xs text-base-content/60 mb-1 block"><%= t(".account.current_password") %> <span class="text-error"><%= t(".account.required") %></span></label>
-              <%= f.password_field :current_password, class: "input input-bordered input-sm w-full" %>
-            </div>
-
-            <div class="mt-3">
-              <%= f.submit t(".account.update_username"), class: "btn btn-primary btn-sm w-full" %>
-            </div>
-          </div>
-        </div>
+  <%= render "users/settings/section", id: "preferences", heading: t("users.settings.show.display") do %>
+    <%= render "users/settings/setting", label: t("users.settings.show.language"), value: current_user.locale_in_database ? language_name(current_user.locale_in_database) : t("users.settings.show.automatic") do %>
+      <%= render "users/settings/choices", name: :locale, current: current_user.locale,
+            choices: { "" => t("users.settings.show.automatic") }.merge(I18n.available_locales.to_h { |locale| [ locale.to_s, language_name(locale) ] }) %>
+      <p class="mt-3 text-sm text-base-content/70"><%= t("users.settings.show.automatic_language") %></p>
+    <% end %>
+    <%= render "users/settings/setting", label: t("users.settings.show.time"), value: { "12h" => t("users.settings.show.twelve_hour"), "24h" => t("users.settings.show.twenty_four_hour") }.fetch(current_user.time_format, t("users.settings.show.automatic")) do %>
+      <%= render "users/settings/choices", name: :time_format, current: current_user.time_format,
+            choices: { "" => t("users.settings.show.automatic"), "12h" => t("users.settings.show.twelve_hour"), "24h" => t("users.settings.show.twenty_four_hour") } %>
+      <p class="mt-3 text-sm text-base-content/70"><%= t("users.settings.show.automatic_time") %></p>
+    <% end %>
+    <% if appearance_choice? %>
+      <%= render "users/settings/setting", label: t("users.settings.show.appearance"), value: t("users.settings.show.appearances.#{current_user.appearance_in_database || "automatic"}") do %>
+        <%= render "users/settings/choices", name: :appearance, current: current_user.appearance,
+              choices: [ nil, *User::APPEARANCES ].to_h { |appearance| [ appearance.to_s, t("users.settings.show.appearances.#{appearance || "automatic"}") ] } %>
       <% end %>
+    <% end %>
+  <% end %>
 
-      <%= form_for(current_user, url: settings_password_path, method: :patch) do |f| %>
-        <div class="bg-base-200/50 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-3"><%= t(".account.update_password") %></h3>
-
-          <div class="space-y-3">
-            <div>
-              <label class="text-xs text-base-content/60 mb-1 block"><%= t(".account.current_password") %> <span class="text-error"><%= t(".account.required") %></span></label>
-              <%= f.password_field :current_password, class: "input input-bordered input-sm w-full" %>
-            </div>
-
-            <div>
-              <label class="text-xs text-base-content/60 mb-1 block">
-                <%= t(".account.new_password") %>
-                <% if @minimum_password_length %>
-                  <span class="text-info"><%= t(".account.minimum_password_length", count: @minimum_password_length) %></span>
-                <% end %>
-              </label>
-              <%= f.password_field :password, class: "input input-bordered input-sm w-full" %>
-            </div>
-
-            <div>
-              <label class="text-xs text-base-content/60 mb-1 block"><%= t(".account.confirm_new_password") %></label>
-              <%= f.password_field :password_confirmation, class: "input input-bordered input-sm w-full" %>
-            </div>
-
-            <div class="mt-3">
-              <%= f.submit t(".account.update_password"), class: "btn btn-primary btn-sm w-full" %>
-            </div>
-          </div>
-        </div>
+  <% unless native_app_with_tabs? %>
+    <%= render "users/settings/section", id: "your_data", heading: t("users.settings.show.your_data") do %>
+      <%= render "users/settings/setting", label: t("users.settings.show.import"), value: "Migraine Buddy, CSV" do %>
+        <%= render "users/settings/import" %>
       <% end %>
-    </div>
-  </div>
-</div>
-
-<!-- About Section -->
-<div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 mb-4" id="about">
-  <div class="card-body p-3 sm:p-4">
-    <h2 class="text-sm sm:text-base font-semibold flex items-center gap-2 mb-3">
-      <%= heroicon "information-circle", variant: "mini", class: "w-4 h-4 text-info" %>
-      <%= t(".about.title") %>
-    </h2>
-    <div class="bg-base-200/50 rounded-lg p-3 mb-3">
-      <h3 class="text-sm font-semibold mb-1"><%= t("home.medical_disclaimer.title") %></h3>
-      <p class="text-xs text-base-content/70"><%= t("home.medical_disclaimer.body") %></p>
-    </div>
-    <ul class="text-sm space-y-1">
-      <li><%= link_to t(".about.privacy_policy"), privacy_policy_path(locale: nil), class: "link" %></li>
-      <li><%= link_to t(".about.help"), faq_path(locale: nil), class: "link" %></li>
-      <li><%= link_to t(".about.imprint"), imprint_path(locale: nil), class: "link" %></li>
-      <li><%= mail_to AiVisibleContent::CONTACT_EMAIL, t(".about.contact"), class: "link" %></li>
-    </ul>
-  </div>
-</div>
-
-<!-- Delete Account Section -->
-<div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 mb-4" id="delete_account">
-  <div class="card-body p-3 sm:p-4">
-    <h2 class="text-sm sm:text-base font-semibold flex items-center gap-2 mb-3">
-      <%= heroicon "trash", variant: "mini", class: "w-4 h-4 text-error" %>
-      <%= t(".delete_account.title") %>
-    </h2>
-    <p class="text-xs text-base-content/70 mb-3"><%= t(".delete_account.explanation") %></p>
-    <% if @account_deletion_failed %>
-      <div class="alert alert-error mb-3" role="alert">
-        <%= heroicon "x-circle", variant: "mini", class: "w-5 h-5" %>
-        <span><%= t(".delete_account.wrong_password") %></span>
-      </div>
+      <%= render "users/settings/link", label: t("users.settings.show.export_attacks"), path: headache_log_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <%= render "users/settings/link", label: t("users.settings.show.export_doses"), path: medication_dose_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <% if current_user.shadows.any? %>
+        <%= render "users/settings/link", label: t("users.settings.show.export_shadows"), path: shadow_export_path(format: :csv), value: "CSV", data: { turbo: false } %>
+      <% end %>
     <% end %>
-    <%= form_with url: settings_account_path, method: :delete, scope: :user,
-          data: { turbo_confirm: t(".delete_account.confirmation"), bridge_confirm: t(".delete_account.submit") }, class: "space-y-3 sm:max-w-sm" do |form| %>
-      <div>
-        <%= form.label :current_password, t(".account.current_password"), class: "text-xs text-base-content/60 mb-1 block", for: "delete_account_current_password" %>
-        <%= form.password_field :current_password, id: "delete_account_current_password", autocomplete: "current-password", required: true,
-              class: "input input-bordered input-sm w-full", aria: { invalid: @account_deletion_failed.present? } %>
-      </div>
-      <%= form.submit t(".delete_account.submit"), class: "btn btn-outline btn-error btn-sm w-full sm:w-auto" %>
+  <% end %>
+
+  <div id="about">
+    <%= render "users/settings/section", id: "about_links", heading: t("users.settings.show.about") do %>
+      <%= render "users/settings/link", label: t("users.settings.show.help"), path: faq_path(locale: nil) %>
+      <% if !native_app_with_tabs? || native_app_with_medications_tab? %>
+        <%= render "users/settings/link", label: t("layout.navbar.feedback"), path: feedback_path %>
+      <% end %>
+      <%= render "users/settings/link", label: t("users.settings.show.contact"), path: "mailto:#{AiVisibleContent::CONTACT_EMAIL}" %>
+      <%= render "users/settings/link", label: t("users.settings.show.privacy_policy"), path: privacy_policy_path(locale: nil) %>
+      <%= render "users/settings/link", label: t("users.settings.show.imprint"), path: imprint_path(locale: nil) %>
     <% end %>
+    <p class="mt-3 px-1 text-sm text-base-content/70"><strong><%= t("home.medical_disclaimer.title") %>.</strong> <%= t("home.medical_disclaimer.body") %></p>
   </div>
+
+  <% unless hotwire_native_app? %>
+    <%= button_to t("users.settings.show.sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outlined h-14 w-full text-lg" %>
+  <% end %>
+  <%= render "users/settings/delete_account" %>
 </div>
-
-<!-- Import Modal -->
-<dialog id="import_modal" class="modal">
-  <div class="modal-box">
-    <h3 class="text-base font-semibold mb-4 flex items-center gap-2">
-      <%= heroicon "arrow-up-tray", variant: "mini", class: "w-5 h-5 text-primary" %>
-      <%= t(".import.title") %>
-    </h3>
-
-    <div class="bg-info/10 rounded-lg p-3 mb-4">
-      <h4 class="text-sm font-semibold mb-2 flex items-center gap-2">
-        <%= heroicon "information-circle", variant: "mini", class: "w-4 h-4 text-info" %>
-        <%= t(".import.format_title") %>
-      </h4>
-      <p class="text-xs text-base-content/70 mb-2"><%= t(".import.format_description") %></p>
-      <div class="bg-base-300 p-2 rounded text-xs font-mono">
-        start_time, end_time, intensity, medication, triggers, notes
-      </div>
-      <p class="text-xs text-base-content/70 mt-2"><%= t(".import.exported_files_work") %></p>
-      <p class="text-xs text-base-content/70 mt-2"><%= t("headache_log_imports.modal.migraine_buddy") %></p>
-      <p class="text-xs text-base-content/70 mt-2"><%= t("medication_doses.export.import_hint") %></p>
-    </div>
-
-    <%= form_tag headache_log_import_path, multipart: true do %>
-      <div class="bg-base-200/50 rounded-lg p-3">
-        <h4 class="text-sm font-semibold mb-2"><%= t(".import.select_file") %></h4>
-        <%= file_field_tag :file, accept: '.csv', class: "file-input file-input-bordered file-input-sm w-full" %>
-      </div>
-
-      <div class="modal-action">
-        <%= submit_tag t(".import.submit"), class: "btn btn-primary btn-sm" %>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="import_modal.close()"><%= t(".import.cancel") %></button>
-      </div>
-    <% end %>
-  </div>
-  <form method="dialog" class="modal-backdrop">
-    <button><%= t(".import.close") %></button>
-  </form>
-</dialog>

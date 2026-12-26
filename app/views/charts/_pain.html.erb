@@ -1,0 +1,22 @@
+<%# locals: (charts:) %>
+<section id="pain_chart" class="panel p-4 print:break-inside-avoid" aria-labelledby="pain_chart_heading">
+  <h2 id="pain_chart_heading" class="mb-4 text-lg font-bold"><%= t("charts.pain.heading") %></h2>
+  <div role="img" aria-label="<%= t("charts.pain.description", count: charts.attacks, average: number_with_precision(charts.average_pain, precision: 1, strip_insignificant_zeros: true)) %>">
+    <div class="chart-plot relative ml-7 mr-1.5 h-36">
+      <% [ 0, 5, 10 ].each do |level| %>
+        <div class="absolute inset-x-0 border-t border-base-content/15" style="bottom: <%= level * 10 %>%">
+          <span class="absolute right-full mr-2 -translate-y-1/2 text-xs text-base-content/70"><%= level %></span>
+        </div>
+      <% end %>
+      <% charts.dots.each do |dot| %>
+        <span class="absolute <%= charts.attacks > 100 ? "size-2" : "size-3" %> -translate-x-1/2 translate-y-1/2 rounded-full bg-primary/75 ring-1 ring-base-100"
+              style="left: <%= (dot.position * 100).round(1) %>%; bottom: <%= dot.headache_log.intensity * 10 %>%"
+              title="<%= l dot.headache_log.start_time.to_date, format: :long_date %>: <%= dot.headache_log.intensity %>/10"></span>
+      <% end %>
+    </div>
+    <div class="ml-7 mt-2 flex justify-between text-xs text-base-content/70">
+      <span><%= day_label(charts.from) %></span>
+      <span><%= day_label(charts.to) %></span>
+    </div>
+  </div>
+</section>

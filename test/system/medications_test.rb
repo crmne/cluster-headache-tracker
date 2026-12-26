@@ -12,40 +12,42 @@ class MedicationsTest < ApplicationSystemTestCase
   test "one tap adds a dose taken now to a new attack" do
     visit new_headache_log_url
 
+    find(".chip-level", text: "7").click
     click_on "Oxygen"
     within "[data-medication-picker-target=doses]" do
-      assert_selector ".medication-tag", text: "Oxygen"
+      assert_selector "[data-medication-picker-field=label]", text: "Oxygen"
       assert_field "Flow rate (L/min)", with: "15"
       fill_in "Duration (minutes)", with: "20"
     end
 
-    click_button "Create Headache log"
+    click_button "Save attack"
 
-    assert_text "Headache log was successfully created."
+    assert_text "Attack saved."
     log = @user.headache_logs.order(:created_at).last
     dose = log.medication_doses.sole
     assert_equal [ medications(:oxygen), 15, 20 ], [ dose.medication, dose.amount, dose.duration_minutes ]
     assert_in_delta Time.zone.parse(Time.now.strftime("%Y-%m-%d %H:%M")), dose.taken_at, 2.minutes
-    assert_selector "##{dom_id(log)} .medication-tag", text: "Oxygen · 15 L/min · 20 min"
+    assert_selector "##{dom_id(log)}", text: "Oxygen"
   end
 
   test "creates a new medication from the picker and removes a dose before saving" do
     visit new_headache_log_url
 
+    find(".chip-level", text: "7").click
     click_on "Sumatriptan"
-    click_button "New"
+    click_button "Another"
     fill_in "new_medication_name", with: "Lidocaine"
     click_button "Add"
 
     within "[data-medication-picker-target=doses]" do
-      assert_selector ".medication-tag", text: "Lidocaine"
+      assert_selector "[data-medication-picker-field=label]", text: "Lidocaine"
       click_button "Remove Sumatriptan"
-      assert_no_selector ".medication-tag", text: "Sumatriptan"
+      assert_no_selector "[data-medication-picker-field=label]", text: "Sumatriptan"
     end
 
-    click_button "Create Headache log"
+    click_button "Save attack"
 
-    assert_text "Headache log was successfully created."
+    assert_text "Attack saved."
     assert @user.medications.named("Lidocaine").abortive?
     assert_equal [ "Lidocaine" ], @user.headache_logs.order(:created_at).last.medication_doses.map { |dose| dose.medication.name }
   end
@@ -55,9 +57,9 @@ class MedicationsTest < ApplicationSystemTestCase
     visit edit_headache_log_url(log)
 
     click_button "Remove Oxygen"
-    click_button "Update Headache log"
+    click_button "Save attack"
 
-    assert_text "Headache log was successfully updated."
+    assert_text "Attack saved."
     assert_equal [ "Sumatriptan" ], log.reload.medication_doses.map { |dose| dose.medication.name }
   end
 
@@ -120,7 +122,40 @@ class MedicationsTest < ApplicationSystemTestCase
     assert_text "Verapamil dose logged."
 
     visit timeline_url
-    assert_selector "#timeline .medication-tag", text: "Verapamil · 240 mg"
-    assert_selector "#timeline .medication-tag", text: "Oxygen · 15 L/min · 15 min"
+    assert_selector "#timeline", text: "Verapamil 240 mg"
+    assert_selector "#timeline a", text: "Oxygen"
+  end
+
+  test "logging a dose taken an hour ago, with its usual amount" do
+    visit new_medication_dose_url
+
+    find("label.chip", text: "Sumatriptan").click
+    assert_field "Amount", with: "6"
+    assert_field "Unit", with: "mg"
+    assert_no_field "Duration (minutes)"
+
+    click_button "An hour ago"
+    find("label.chip", text: "Helped").click
+    fill_in "Minutes until relief", with: "12"
+    click_button "Save dose"
+
+    assert_text "Sumatriptan dose logged."
+    assert_current_path timeline_path
+    dose = @user.medication_doses.order(:created_at).last
+    assert_equal [ 6, "helped", 12 ], [ dose.amount, dose.effectiveness, dose.minutes_to_relief ]
+    assert_in_delta Time.zone.parse(1.hour.ago.localtime.strftime("%Y-%m-%d %H:%M")), dose.taken_at, 2.minutes
+  end
+
+  test "logging a dose of something new" do
+    visit new_medication_dose_url
+
+    find("label.chip", text: "Another").click
+    fill_in "Name", with: "Melatonin"
+    fill_in "Amount", with: "10"
+    fill_in "Unit", with: "mg"
+    click_button "Save dose"
+
+    assert_text "Melatonin dose logged."
+    assert_equal [ "Melatonin", 10, "mg" ], @user.medication_doses.order(:created_at).last.then { |dose| [ dose.medication.name, dose.amount, dose.unit ] }
   end
 end

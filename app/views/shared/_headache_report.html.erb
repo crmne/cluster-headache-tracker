@@ -7,8 +7,8 @@
 <% generated_on = local_assigns.fetch(:generated_on) { Current.today } %>
 
 <% if show_filters %>
-  <div class="print:hidden join join-vertical w-full mb-4">
-    <%= render "shared/filter_form", user: user %>
+  <div class="mb-4 print:hidden">
+    <%= render "shared/filter_form", url: request.path, user: user %>
   </div>
 <% end %>
 
@@ -19,12 +19,10 @@
 
 <%= render "shared/print_instructions_modal" if show_print_instructions %>
 
-<%= render "headache_logs/stats", headache_logs: headache_logs %>
-
 <h2 class="text-2xl font-bold mb-4"><%= t(".analysis") %></h2>
-<%= render partial: 'shared/charts', locals: { headache_logs: headache_logs, chart_data: chart_data, medication_insights: local_assigns[:medication_insights] } %>
+<%= render "charts/charts", charts: charts, shadows: local_assigns.fetch(:shadows, []), cycles: headache_logs.cycles, medication_insights: local_assigns[:medication_insights] %>
 
 <h2 class="text-2xl font-bold mb-4 mt-8"><%= t(".entries") %></h2>
 <%= turbo_stream_from user, "headache_logs" if live_updates %>
-<%= render "headache_logs/table", headache_logs: headache_logs, hide_actions: true %>
+<%= render "headache_logs/entries", headache_logs: headache_logs if headache_logs.any? %>
 <%= render "shared/report_photos", headache_logs: headache_logs if show_photos %>

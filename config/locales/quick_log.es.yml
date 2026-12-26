@@ -1,15 +1,10 @@
 es:
-  time:
-    formats:
-      attack_start: "%H:%M"
-
   current_attacks:
     show:
       title: "Ataque actual"
     create:
       invalid_intensity: "Elige una intensidad del dolor del 1 al 10."
     destroy:
-      ended: "Ataque finalizado."
       nothing_ongoing: "No hay ningún ataque en curso."
     start:
       heading: "Iniciar ataque ahora"
@@ -19,22 +14,12 @@ es:
       mild: "Leve"
       unbearable: "Insoportable"
     ongoing:
-      badge: "En curso"
       heading: "Ataque en curso"
-      started_at: "Empezó a las %{time}"
-      intensity: "Dolor %{intensity}/10"
       elapsed: "Tiempo transcurrido"
-      days: "días"
-      hours: "horas"
-      minutes: "min"
-      seconds: "seg"
-      end: "Finalizar ataque ahora"
-      add_details: "Añadir detalles"
 
   headache_logs:
     quick:
       title: "Registro rápido"
-      full_form: "Usar el formulario completo"
 
   application:
     keyboard_shortcuts:

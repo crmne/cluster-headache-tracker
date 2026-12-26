@@ -1,7 +1,12 @@
-
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
+<% content_for :narrow, "true" %>
 
 <%= render "shared/back", back_path: headache_logs_path %>
+
+<p class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+  <span class="text-base-content/70"><%= t(".happening_now") %></span>
+  <%= link_to t("headache_logs.index.start_attack"), current_attack_path, class: "btn btn-primary" %>
+</p>
 
 <%= render 'form', headache_log: @headache_log %>

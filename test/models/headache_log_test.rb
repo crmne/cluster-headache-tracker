@@ -53,58 +53,6 @@ class HeadacheLogTest < ActiveSupport::TestCase
     assert_not_includes filtered_logs, headache_logs(:one)
   end
 
-  test "chart_data buckets attacks into two-hour windows with average intensity" do
-    logs = [
-      chart_log(start_time: "2024-03-01 03:30", intensity: 6),
-      chart_log(start_time: "2024-03-02 02:10", intensity: 8)
-    ]
-
-    bucket = HeadacheLog.chart_data_for(logs)[:hourly_data][1]
-
-    assert_equal 2, bucket[:start_hour]
-    assert_equal 2, bucket[:frequency]
-    assert_equal 7.0, bucket[:avg_intensity]
-  end
-
-  test "chart_data rounds durations to hundredths and skips ongoing attacks" do
-    logs = [
-      chart_log(start_time: "2024-03-01 01:00", end_time: "2024-03-01 02:40", intensity: 7),
-      chart_log(start_time: "2024-03-02 01:00", intensity: 5)
-    ]
-
-    duration_data = HeadacheLog.chart_data_for(logs)[:duration_data]
-
-    assert_equal 1, duration_data.size
-    assert_equal 1.67, duration_data.first[:y]
-    assert_equal 7, duration_data.first[:intensity]
-  end
-
-  test "chart_data counts attacks per day" do
-    logs = [
-      chart_log(start_time: "2024-03-01 01:00"),
-      chart_log(start_time: "2024-03-01 22:00"),
-      chart_log(start_time: "2024-03-02 01:00")
-    ]
-
-    attacks_per_day = HeadacheLog.chart_data_for(logs)[:attacks_per_day_data]
-
-    assert_equal [ { x: "2024-03-01", y: 2 }, { x: "2024-03-02", y: 1 } ], attacks_per_day
-  end
-
-  test "chart_data splits medications on commas and keeps the top five" do
-    logs = [
-      chart_log(medication: "oxygen, sumatriptan"),
-      chart_log(medication: "oxygen"),
-      chart_log(medication: "verapamil, prednisone, lithium, melatonin")
-    ]
-
-    medication_data = HeadacheLog.chart_data_for(logs)[:medication_data]
-
-    assert_equal 5, medication_data.size
-    assert_equal 2, medication_data["oxygen"]
-    assert_equal 1, medication_data["sumatriptan"]
-  end
-
   test "barometric pressure is optional" do
     @headache_log.barometric_pressure = nil
     assert @headache_log.valid?
@@ -146,44 +94,6 @@ class HeadacheLogTest < ActiveSupport::TestCase
     assert_raises ActiveRecord::StatementInvalid do
       @headache_log.update_column(:barometric_pressure, 500)
     end
-  end
-
-  test "chart_data buckets attacks by barometric pressure and fills empty bands" do
-    logs = [
-      chart_log(intensity: 6, barometric_pressure: 1001.4),
-      chart_log(intensity: 8, barometric_pressure: 1004.9),
-      chart_log(intensity: 9, barometric_pressure: 1012.0),
-      chart_log(intensity: 3)
-    ]
-
-    pressure_data = HeadacheLog.chart_data_for(logs)[:pressure_data]
-
-    assert_equal [ "1000–1005", "1005–1010", "1010–1015" ], pressure_data.map { |band| band[:label] }
-    assert_equal [ 2, 0, 1 ], pressure_data.map { |band| band[:frequency] }
-    assert_equal [ 7.0, 0, 9.0 ], pressure_data.map { |band| band[:avg_intensity] }
-  end
-
-  test "chart_data has no pressure data without readings" do
-    chart_data = HeadacheLog.chart_data_for([ chart_log, chart_log ])
-
-    assert_empty chart_data[:pressure_data]
-    assert_empty chart_data[:pressure_change_data]
-  end
-
-  test "chart_data tracks pressure change between readings within a day" do
-    logs = [
-      chart_log(start_time: "2024-03-02 20:00", intensity: 9, barometric_pressure: 1004.5),
-      chart_log(start_time: "2024-03-01 08:00", barometric_pressure: 1015.0),
-      chart_log(start_time: "2024-03-02 02:00", barometric_pressure: 1010.0),
-      chart_log(start_time: "2024-03-02 10:00"),
-      chart_log(start_time: "2024-03-05 02:00", barometric_pressure: 1020.0)
-    ]
-
-    pressure_change_data = HeadacheLog.chart_data_for(logs)[:pressure_change_data]
-
-    assert_equal 2, pressure_change_data.size
-    assert_equal({ x: Time.zone.parse("2024-03-02 02:00").iso8601, y: -5.0, pressure: 1010.0, hours: 18.0, intensity: 5 }, pressure_change_data.first)
-    assert_equal({ x: Time.zone.parse("2024-03-02 20:00").iso8601, y: -5.5, pressure: 1004.5, hours: 18.0, intensity: 9 }, pressure_change_data.second)
   end
 
   test "to_csv exports barometric pressure" do
@@ -278,13 +188,6 @@ class HeadacheLogTest < ActiveSupport::TestCase
     legacy = @user.headache_logs.create!(start_time: 5.days.ago, intensity: 6, medication: "Verapamil")
 
     assert_includes @user.headache_logs.filtered_by({ medication: "verapamil" }), legacy
-  end
-
-  test "chart_data counts medications from doses with their colors" do
-    chart_data = @user.headache_logs.chart_data
-
-    assert_equal({ "Zolmitriptan" => 1, "Sumatriptan" => 1, "Oxygen" => 1 }, chart_data[:medication_data])
-    assert_equal "#0ea5e9", chart_data[:medication_colors]["Oxygen"]
   end
 
   test "saves doses picked in the form and mirrors them into the medication text" do

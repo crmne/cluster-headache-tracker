@@ -9,7 +9,8 @@
 # Attack days. Every calendar day an attack touched. An attack that runs past
 # midnight makes both days attack days, but it is never stretched further than
 # that, so a log someone forgot to end can't paint weeks of pain. An ongoing
-# attack counts its start day and keeps the current streak at zero.
+# attack counts its start day and keeps the current streak at zero, until it
+# has been open since before yesterday: nobody ended it (HeadacheLog::Endable).
 #
 # Cycles. Attack days belong to the same cycle (cluster period, or bout) until
 # the patient goes REMISSION_THRESHOLD attack-free days in a row. ICHD-3 only
@@ -37,7 +38,7 @@ class HeadacheLog::Cycles
       end
     end
 
-    def ongoing? = end_time.nil?
+    def ongoing?(today) = end_time.nil? && start_on >= today.yesterday
   end
 
   Cycle = Data.define(:start_on, :end_on, :attack_count, :total_intensity, :ongoing) do
@@ -85,7 +86,7 @@ class HeadacheLog::Cycles
   def last_attack_day = attack_days.last
 
   def ongoing_attack?
-    @attacks.any?(&:ongoing?)
+    @attacks.any? { |attack| attack.ongoing?(today) }
   end
 
   # Days since the last attack day, so 0 when there was an attack today.

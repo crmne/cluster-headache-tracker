@@ -1,0 +1,18 @@
+<%# locals: (headache_log:) %>
+<section id="forgotten_attack" class="panel border-warning p-4 mb-4 print:hidden" aria-labelledby="forgotten_attack_heading">
+  <h2 id="forgotten_attack_heading" class="text-xl font-bold"><%= t(".heading") %></h2>
+  <p class="mt-1 text-base-content/70"><%= t(".explanation", time: format_time(headache_log.start_time, :day_and_time)) %></p>
+
+  <%= form_with url: headache_log_ending_path(headache_log), method: :post, class: "mt-3 flex flex-wrap gap-2", data: { turbo_frame: "_top" } do |form| %>
+    <% HeadacheLog::USUAL_DURATIONS.each do |minutes| %>
+      <%= form.button duration_label(minutes), name: "minutes", value: minutes, class: "btn min-h-12 rounded-full font-semibold" %>
+    <% end %>
+  <% end %>
+
+  <div class="mt-3 grid grid-cols-2 gap-2">
+    <%= link_to t(".set_time"), edit_headache_log_path(headache_log), class: "btn min-h-12", data: { turbo_frame: "_top" } %>
+    <%= button_to t("headache_logs.show.delete"), headache_log_path(headache_log), method: :delete,
+          form: { class: "contents" }, class: "btn btn-ghost min-h-12 text-error",
+          data: { turbo_frame: "_top", turbo_confirm: t("headache_logs.delete_confirmation") } %>
+  </div>
+</section>

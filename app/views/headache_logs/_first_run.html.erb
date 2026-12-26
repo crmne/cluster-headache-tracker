@@ -1,0 +1,26 @@
+<section class="panel p-6 text-center">
+  <h2 class="text-2xl font-bold"><%= t(".heading") %></h2>
+  <p class="mt-2 text-lg text-base-content/70"><%= t(".explanation") %></p>
+  <div class="mt-5 flex flex-col gap-2 sm:mx-auto sm:max-w-sm">
+    <%= link_to t("headache_logs.index.start_attack"), current_attack_path, class: "btn btn-primary btn-lg" %>
+    <%= link_to t("current_attacks.start.past_attack"), new_headache_log_path(past: 1), class: "btn btn-lg" %>
+  </div>
+</section>
+
+<section class="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+  <div class="grow">
+    <h2 class="font-bold"><%= t(".import_heading") %></h2>
+    <p class="text-sm text-base-content/70"><%= native_app_with_tabs? ? t(".import_on_website") : t(".import_explanation") %></p>
+  </div>
+  <% unless native_app_with_tabs? %>
+    <%= link_to t(".import"), settings_path, class: "btn min-h-12" %>
+  <% end %>
+</section>
+
+<section class="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+  <div class="grow">
+    <h2 class="font-bold"><%= t(".preventive_heading") %></h2>
+    <p class="text-sm text-base-content/70"><%= t(".preventive_explanation") %></p>
+  </div>
+  <%= link_to t(".add_medication"), new_medication_path, class: "btn min-h-12" %>
+</section>

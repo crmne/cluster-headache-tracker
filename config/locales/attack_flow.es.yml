@@ -1,0 +1,117 @@
+es:
+  current_attacks:
+    medications:
+      again: "Otra vez"
+      again_aria: "Registrar otra toma de %{name}"
+      heading: "¿Has tomado algo?"
+      taken_at: "Tomado a las %{times}"
+    ongoing:
+      add_details: "Añadir notas u otro medicamento"
+      end: "Finalizar ataque"
+      pain_level: "Dolor %{intensity} de 10"
+      pain_now: "Dolor ahora"
+      since: "Desde las %{time}"
+    start:
+      only_a_shadow: "Es solo una sombra"
+      otherwise: "Registrar otra cosa"
+      past_attack: "Registrar un ataque pasado"
+  date:
+    formats:
+      attack_day: "%a, %-d de %B"
+      day_and_month: "%-d de %B"
+  durations:
+    hours: "%{count} h"
+    minutes: "%{count} min"
+  headache_logs:
+    endings:
+      create:
+        ended: "Gracias. El ataque está cerrado."
+    filters:
+      close: "Cerrar"
+      last_30_days: "Últimos 30 días"
+      this_cycle: "Este ciclo"
+      this_year: "Este año"
+    first_run:
+      add_medication: "Añadir un medicamento"
+      explanation: "Cuando empiece uno, pulsa el botón + y toca cuánto duele. Todo lo demás puede esperar a que pase."
+      heading: "Aún no hay ataques"
+      import: "Importar"
+      import_explanation: "Trae tus ataques de Migraine Buddy o de cualquier archivo CSV."
+      import_heading: "¿Vienes de otra aplicación?"
+      import_on_website: "Inicia sesión en clusterheadachetracker.com desde el navegador y trae tus ataques de Migraine Buddy o de cualquier archivo CSV."
+      preventive_explanation: "Añádelo y aparecerá aquí los días que toque."
+      preventive_heading: "¿Tomas un preventivo?"
+    forgotten:
+      explanation: "Lo iniciaste el %{time} y sigue abierto. ¿Cuánto duró más o menos?"
+      heading: "¿Ha terminado este ataque?"
+      set_time: "Indicar la hora"
+    index:
+      start_attack: "Iniciar ataque"
+    new:
+      happening_now: "¿Te está pasando ahora?"
+    ongoing_headaches:
+      open: "Abrir"
+      started: "Empezó a las %{time}. Dolor %{intensity}."
+    pain_curve:
+      heading: "Dolor"
+      step: "%{time}: %{intensity} de 10"
+      taken: "%{name}, tomado a las %{time}"
+    row:
+      in_progress: "En curso"
+      pain: "Dolor %{intensity} de 10"
+      still_open: "Sigue abierto"
+    show:
+      details: "Detalles"
+      from_to: "De %{start} a %{end}"
+      length_and_pain: "%{length}, dolor máximo %{intensity}"
+      taken: "Tomado"
+    summary:
+      between_cycles: "Tu último ciclo terminó el %{date}"
+      in_cycle: "Día %{day} de este ciclo, desde el %{date}"
+      since_last_attack:
+        one: "1 día desde tu último ataque"
+        other: "%{count} días desde tu último ataque"
+        zero: "Hoy has tenido un ataque"
+      this_month: "Este mes"
+      this_week: "Esta semana"
+      this_year: "Este año"
+    toolbar:
+      attacks: "Ataques"
+      everything: "Todo"
+      filtered: "Estás viendo los ataques que coinciden con tus filtros."
+      label: "Vista"
+      share: "Compartir con tu médico"
+    weeks:
+      across_months: "%{first} de %{first_month} al %{last} de %{last_month}"
+      attacks:
+        one: "1 ataque"
+        other: "%{count} ataques"
+      this_week: "Esta semana"
+      with_year: "%{week} de %{year}"
+      within_month: "%{first} al %{last} de %{month}"
+    wrap_ups:
+      show:
+        any_trigger: "¿Algún desencadenante?"
+        change: "Cambiar"
+        did_it_help: "¿Te ayudó?"
+        done: "Listo"
+        later: "Terminar más tarde"
+        notes: "Notas"
+        summary: "De %{start} a %{end}, dolor máximo %{intensity}."
+        title: "Ataque guardado"
+      update:
+        saved: "Ataque guardado."
+  medication_doses:
+    outcome:
+      helped_after: "Ayudó a los %{length}"
+  medications:
+    index:
+      for_attacks: "Para los ataques"
+      scheduled: "Con pauta fija"
+    never_taken: "Aún no tomado"
+    status:
+      taken_once_today: "Tomado hoy"
+  time:
+    formats:
+      attack_row_12h: "%a, %-d %b, %-I:%M %p"
+      attack_row_24h: "%a, %-d %b, %H:%M"

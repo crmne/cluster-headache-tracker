@@ -14,33 +14,36 @@
   <% end %>
 <% end %>
 
-<% unless hotwire_native_app? %>
-  <%= render "shared/back", back_path: headache_logs_path %>
-<% end %>
-
-<% if @medications.any? %>
-  <p class="text-sm text-base-content/70 mb-3"><%= t("medications.index.took_it_hint") %></p>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="medications">
-    <% @medications.each do |medication| %>
-      <%= render "medications/medication", medication: medication %>
+<div id="medications" class="flex flex-col gap-6">
+  <% @medications.partition(&:scheduled?).zip(%w[ scheduled for_attacks ]).each do |medications, heading| %>
+    <% if medications.any? %>
+      <section aria-labelledby="<%= heading %>_medications">
+        <h2 id="<%= heading %>_medications" class="mb-2 px-1 font-bold"><%= t("medications.index.#{heading}") %></h2>
+        <div class="grid gap-3 md:grid-cols-2">
+          <%= render partial: "medications/medication", collection: medications %>
+        </div>
+      </section>
     <% end %>
-  </div>
-<% else %>
-  <div class="card bg-base-100 shadow-md">
-    <div class="card-body items-center text-center">
-      <p class="text-base-content/70"><%= t("medications.index.empty") %></p>
-      <%= link_to t("medications.index.new"), new_medication_path, class: "btn btn-primary" %>
-    </div>
-  </div>
-<% end %>
+  <% end %>
+
+  <% if @medications.empty? %>
+    <p class="panel p-6 text-center text-lg"><%= t("medications.index.empty") %></p>
+  <% end %>
+
+  <%= link_to new_medication_path, class: "btn h-14 bg-base-100 text-lg" do %>
+    <%= heroicon "plus", class: "size-5" %>
+    <%= t("headache_logs.first_run.add_medication") %>
+  <% end %>
+</div>
 
 <% if @archived_medications.any? %>
-  <details class="collapse collapse-arrow bg-base-100 shadow mt-6">
+  <details class="panel collapse collapse-arrow mt-6">
     <summary class="collapse-title text-sm font-medium"><%= t("medications.index.archived", count: @archived_medications.size) %></summary>
     <div class="collapse-content flex flex-wrap gap-2">
       <% @archived_medications.each do |medication| %>
-        <%= link_to medication_path(medication) do %>
-          <%= medication_tag medication %>
+        <%= link_to medication_path(medication), class: "chip" do %>
+          <%= medication_dot medication %>
+          <%= medication.name %>
         <% end %>
       <% end %>
     </div>

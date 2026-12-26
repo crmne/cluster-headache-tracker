@@ -82,6 +82,19 @@ class HeadacheLog::ReportTest < ActiveSupport::TestCase
     assert_includes text, "Rechtes Auge, Tränenfluss"
   end
 
+  test "says which side of the head, when it was noted" do
+    assert_not_includes pdf_text(@user.headache_logs.report.to_pdf), "Side of the head"
+
+    @user.headache_logs.first.update!(side: "right")
+
+    assert_includes pdf_text(@user.headache_logs.report.to_pdf), "Side of the head: right 1"
+  end
+
+  test "says how many shadows there were, apart from the attacks" do
+    assert_not_includes pdf_text(@user.headache_logs.report.to_pdf), "shadow"
+    assert_includes pdf_text(@user.headache_logs.report(shadow_count: 3).to_pdf), "3 shadows noted, not counted as attacks"
+  end
+
   test "renders a pdf in german" do
     text = I18n.with_locale(:de) { pdf_text(@user.headache_logs.report.to_pdf) }
 

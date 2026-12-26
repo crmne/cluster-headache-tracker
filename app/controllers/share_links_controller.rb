@@ -1,25 +1,33 @@
 class ShareLinksController < ApplicationController
   before_action :authenticate_user!
 
-  def create
-    @share_token = current_user.share_tokens.create!
-    @share_link = shared_logs_url(token: @share_token.token)
+  def show
+    @share_token = current_user.current_share_token
+    @periods = helpers.report_periods(HeadacheLog::Summary.new(current_user.headache_logs))
+    @filters = report_filters
+    @headache_logs = current_user.headache_logs.filtered_by(@filters)
+  end
 
-    respond_to do |format|
-      format.html do
-        flash[:generate_link] = true
-        redirect_to headache_logs_path, notice: t(".generated")
-      end
-      format.turbo_stream
-    end
+  def create
+    current_user.share_tokens.create!
+
+    redirect_to share_link_path, notice: t(".generated"), status: :see_other
   end
 
   def destroy
     current_user.share_tokens.destroy_all
 
-    respond_to do |format|
-      format.html { redirect_to headache_logs_path, notice: t(".expired") }
-      format.turbo_stream
-    end
+    redirect_to share_link_path, notice: t(".expired"), status: :see_other
   end
+
+  private
+    # The report covers this cycle, or the last three months between cycles,
+    # unless other dates are picked.
+    def report_filters
+      if params.values_at(:start_time, :end_time).any?(&:present?)
+        params.permit(:start_time, :end_time).to_h.symbolize_keys.compact_blank
+      else
+        { start_time: @periods.values.first.to_s }
+      end
+    end
 end

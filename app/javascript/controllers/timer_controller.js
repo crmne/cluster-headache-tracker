@@ -4,13 +4,14 @@ import { t } from "i18n"
 export default class extends Controller {
   static values = {
     start: String,
-    format: { type: String, default: "long" } // "long" for full timer, "short" for time ago
+    format: { type: String, default: "long" } // "long" for full timer, "short" for time ago, "clock" for 1:02:03
   }
 
   static targets = [
     "days", "hours", "minutes", "seconds",  // for full timer
     "daysContainer", "hoursContainer", "minutesContainer", "secondsContainer",
-    "timeAgo"  // for time ago display
+    "timeAgo",  // for time ago display
+    "clock"
   ]
 
   connect() {
@@ -31,6 +32,8 @@ export default class extends Controller {
 
     if (this.formatValue === "short") {
       this.updateTimeAgo(diffInSeconds)
+    } else if (this.formatValue === "clock") {
+      this.updateClock(Math.max(diffInSeconds, 0))
     } else {
       this.updateFullTimer(diffInSeconds)
     }
@@ -50,6 +53,14 @@ export default class extends Controller {
       }
       this.timeAgoTarget.textContent = text
     }
+  }
+
+  updateClock(diffInSeconds) {
+    const hours = Math.floor(diffInSeconds / 3600)
+    const minutes = Math.floor((diffInSeconds % 3600) / 60)
+    const seconds = String(diffInSeconds % 60).padStart(2, "0")
+
+    this.clockTarget.textContent = hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`
   }
 
   updateFullTimer(diffInSeconds) {

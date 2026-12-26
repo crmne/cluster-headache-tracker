@@ -1,0 +1,28 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto w-full max-w-md py-4 sm:py-12">
+  <%= render "shared/account_heading", heading: t(".title"), explanation: t(".explanation") %>
+
+  <%= form_with scope: :user, url: password_recovery_path, data: { turbo: false }, class: "panel flex flex-col gap-4 p-5" do |form| %>
+    <%= render "shared/alert", message: @user.errors.full_messages.to_sentence if @user.errors.any? %>
+    <div>
+      <%= form.label :username, t("auth.shared.username"), class: "mb-1 block font-semibold" %>
+      <%= form.text_field :username, value: params.dig(:user, :username), required: true, autocomplete: "username", autocapitalize: "none", spellcheck: false, class: "input h-12 w-full text-base" %>
+    </div>
+    <div>
+      <%= form.label :recovery_code, t(".recovery_code"), class: "mb-1 block font-semibold" %>
+      <%= form.text_field :recovery_code, required: true, autocomplete: "off", autocapitalize: "characters", spellcheck: false, placeholder: "XXXX-XXXX-XXXX-XXXX", class: "input h-12 w-full font-mono text-base" %>
+    </div>
+    <div>
+      <%= form.label :password, t(".new_password"), class: "mb-1 block font-semibold" %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", class: "input h-12 w-full text-base" %>
+    </div>
+    <div>
+      <%= form.label :password_confirmation, t(".confirm_new_password"), class: "mb-1 block font-semibold" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "input h-12 w-full text-base" %>
+    </div>
+    <%= form.submit t(".submit"), class: "btn btn-primary h-14 text-lg" %>
+  <% end %>
+
+  <p class="mt-5 px-1 text-base-content/70"><%= t(".no_code") %></p>
+</div>

@@ -1,0 +1,53 @@
+<%# locals: (cycles:) %>
+<section id="cycles" class="panel mt-4 p-4 [print-color-adjust:exact] print:break-inside-avoid" aria-labelledby="cycles_heading">
+  <h2 id="cycles_heading" class="text-lg font-bold"><%= t("cycles.title") %></h2>
+
+  <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4 print:grid-cols-4">
+    <% {
+      cycle_count: [ t("cycles.summary.count"), cycles.size ],
+      average_cycle_length: [ t("cycles.summary.average_length"), days_count(cycles.average_cycle_length) ],
+      average_remission_length: ([ t("cycles.summary.average_between"), days_count(cycles.average_remission_length) ] if cycles.many?),
+      longest_streak: [ t("cycles.streaks.longest"), days_count(cycles.longest_streak) ]
+    }.compact.each do |id, (name, value)| %>
+      <div id="<%= id %>">
+        <dt class="text-sm text-base-content/70"><%= name %></dt>
+        <dd class="text-xl font-bold tabular-nums"><%= value %></dd>
+      </div>
+    <% end %>
+  </dl>
+
+  <table id="cycles_table" class="mt-4 w-full text-left tabular-nums [&_td]:border-t [&_td]:border-base-content/10 [&_td]:py-2.5 [&_td]:pr-2 [&_th]:pb-2 [&_th]:pr-2 [&_th]:text-sm [&_th]:font-medium [&_th]:text-base-content/70">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("cycles.table.start") %></th>
+        <th scope="col" class="hidden sm:table-cell"><%= t("cycles.table.end") %></th>
+        <th scope="col"><%= t("cycles.table.length") %></th>
+        <th scope="col"><%= t("cycles.table.attacks") %></th>
+        <th scope="col"><%= t("cycles.table.average_intensity") %></th>
+        <th scope="col" class="hidden sm:table-cell"><%= t("cycles.table.since_previous") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% cycles.reverse_each do |cycle| %>
+        <tr>
+          <td class="font-semibold"><%= l cycle.start_on, format: :short_date %></td>
+          <td class="hidden sm:table-cell"><%= cycle.ongoing? ? t("cycles.table.ongoing") : l(cycle.end_on, format: :short_date) %></td>
+          <td><%= cycle.ongoing? ? t("cycles.table.day", day: (cycles.today - cycle.start_on).to_i + 1) : days_count(cycle.length_in_days) %></td>
+          <td><%= cycle.attack_count %></td>
+          <td><%= number_with_precision(cycle.average_intensity, precision: 1, strip_insignificant_zeros: true) %></td>
+          <td class="hidden sm:table-cell">
+            <% if remission = cycles.remission_before(cycle) %>
+              <%= days_count remission.length_in_days %>
+              <% if remission.ichd_remission? %>
+                <span class="text-sm text-base-content/70" title="<%= t("cycles.table.ichd_remission_hint") %>"><%= t("cycles.table.ichd_remission") %></span>
+              <% end %>
+            <% else %>
+              –
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <p class="mt-3 text-sm text-base-content/70"><%= t("cycles.rule", count: cycles.remission_threshold) %></p>
+</section>

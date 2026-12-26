@@ -1,0 +1,20 @@
+<%# locals: (summary:) %>
+<section id="logs_summary" class="panel p-4" aria-labelledby="logs_summary_heading">
+  <h2 id="logs_summary_heading" class="text-xl font-bold"><%= t(".since_last_attack", count: summary.days_since_last_attack) %></h2>
+  <p class="text-base-content/70">
+    <% if summary.day_of_cycle %>
+      <%= t(".in_cycle", day: summary.day_of_cycle, date: day_label(summary.cycle.start_on)) %>
+    <% else %>
+      <%= t(".between_cycles", date: day_label(summary.cycle.end_on)) %>
+    <% end %>
+  </p>
+
+  <dl class="mt-3 grid grid-cols-3 divide-x divide-base-content/10">
+    <% { this_week: summary.this_week, this_month: summary.this_month, this_year: summary.this_year }.each do |period, count| %>
+      <div class="px-3 first:pl-0">
+        <dt class="text-sm text-base-content/70"><%= t(".#{period}") %></dt>
+        <dd class="text-2xl font-bold tabular-nums"><%= count %></dd>
+      </div>
+    <% end %>
+  </dl>
+</section>

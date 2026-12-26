@@ -17,6 +17,11 @@ class Rack::Attack
     end
   end
 
+  # Recovery codes can't be guessed, and nobody gets to try
+  throttle("recoveries/ip", limit: 10, period: 5.minutes) do |req|
+    req.ip if req.path == "/forgot-password" && req.post?
+  end
+
   throttle("signups/ip", limit: 5, period: 1.hour) do |req|
     req.ip if req.path == "/users" && req.post?
   end

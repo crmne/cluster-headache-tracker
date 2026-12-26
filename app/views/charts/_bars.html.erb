@@ -1,0 +1,5 @@
+<%# locals: (id:, heading:, bars:) %>
+<section id="<%= id %>" class="panel p-4 print:break-inside-avoid" aria-labelledby="<%= id %>_heading">
+  <h2 id="<%= id %>_heading" class="mb-3 text-lg font-bold"><%= heading %></h2>
+  <%= render "charts/columns", heading: heading, bars: bars %>
+</section>

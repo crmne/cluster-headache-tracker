@@ -6,12 +6,12 @@ class MedicationDosesControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
-  test "new offers every active medication as a one-tap button" do
+  test "new offers every active medication, with its usual dose" do
     get new_medication_dose_url
 
     assert_response :success
-    assert_select "form[action=?] button", medication_doses_path, minimum: 5
-    assert_select "select#medication_dose_medication_id"
+    assert_select "input[type=radio][name='medication_dose[medication_id]']", minimum: 5
+    assert_select "input[type=radio][value='#{medications(:lithium).id}'][data-amount='300'][data-unit=mg]"
   end
 
   test "a one-tap dose uses the device time and the usual dose" do
@@ -23,6 +23,20 @@ class MedicationDosesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to medications_url
     dose = @user.medication_doses.order(:created_at).last
     assert_equal [ Time.zone.parse("2026-03-01 08:15"), 300, "mg" ], [ dose.taken_at, dose.amount, dose.unit ]
+  end
+
+  test "picks the medication it was opened for" do
+    get new_medication_dose_url(medication_id: medications(:lithium).id)
+
+    assert_select "input[type=radio][value='#{medications(:lithium).id}'][checked]"
+    assert_select "input[name='medication_dose[amount]'][value='300']"
+  end
+
+  test "the form leads to the timeline, not back to itself" do
+    post medication_doses_url, params: { medication_dose: { medication_id: medications(:lithium).id } },
+      headers: { "HTTP_REFERER" => new_medication_dose_url }
+
+    assert_redirected_to timeline_url
   end
 
   test "creates a dose for a medication typed by name" do

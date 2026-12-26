@@ -1,0 +1,19 @@
+de:
+  changelog_entries:
+    2026-12-redesign:
+      introduction: "Alles, was Sie eingetragen haben, ist noch da."
+      points:
+        moved:
+          body: "Das Feedback finden Sie jetzt unter „Konto“."
+          title: "Medikamente haben einen eigenen Tab"
+        pain:
+          body: "Tippen Sie während der Attacke die neue Stufe an."
+          title: "Wenn sich der Schmerz ändert"
+        shadows:
+          body: "Ein Tipp, auf derselben Seite. Schatten zählen nie als Attacken."
+          title: "Schatten notieren"
+        start:
+          body: "Tippen Sie an, wie stark es ist, und die Zeit läuft. Der Rest kann warten, bis es vorbei ist."
+          title: "Mit + eine Attacke starten"
+      share_text: "Mit dieser kostenlosen App halte ich meine Clusterkopfschmerzen fest."
+      title: "Die App sieht neu aus"

@@ -3,10 +3,11 @@ class HeadacheLogsController < ApplicationController
   before_action :set_headache_log, only: %i[ show edit update destroy ]
 
   def index
-    @headache_logs = filtered_headache_logs.preloading_photos.recent_first.includes(medication_doses: :medication)
+    @headache_logs = filtered_headache_logs.preloading_photos.recent_first.preload(medication_doses: :medication)
+    @shadows = current_user.shadows.filtered_by(params).recent_first
     @headache_logs_awaiting_review = current_user.headache_logs.awaiting_dose_review.recent_first.includes(medication_doses: :medication).limit(3)
     @due_medications = current_user.medications.active.scheduled.alphabetically.select(&:due?)
-    set_share_link
+    @summary = HeadacheLog::Summary.new(current_user.headache_logs)
 
     # Form submissions redirect here and accept Turbo Streams, but they must
     # land on the full page (with its notice), not update the form in place.
@@ -16,10 +17,14 @@ class HeadacheLogsController < ApplicationController
     end
   end
 
+  def show
+    @pain_curve = HeadacheLog::PainCurve.new(@headache_log)
+  end
+
   def new
     @headache_log = current_user.headache_logs.new
 
-    if params[:quick].present?
+    if quick_log?
       render :quick
     end
   end
@@ -52,25 +57,22 @@ class HeadacheLogsController < ApplicationController
   end
 
   private
+    # The installed apps' New tab opens this page, so there it starts an attack, like + does on the web.
+    def quick_log?
+      params[:quick].present? || (helpers.native_app_with_tabs? && params[:past].blank?)
+    end
+
     def filtered_headache_logs
       current_user.headache_logs.filtered_by(params)
     end
 
     def headache_log_params
-      params.expect(headache_log: [ :start_time, :end_time, :intensity, :notes, :triggers, :barometric_pressure, photos: [],
+      params.expect(headache_log: [ :start_time, :end_time, :intensity, :notes, :triggers, :side, :barometric_pressure, trigger_list: [], photos: [],
         medication_doses_attributes: [ [ :id, :medication_id, :medication_name, :medication_kind, :taken_at, :amount, :unit,
           :duration_minutes, :effectiveness, :minutes_to_relief, :_destroy ] ] ])
     end
 
     def set_headache_log
       @headache_log = current_user.headache_logs.find(params[:id])
-    end
-
-    def set_share_link
-      @share_token = current_user.current_share_token
-
-      if @share_token
-        @share_link = shared_logs_url(token: @share_token.token)
-      end
     end
 end

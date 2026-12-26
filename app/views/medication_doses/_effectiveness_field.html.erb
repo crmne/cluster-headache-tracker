@@ -1,0 +1,13 @@
+<%# locals: (form:, question:) %>
+<fieldset class="group/outcome">
+  <legend class="sr-only"><%= question %></legend>
+  <div class="flex flex-wrap gap-2">
+    <% MedicationDose::EFFECTIVENESS.each do |effectiveness| %>
+      <label class="chip"><%= form.radio_button :effectiveness, effectiveness, class: "sr-only" %><%= t("medication_doses.effectiveness.#{effectiveness}") %></label>
+    <% end %>
+  </div>
+  <div class="mt-3 hidden items-center gap-3 group-has-[[value=helped]:checked]/outcome:flex">
+    <%= form.label :minutes_to_relief, t("medication_doses.fields.minutes_to_relief"), class: "text-sm font-semibold" %>
+    <%= form.number_field :minutes_to_relief, min: 0, step: 1, inputmode: "numeric", class: "input h-12 w-24 text-base" %>
+  </div>
+</fieldset>

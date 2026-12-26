@@ -1,56 +1,64 @@
 it:
   charts:
+    calendar:
+      description:
+        one: "1 giorno con attacchi su %{days}"
+        other: "%{count} giorni con attacchi su %{days}"
+    charts:
+      adherence: "Preventivi presi, per settimana"
+      lengths: "Quanto sono durati"
+      none: "Nessun attacco in questo periodo."
+      per_month: "Attacchi per mese"
+      per_week: "Attacchi per settimana"
+      pressure: "Attacchi per pressione dell’aria (hPa)"
+      taken: "Farmaci presi"
+      triggers: "Fattori scatenanti annotati"
+    facts:
+      attack_days: "Giorni con attacchi"
+      attacks: "Attacchi"
+      average_length: "Durata media"
+      average_pain: "Dolore medio"
+      days_of: "%{count} su %{days}"
+      shadows: "Ombre"
     index:
-      new: Nuovo
-      title: Grafici
-  js:
-    charts:
-      remission: "Remissione · %{days} giorni"
-      attacks_per_day:
-        label: Numero di attacchi
-        title: Attacchi al giorno
-      date: Data
-      duration:
-        axis: Durata (ore)
-        label: Durata dell'attacco
-        tooltip:
-          date: 'Data: %{date}'
-          duration: 'Durata: %{duration}'
-          intensity: 'Intensità: %{intensity}/10'
-      hourly:
-        average_intensity: Intensità media
-        average_intensity_short: Intensità media
-        frequency: Frequenza
-        time_of_day: Ora del giorno
-        title: Frequenza e intensità per ora del giorno
-      intensity:
-        label: Intensità del dolore
-      medications:
-        title: I 5 farmaci più usati
-      triggers:
-        title: I 5 fattori scatenanti più frequenti
-  shared:
-    charts:
-      attacks_per_day:
-        no_data: Nessun dato sugli attacchi
-        title: Attacchi al giorno
-      clear_filters: Azzera filtri
-      duration:
-        no_data: Nessun dato sulla durata
-        title: Durata degli attacchi nel tempo
-      first_log_hint_html: Tocca %{new} per registrare il tuo primo attacco
-      hourly:
-        no_data: Nessun dato orario
-        title: Frequenza e intensità per ora del giorno
-      intensity:
-        no_data: Nessun dato sull'intensità
-        title: Intensità del dolore nel tempo
-      medications:
-        no_data: Nessun dato sui farmaci
-        title: I 5 farmaci più usati
-      new: Nuovo
-      no_data: Ancora nessun dato per i grafici
-      no_matches: Nessun attacco corrisponde ai filtri
-      triggers:
-        no_data: Nessun dato sui fattori scatenanti
-        title: I 5 fattori scatenanti più frequenti
+      new: "Nuovo"
+      periods:
+        all: "Tutto"
+        last_30_days: "30 giorni"
+        this_cycle: "Questo ciclo"
+        this_year: "Anno"
+      title: "Grafici"
+    lengths:
+      over_90: "Oltre 90"
+      under_30: "Meno di 30 min"
+      under_60: "da 30 a 60"
+      under_90: "da 60 a 90"
+    pain:
+      description:
+        one: "1 attacco, dolore massimo %{average} su 10"
+        other: "%{count} attacchi, dolore massimo medio %{average} su 10"
+      heading: "Dolore massimo"
+    time_of_day:
+      between: "dalle %{start} alle %{end}"
+      busiest: "%{count} su %{total} sono iniziati tra le %{start} e le %{end}."
+      heading: "Ora del giorno"
+      hours_each: "Ore per barra"
+  cycles:
+    table:
+      day: "Giorno %{day}"
+  date:
+    formats:
+      day_and_short_month: "%-d %b"
+  medications:
+    insights:
+      as_scheduled: "preso come previsto il %{percentage}% delle volte"
+      doses:
+        one: "1 dose"
+        other: "%{count} dosi"
+      helped: "ha aiutato %{helped} volte su %{count}"
+      relief: "sollievo dopo %{length} in media"
+      severe: "ha aiutato %{helped} volte su %{count} con dolore da 8 in su"
+    show:
+      dose_changes: "Dosi nel tempo"
+      not_why: "Mostra cosa è successo, non perché. I cicli finiscono anche da soli, quindi parlane con il tuo medico."
+      reported: "Finora"

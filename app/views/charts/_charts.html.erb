@@ -1,0 +1,25 @@
+<%# locals: (charts:, cycles:, shadows: [], medication_insights: nil) %>
+<% if charts.any? %>
+  <%= render "charts/facts", charts: charts, shadows: shadows %>
+
+  <div id="charts" class="mt-4 grid grid-cols-1 gap-4 [print-color-adjust:exact] md:grid-cols-2 xl:grid-cols-3 print:grid-cols-2">
+    <%= render "charts/bars", id: "attacks_chart", heading: charts.weekly? ? t(".per_week") : t(".per_month"), bars: period_bars(charts) %>
+    <%= render "charts/time_of_day", charts: charts %>
+    <%= render "charts/calendar", charts: charts, cycles: cycles %>
+    <%= render "charts/pain", charts: charts %>
+    <%= render "charts/bars", id: "lengths_chart", heading: t(".lengths"), bars: length_bars(charts) if charts.by_length %>
+    <% if medication_insights&.any? %>
+      <%= render "charts/treatments", insights: medication_insights %>
+      <%= render "charts/bars", id: "adherence_chart", heading: t(".adherence"), bars: adherence_bars(medication_insights) if medication_insights.adherence_by_week? %>
+    <% elsif medication_insights.nil? && charts.medications.any? %>
+      <%= render "charts/tallies", id: "medications_chart", heading: t(".taken"), tallies: charts.medications, total: charts.attacks %>
+    <% end %>
+    <%= render "charts/tallies", id: "sides_chart", heading: t("headache_logs.side_field.question"), tallies: side_tallies(charts), total: charts.attacks if charts.sides.any? %>
+    <%= render "charts/tallies", id: "triggers_chart", heading: t(".triggers"), tallies: charts.triggers, total: charts.attacks if charts.triggers.any? %>
+    <%= render "charts/bars", id: "pressure_chart", heading: t(".pressure"), bars: pressure_bars(charts) if charts.by_pressure %>
+  </div>
+<% else %>
+  <p class="panel p-6 text-center text-lg text-base-content/70"><%= t(".none") %></p>
+<% end %>
+
+<%= render "charts/cycles", cycles: cycles if cycles.any? %>

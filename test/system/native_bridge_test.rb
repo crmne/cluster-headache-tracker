@@ -37,13 +37,13 @@ class NativeBridgeTest < ApplicationSystemTestCase
     connect_native_adapter
 
     form = message_for("form")
-    assert_equal({ "title" => "Update" }, form["data"].slice("title"))
+    assert_equal({ "title" => "Save" }, form["data"].slice("title"))
 
     reply_to form
     assert_current_path headache_logs_path
     wait_for_message "toast"
 
-    assert_equal "Headache log was successfully updated.", message_for("toast")["data"]["message"]
+    assert_equal "Attack saved.", message_for("toast")["data"]["message"]
     assert_equal "success", message_for("haptic")["data"]["feedback"]
   end
 
@@ -59,14 +59,14 @@ class NativeBridgeTest < ApplicationSystemTestCase
 
     alert = message_for("alert")
     assert_equal "show", alert["event"]
-    assert_equal({ "title" => "Are you sure you want to delete this headache log?", "destructive" => true, "confirm" => "Delete", "dismiss" => "Cancel" },
+    assert_equal({ "title" => "Delete this attack?", "destructive" => true, "confirm" => "Delete", "dismiss" => "Cancel" },
       alert["data"].slice("title", "destructive", "confirm", "dismiss"))
     assert HeadacheLog.exists?(@headache_log.id), "Deleted before the native alert was confirmed"
 
     reply_to alert
     wait_for_message "toast"
 
-    assert_equal "Headache log was successfully deleted.", message_for("toast")["data"]["message"]
+    assert_equal "Attack deleted.", message_for("toast")["data"]["message"]
     assert_not HeadacheLog.exists?(@headache_log.id)
   end
 
@@ -85,6 +85,7 @@ class NativeBridgeTest < ApplicationSystemTestCase
     visit settings_url
     connect_native_adapter
 
+    find("#delete_account summary").click
     within("#delete_account") do
       fill_in "delete_account_current_password", with: "password123"
       click_on "Delete account"

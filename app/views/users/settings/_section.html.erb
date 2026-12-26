@@ -1,0 +1,5 @@
+<%# locals: (heading:, id:) %>
+<section id="<%= id %>" aria-labelledby="<%= id %>_heading">
+  <h2 id="<%= id %>_heading" class="mb-2 px-1 font-bold"><%= heading %></h2>
+  <div class="panel divide-y divide-base-content/10 overflow-hidden"><%= yield %></div>
+</section>

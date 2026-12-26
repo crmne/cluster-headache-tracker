@@ -1,5 +1,4 @@
 module MedicationsHelper
-  EFFECTIVENESS_EMOJI = { "helped" => "👍", "no_effect" => "➡️", "made_worse" => "👎" }.freeze
   KIND_ICONS = { "abortive" => "bolt", "oxygen" => "cloud", "preventive" => "shield-check", "other" => "beaker" }.freeze
   SUGGESTED_MEDICATIONS = { "Oxygen" => "oxygen", "Sumatriptan" => "abortive", "Zolmitriptan" => "abortive" }.freeze
 
@@ -30,29 +29,16 @@ module MedicationsHelper
     end
   end
 
-  # A GitHub-label-like pill in the medication's own color, so a name reads
-  # as a thing that was picked, not free text.
-  def medication_tag(medication, label = medication.name, size: :sm, **options)
-    color = medication.display_color
-
-    tag.span label, **options.except(:class),
-      class: [ "medication-tag inline-block rounded-full font-semibold leading-tight whitespace-normal",
-        size == :lg ? "px-3 py-1.5 text-sm" : "px-2 py-0.5 text-xs", options[:class] ],
-      style: "background-color: #{color}; color: #{readable_text_color(color)};"
+  def medication_dot(medication)
+    tag.span aria: { hidden: true }, class: "inline-block size-2.5 shrink-0 rounded-full", style: "background-color: #{medication.display_color};"
   end
 
-  def dose_tag(dose, **options)
-    medication_tag dose.medication, [ dose.medication.name, dose.amount_label, dose.duration_label ].compact.join(" · "), **options
-  end
-
-  def effectiveness_emoji(effectiveness)
-    EFFECTIVENESS_EMOJI[effectiveness.to_s]
-  end
-
-  def effectiveness_badge(dose)
-    if dose.effectiveness
-      tag.span effectiveness_emoji(dose.effectiveness), title: t("medication_doses.effectiveness.#{dose.effectiveness}"),
-        aria: { label: t("medication_doses.effectiveness.#{dose.effectiveness}") }
+  # "Helped after 12 min", "No effect"
+  def dose_outcome(dose)
+    if dose.helped? && dose.minutes_to_relief
+      t("medication_doses.outcome.helped_after", length: duration_label(dose.minutes_to_relief))
+    elsif dose.effectiveness
+      t("medication_doses.effectiveness.#{dose.effectiveness}")
     end
   end
 
@@ -65,7 +51,9 @@ module MedicationsHelper
   end
 
   def medication_status(medication)
-    if medication.daily?
+    if medication.daily? && medication.doses_per_day == 1
+      medication.doses_taken_today.positive? ? t("medications.status.taken_once_today") : t("medications.status.due_in", count: 0)
+    elsif medication.daily?
       t("medications.status.taken_today", taken: medication.doses_taken_today, expected: medication.doses_per_day)
     elsif next_due = medication.next_due_at
       days = (next_due.to_date - Date.current).to_i
@@ -86,23 +74,7 @@ module MedicationsHelper
     [ dose.minutes_until_attack_ended, *RELIEF_CHOICES ].compact.uniq
   end
 
-  def medication_adherence_chart_labels
-    {
-      title: t("medications.insights.adherence_chart.title"),
-      attacks: t("medications.insights.adherence_chart.attacks"),
-      adherence: t("medications.insights.adherence_chart.adherence"),
-      week: t("medications.insights.adherence_chart.week")
-    }
-  end
-
   def dose_time(time)
     l(time, format: :medication_dose)
-  end
-
-  def readable_text_color(hex)
-    red, green, blue = hex.delete_prefix("#").scan(/../).map { |channel| channel.to_i(16) }
-    luminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255
-
-    luminance > 0.6 ? "#1f2937" : "#ffffff"
   end
 end

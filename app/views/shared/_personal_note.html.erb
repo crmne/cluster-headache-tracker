@@ -1,39 +1,16 @@
-<%
-  size ||= 'regular'
-  padding_class = size == 'compact' ? 'p-5' : 'p-6 sm:px-8 sm:py-8'
-  text_class = size == 'compact' ? 'text-sm' : 'text-lg'
-  photo_size_class = size == 'compact' ? 'w-10 h-10' : 'w-11 h-11'
-  signature_height_class = size == 'compact' ? 'h-10' : 'h-12'
-%>
-<div class="max-w-md overflow-hidden bg-base-100 text-base-content shadow-xl border border-base-content/10 -rotate-1">
-  <div class="<%= padding_class %>">
-    <blockquote class="<%= text_class %> leading-relaxed">
-      <p><%= t(".why") %></p>
-      <p class="mt-3"><%= t(".hope") %></p>
-    </blockquote>
-
-    <div class="flex items-center justify-between gap-4 mt-8">
-      <div class="flex items-center min-w-0">
-        <img
-          class="shrink-0 object-cover rounded-full <%= photo_size_class %>"
-          src="https://paolino.me/images/me-04_small.jpg"
-          alt="Carmine Paolino"
-          loading="lazy"
-          decoding="async"
-        >
-        <div class="ml-3 min-w-0">
-          <p class="font-bold leading-tight">
-            <%= link_to "Carmine Paolino", "https://paolino.me", class: "link link-hover text-current", target: "_blank", rel: "noopener noreferrer" %>
-          </p>
-          <p class="text-sm text-base-content/60 mt-0.5"><%= t(".role") %></p>
-        </div>
+<div class="panel p-6 sm:p-8">
+  <blockquote class="text-lg leading-relaxed">
+    <p><%= t(".why") %></p>
+    <p class="mt-3"><%= t(".hope") %></p>
+  </blockquote>
+  <div class="mt-6 flex items-center justify-between gap-4">
+    <div class="flex min-w-0 items-center gap-3">
+      <%= image_tag "carmine.jpg", size: 48, class: "size-12 shrink-0 rounded-full", alt: "", loading: "lazy" %>
+      <div>
+        <p class="font-bold leading-tight"><%= link_to "Carmine Paolino", "https://paolino.me", class: "link link-hover", target: "_blank", rel: "noopener noreferrer" %></p>
+        <p class="text-sm text-base-content/70"><%= t(".role") %></p>
       </div>
-
-      <%= image_tag "signature.png",
-            class: "w-auto #{signature_height_class} shrink-0 dark:invert",
-            alt: t(".signature_alt"),
-            loading: "lazy",
-            decoding: "async" %>
     </div>
+    <%= image_tag "signature.png", class: "h-12 w-auto shrink-0 dark:invert", alt: t(".signature_alt"), loading: "lazy" %>
   </div>
 </div>

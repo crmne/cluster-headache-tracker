@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_17_180028) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_195616) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_180028) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "console1984_commands", force: :cascade do |t|
+    t.text "statements"
+    t.bigint "sensitive_access_id"
+    t.bigint "session_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sensitive_access_id"], name: "index_console1984_commands_on_sensitive_access_id"
+    t.index ["session_id", "created_at", "sensitive_access_id"], name: "on_session_and_sensitive_chronologically"
+  end
+
+  create_table "console1984_sensitive_accesses", force: :cascade do |t|
+    t.text "justification"
+    t.bigint "session_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["session_id"], name: "index_console1984_sensitive_accesses_on_session_id"
+  end
+
+  create_table "console1984_sessions", force: :cascade do |t|
+    t.text "reason"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_console1984_sessions_on_created_at"
+    t.index ["user_id", "created_at"], name: "index_console1984_sessions_on_user_id_and_created_at"
+  end
+
+  create_table "console1984_users", force: :cascade do |t|
+    t.string "username", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["username"], name: "index_console1984_users_on_username"
   end
 
   create_table "feedback_surveys", force: :cascade do |t|
@@ -72,6 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_180028) do
     t.text "triggers"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.text "side"
     t.index ["user_id"], name: "index_headache_logs_on_user_id"
     t.check_constraint "barometric_pressure >= 870::numeric AND barometric_pressure <= 1085::numeric", name: "headache_logs_barometric_pressure_range"
     t.check_constraint "intensity >= 1 AND intensity <= 10", name: "headache_logs_intensity_range"
@@ -127,6 +162,46 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_180028) do
     t.index ["platform"], name: "index_mobile_release_snapshots_on_platform", unique: true
   end
 
+  create_table "pain_readings", force: :cascade do |t|
+    t.bigint "headache_log_id", null: false
+    t.integer "intensity", null: false
+    t.datetime "recorded_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["headache_log_id"], name: "index_pain_readings_on_headache_log_id"
+  end
+
+  create_table "push_subscriptions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.text "endpoint", null: false
+    t.string "endpoint_digest", null: false
+    t.string "p256dh_key", null: false
+    t.string "auth_key", null: false
+    t.string "locale", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["endpoint_digest"], name: "index_push_subscriptions_on_endpoint_digest", unique: true
+    t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
+  end
+
+  create_table "reminders", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "kind", null: false
+    t.string "time_of_day", null: false
+    t.date "last_sent_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "kind"], name: "index_reminders_on_user_id_and_kind", unique: true
+  end
+
+  create_table "shadows", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "noticed_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "noticed_at"], name: "index_shadows_on_user_id_and_noticed_at"
+  end
+
   create_table "share_tokens", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "expires_at", null: false
@@ -150,6 +225,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_180028) do
     t.datetime "updated_at", null: false
     t.string "username", null: false
     t.datetime "welcome_seen_at"
+    t.datetime "username_notice_sent_at"
+    t.string "recovery_code_digest"
+    t.string "appearance"
+    t.string "time_zone"
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
@@ -161,5 +240,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_180028) do
   add_foreign_key "medication_doses", "medications"
   add_foreign_key "medication_doses", "users"
   add_foreign_key "medications", "users"
+  add_foreign_key "pain_readings", "headache_logs"
+  add_foreign_key "push_subscriptions", "users"
+  add_foreign_key "reminders", "users"
+  add_foreign_key "shadows", "users"
   add_foreign_key "share_tokens", "users"
 end

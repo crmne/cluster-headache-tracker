@@ -1,11 +1,13 @@
 Rails.application.routes.draw do
   constraints(host: "www.#{AppConstants::CANONICAL_HOST}") do
-    match "(*path)", to: redirect { |path_params, request|
-      query = request.query_string.present? ? "?#{request.query_string}" : ""
-      "https://#{AppConstants::CANONICAL_HOST}/#{path_params[:path]}#{query}"
-    }, via: :all
+    # Sends back the path as it came in. redirect() would parse it, and raise on
+    # what scanners put in there.
+    match "(*path)", via: :all, to: ->(env) {
+      [ 301, { "location" => "https://#{AppConstants::CANONICAL_HOST}#{Rack::Request.new(env).fullpath}" }, [] ]
+    }
   end
 
+  get "users/edit", to: redirect("/settings")
   devise_for :users, controllers: {
     sessions: "users/sessions",
     registrations: "users/registrations"
@@ -61,17 +63,23 @@ Rails.application.routes.draw do
   # Charts
   get "charts", to: "charts#index"
 
-  resource :share_link, only: %i[ create destroy ]
+  resource :share_link, only: %i[ show create destroy ]
   resource :headache_log_export, only: :show
   resource :headache_log_import, only: :create
   resource :headache_log_print, only: :show
 
   resources :headache_logs do
+    scope module: :headache_logs do
+      resource :ending, only: :create
+      resource :wrap_up, only: %i[ show update ]
+    end
     resources :photos, only: %i[ show destroy ], module: :headache_logs do
       resources :variants, only: :show, module: :photos, constraints: { id: /thumb|large/ }
     end
   end
-  resource :current_attack, only: %i[ show create destroy ]
+  resource :current_attack, only: %i[ show create destroy ] do
+    resources :pain_readings, only: :create, module: :current_attacks
+  end
 
   resources :medications do
     scope module: :medications do
@@ -80,9 +88,15 @@ Rails.application.routes.draw do
   end
   resources :medication_doses, only: %i[ new create edit update destroy ]
   resource :medication_dose_export, only: :show
+  resources :shadows, only: %i[ create edit update destroy ]
+  resource :shadow_export, only: :show
   resource :timeline, only: :show
 
   resource :health_data_consent, only: %i[ show create ], path: "consent", controller: "users/health_data_consents"
+
+  resource :recovery_code, only: %i[ show create ], path: "recovery-code", controller: "users/recovery_codes"
+  resource :password_recovery, only: %i[ new create ], path: "forgot-password", path_names: { new: "" }, controller: "users/password_recoveries"
+  resource :private_username, only: %i[ show update ], path: "choose-username", controller: "users/private_usernames"
 
   resource :settings, only: :show, controller: "users/settings"
   namespace :settings, module: :users do
@@ -92,6 +106,8 @@ Rails.application.routes.draw do
     resource :changelog_acknowledgement, only: :create
     resource :welcome_acknowledgement, only: :create
     resource :review_prompt, only: :create
+    resources :reminders, only: :update, param: :kind
+    resource :push_subscription, only: :create
     resource :account, only: :destroy
   end
 

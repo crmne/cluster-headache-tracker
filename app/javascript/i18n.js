@@ -34,10 +34,6 @@ export function formatDate(date, options = { day: "numeric", month: "short", yea
   return new Intl.DateTimeFormat(locale(), options).format(date)
 }
 
-export function formatNumber(number, options = {}) {
-  return new Intl.NumberFormat(locale(), options).format(number)
-}
-
 function translations() {
   const element = document.getElementById("translations")
 

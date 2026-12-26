@@ -21,17 +21,24 @@ module LayoutHelper
   # A tab's first page in the Android app, which floats its tabs and New log
   # over the page: the page leaves room for them under its last row.
   def native_tab_page?
-    android_native_app? && native_app_with_tabs? && NATIVE_TAB_PAGES[controller_path]&.include?(action_name)
+    android_native_app? && native_app_with_tabs? && native_tab_pages[controller_path]&.include?(action_name)
   end
 
   NATIVE_TAB_PAGES = {
     "headache_logs" => %w[ index ],
     "charts" => %w[ index ],
-    "users/settings" => %w[ show ],
-    "feedback" => %w[ new show thank_you ]
+    "users/settings" => %w[ show ]
   }.freeze
 
   private
+    def native_tab_pages
+      if native_app_with_medications_tab?
+        NATIVE_TAB_PAGES.merge("medications" => %w[ index ])
+      else
+        NATIVE_TAB_PAGES.merge("feedback" => %w[ new show thank_you ])
+      end
+    end
+
     def static_page_paths
       full_width_static_page_paths + [
         imprint_path,

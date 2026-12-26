@@ -71,6 +71,8 @@ Each release's notes are written by hand and committed as `packaging/release-not
 This app is user-scoped and intentionally simple:
 
 - `User` authenticates with Devise using username/password.
+- Nothing in an account may say who the person is, since it holds health data. Usernames can't be email addresses (`User::PrivateUsername`), and are encrypted deterministically, so look one up by its exact value and search in Ruby. People with one from before are asked for another when they open a page (`PrivateUsernameRequired`, at `/choose-username`), never during an attack; `bin/rails usernames:count` says how many are left. `bin/rails usernames:notify` writes to them, and `ReplaceIdentifyingUsernamesJob` gives those who haven't changed it 30 days later a made-up one (`User::MadeUpUsername`, a keyed digest of the address, so signing in with the address still finds the account). Never add an email field.
+- A forgotten password is replaced with a recovery code (`User::RecoveryCode`), shown once at `/recovery-code` and stored as a hash; `/forgot-password` takes it.
 - `email_required?` is disabled, so email is not part of the product model.
 - Admin access is currently a simple username check: `current_user.admin?` is true only for `username == "carmine"`.
 - Custom Devise controllers redirect native-app logins back into the Hotwire Native flow.
@@ -83,9 +85,14 @@ This app is user-scoped and intentionally simple:
 - Tracks changelog and welcome-modal acknowledgement state
 
 **HeadacheLog**
-- Central tracking entity with start/end times, intensity, medication, triggers, and notes
+- Central tracking entity with start/end times, intensity, side of the head, medication, triggers, and notes
+- `intensity` is the worst pain. While an attack goes on, every change is a `PainReading`, which `HeadacheLog::PainCurve` draws
 - Supports filtering, chart aggregation, CSV export, and CSV import
 - Broadcasts create/update/destroy changes through Turbo Streams so the dashboard, charts, and ongoing-attack UI stay live
+
+**Shadow**
+- Mild pain that never became an attack, noted with one tap on the "+" page
+- A record of its own so it can't end up in anything about attacks: averages, charts, cycles, days without attacks, widgets
 
 **ShareToken**
 - Generates time-limited public sharing links for a user's logs
@@ -99,7 +106,7 @@ This app is user-scoped and intentionally simple:
 ### Request Flow and UI
 
 - `HeadacheLogsController` is the main signed-in CRUD surface.
-- `ChartsController` uses `HeadacheLog.chart_data` to render aggregate views from the same filtered dataset.
+- `ChartsController` renders `HeadacheLog.charts` (`HeadacheLog::Charts`) over the same filtered dataset; the doctor's shared page, the print view and the public sample report draw the same charts.
 - `SharedLogsController` exposes a token-based read-only view into a user's logs and charts.
 - `FeedbackController` prevents duplicate survey submission and emails admins when new feedback arrives.
 - `Admin::UsersController` and `Admin::FeedbackSurveysController` handle operational/admin tasks.
@@ -108,15 +115,19 @@ This app is user-scoped and intentionally simple:
 
 - Rails 8.1 with Turbo, Stimulus, importmap, and Tailwind CSS 4
 - DaisyUI for component styling
-- Chart rendering is driven by the server-generated chart payloads plus client-side JavaScript in `app/javascript/headache_charts.js`
+- Charts are HTML and SVG drawn on the server (`app/views/charts`, `ChartsHelper`), without a chart library
 - PWA assets live under `app/views/pwa`
+- Light or dark follows the device until someone picks one in Account (`users.appearance`). In CSS and classes, use Tailwind's `dark` variant, never `prefers-color-scheme`: it covers both
 - Native app behavior is detected via user agent helpers and version parsing in `ApplicationHelper`
 
 ### Native Apps
 
 The iOS ([crmne/cluster-headache-tracker-ios](https://github.com/crmne/cluster-headache-tracker-ios)) and Android ([crmne/cluster-headache-tracker-android](https://github.com/crmne/cluster-headache-tracker-android)) apps are Hotwire Native shells around these pages. What they rely on is a contract: change a bridge component's name, events or payload keys, a path in `public/configurations/*_v2.json`, or the user agent on both sides together, and keep the apps' bundled path configurations identical to the server's.
 
+Installed apps pick up `public/configurations/*` at their next launch, so a change there reaches versions nobody can update. Read it against the last released app, not only the app's `main`: in Android 2.1.1, `hotwire://fragment/web/modal` is a bottom sheet that crashes on the first toolbar button or confirm sent over the bridge, so `android_v2.json` opens modals with `hotwire://fragment/web`. These files are served with `no-cache`. Apps only fetch them when their process starts and can hold an older copy, so forms also leave those controls out for Android 2.0 and 2.1 (`BridgeHelper#native_form_controls?`).
+
 - User agent: `ClusterHeadacheTracker; platform=ios|android; version=X.Y.Z; build=N;`, plus `store=play` from Android builds Google Play installed. `ios_native_app?`, `android_native_app?`, `native_app_version`, `native_app_store`.
+- Tabs: Logs, Charts, Medications and Account, with the attack screen on "+". Before iOS 2.3 and Android 2.2, Feedback was a tab instead of Medications (`native_app_with_medications_tab?`), so there Logs links to Medications and Account leaves Feedback out.
 - Store builds (every iOS build, and Android with `store=play`) update through their store: `mobile_app_from_store?` keeps them from hearing about GitHub releases (Google Play forbids pointing at other downloads) and sends required updates to `AppConstants::IOS_APP_STORE_URL` or `PLAY_STORE_URL`. Only GitHub APK installs are offered the APK.
 - `widget-status`: signed-in pages send `connect` with `{ ongoing, startedAt, lastAttackAt, attackFreeDays, attacksToday, locale }`; signed-out pages send `clear`, so widgets, shortcuts and the Live Activity forget the last account after signing out elsewhere, an expired session or a deleted account.
 - Account deletion is in Settings for the apps too (`Users::AccountsController`, password required, native destructive alert), as both stores require; `/delete-account` explains it publicly for Google Play's deletion URL.
@@ -132,6 +143,7 @@ The iOS ([crmne/cluster-headache-tracker-ios](https://github.com/crmne/cluster-h
 
 - `AdminNotificationsMailer` sends new-user and new-feedback notifications
 - `SitemapRefreshJob` regenerates the sitemap
+- Reminders (`Reminder`, `User::Reminding`) are off until someone picks a time in Account, and go to the browsers they allowed (`PushSubscription`) through `DeliverRemindersJob`, every 10 minutes, at the person's own hour. They're skipped when there's nothing to remind of, and what shows on the locked phone never mentions headaches, attacks or medications. Only the browsers' own push services are written to; the privacy policy names them. The keys that sign them are `web_push` (`public_key`, `private_key`) in the credentials: without them, as in development, Account doesn't offer reminders. The apps don't show them yet.
 - The app includes the Solid Queue / Solid Cache / Solid Cable stack from modern Rails defaults
 
 ### Security and Privacy
@@ -140,9 +152,10 @@ The iOS ([crmne/cluster-headache-tracker-ios](https://github.com/crmne/cluster-h
 - Shared links are token-based and expire
 - `rack-attack` is enabled
 - Data is scoped per user, with no multi-account tenancy layer
-- What people log is encrypted at rest with Active Record encryption, non-deterministically (`ContentEncryption::RECORDS`: logs' medication, triggers and notes, medications' name and schedule note, feedback's free-text answers). The keys are `active_record_encryption` in the credentials (and the "Active Record Encryption" item in the 1Password vault); tests set their own in `config/environments/test.rb`. Never filter, sort or search those columns in SQL: narrow by plaintext columns, then match in Ruby (`HeadacheLog.matching`, `Medication.alphabetically`, `by_recent_use`). Medications are looked up and kept unique by `name_digest`, a keyed digest of the lowercased name (`Medication.named`). A new column holding health details gets `encrypts` and a line in `ContentEncryption::RECORDS`; `bin/rails encryption:encrypt` encrypts rows stored before (resumable) and `encryption:verify` counts what's left. Every production row is encrypted, so `support_unencrypted_data` is off: plain text in those columns raises. Turn it on only for the length of a rollout that adds a column, until `encryption:verify` passes in production.
+- What people log is encrypted at rest with Active Record encryption, non-deterministically (`ContentEncryption::RECORDS`: logs' medication, triggers, notes and side, medications' name and schedule note, feedback's free-text answers). The keys are `active_record_encryption` in the credentials (and the "Active Record Encryption" item in the 1Password vault); tests set their own in `config/environments/test.rb`. Never filter, sort or search those columns in SQL: narrow by plaintext columns, then match in Ruby (`HeadacheLog.matching`, `Medication.alphabetically`, `by_recent_use`). Usernames are the exception, encrypted deterministically. Until `encryption:verify` passes for them in production, `support_unencrypted_data` is on for that column only, with `extend_queries`. Medications are looked up and kept unique by `name_digest`, a keyed digest of the lowercased name (`Medication.named`). A new column holding health details gets `encrypts` and a line in `ContentEncryption::RECORDS`, and a form field that sends it under another name goes into `filter_parameters`; `bin/rails encryption:encrypt` encrypts rows stored before (resumable) and `encryption:verify` counts what's left. Every production row is encrypted, so `support_unencrypted_data` is off: plain text in those columns raises. Turn it on only for the length of a rollout that adds a column, until `encryption:verify` passes in production.
 - Health data is processed only with explicit consent (GDPR Art. 9(2)(a), `User::HealthDataConsent`): a required, unticked checkbox at sign-up stores `users.consented_at`. Accounts without it are sent to `/consent` (`HealthDataConsentRequired`) before any signed-in page, except Settings, account deletion, the exports and public pages (`allow_without_health_data_consent`); other requests get 403. Their share links are paused (`ShareToken#paused?`): they show a short note saying the owner needs to open the app, never the logs or the PDF, and work again once the owner consents, until they expire. In the apps, consenting redirects to `/recede_historical_location` to rebuild the tabs, like signing in. `DemoAccount` consents for the review account.
-- Production errors go to our self-hosted Bugsink at https://errors.plenty.is (Hetzner, Germany), project `cluster-headache-tracker-production`, through the Sentry SDK (`config/initializers/sentry.rb`). The DSN is `sentry_dsn` in Rails credentials (`SENTRY_DSN` overrides it). Reports are full: exception messages, the request's URL, query, body, and headers, breadcrumbs, the user's id and username, and `client` and `locale` tags (`ApplicationController#set_error_report_context`). They leave out whatever `filter_parameters` names (passwords, tokens, keys, and the encrypted columns: notes, triggers, medications), the Authorization and Cookie headers, cookies, and IP addresses, and send no traces. Never set `send_default_pii`. The privacy policy says reports can hold health data from the request that failed; change it with them.
+- `bin/kamal console` in production goes through console1984: it asks who you are and why, records what's typed for a year, and shows encrypted columns as ciphertext until `decrypt!` and a reason. `bin/rails runner` isn't covered, so use the console for looking at people's data.
+- Production errors go to our self-hosted Bugsink at https://errors.plenty.is (Hetzner, Germany), project `cluster-headache-tracker-production`, through the Sentry SDK (`config/initializers/sentry.rb`). The DSN is `sentry_dsn` in Rails credentials (`SENTRY_DSN` overrides it). Reports are full: exception messages, the request's URL, query, body, and headers, breadcrumbs, the user's id, and `client` and `locale` tags (`ApplicationController#set_error_report_context`). They leave out whatever `filter_parameters` names (passwords, tokens, keys, and the encrypted columns: notes, triggers, medications), the Authorization and Cookie headers, cookies, and IP addresses, and send no traces. Never set `send_default_pii`. The privacy policy says reports can hold health data from the request that failed; change it with them.
 
 ### Primary Keys
 

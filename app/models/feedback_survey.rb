@@ -20,7 +20,8 @@ class FeedbackSurvey < ApplicationRecord
     one_to_two_weeks: "1-2 weeks",
     two_to_four_weeks: "2-4 weeks",
     one_to_two_months: "1-2 months",
-    since_launch: "Since launch (mid-August)"
+    two_to_twelve_months: "2-12 months",
+    more_than_a_year: "More than a year"
   }.freeze
 
   VERSIONS = %w[Web iOS Android PWA].freeze

@@ -46,7 +46,8 @@ gem "kamal", ">= 2.0.0.rc2", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.14"
+gem "image_processing", "~> 2.0"
+gem "ruby-vips", "~> 2.3"
 
 # Use Devise for authentication
 gem "devise"
@@ -112,3 +113,7 @@ end
 gem "sitemap_generator", "~> 6.3"
 
 gem "rack-attack", "~> 6.7"
+
+# Records what is typed in a production console, and keeps encrypted data hidden in it
+gem "console1984"
+gem "web-push"

@@ -1,195 +1,127 @@
 <% content_for :title, t(".title") %>
 <% content_for :navbar, t(".title") %>
+<% content_for :narrow, "true" %>
 <% if sponsor_links? %>
-<% content_for :web_button do %>
-  <%= link_to "https://github.com/sponsors/crmne", class: "btn btn-primary", target: "_blank", rel: "noopener noreferrer" do %>
-    <%= t(".sponsor") %>
-    <%= heroicon "heart", variant: "mini", class: "w-4 h-4" %>
+  <% content_for :web_button do %>
+    <%= link_to t(".sponsor"), "https://github.com/sponsors/crmne", class: "btn btn-outlined", target: "_blank", rel: "noopener noreferrer" %>
   <% end %>
-<% end %>
-<% content_for :hotwire_button do %>
-  <%= link_to "https://github.com/sponsors/crmne", class: "btn btn-primary",
-      target: "_blank",
-      rel: "noopener noreferrer",
-      data: {
-        controller: "bridge--button",
-        bridge_title: t(".sponsor"),
-        bridge_native_action: "sponsor"
-      } do %>
-    <%= t(".sponsor") %>
-    <%= heroicon "heart", variant: "mini", class: "w-4 h-4" %>
+  <% content_for :hotwire_button do %>
+    <%= link_to t(".sponsor"), "https://github.com/sponsors/crmne", class: "btn", target: "_blank", rel: "noopener noreferrer",
+          data: { controller: "bridge--button", bridge_title: t(".sponsor"), bridge_native_action: "sponsor" } %>
   <% end %>
-<% end %>
 <% end %>
 
-<div class="container mx-auto px-3 sm:px-4 max-w-2xl py-4 sm:py-6">
-  <div class="mb-4">
-    <h1 class="text-xl sm:text-2xl font-bold mb-2"><%= t(".heading") %></h1>
-    <p class="text-sm sm:text-base text-base-content/70"><%= t(".subtitle") %></p>
+<header class="mb-5 px-1">
+  <h1 class="text-2xl font-bold"><%= t(".heading") %></h1>
+  <p class="mt-1 text-lg text-base-content/70"><%= t(".subtitle") %></p>
+</header>
+
+<%= form_with model: @feedback_survey, url: feedback_path, class: "flex flex-col gap-4", data: { turbo: false } do |form| %>
+  <% if @feedback_survey.errors.any? %>
+    <div class="alert alert-error" role="alert">
+      <%= heroicon "x-circle", variant: "mini", class: "size-5" %>
+      <div>
+        <p class="font-semibold"><%= t(".errors_title") %></p>
+        <ul>
+          <%# One friendly message per field with errors %>
+          <% %i[ usage_duration ease_of_use recommendation_likelihood ].intersection(@feedback_survey.errors.attribute_names).each do |attribute| %>
+            <li><%= t(".missing.#{attribute}") %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="panel p-4">
+    <%= form.label :usage_duration, t(".usage_duration"), class: "mb-2 block text-lg font-bold" %>
+    <%= form.select :usage_duration,
+          FeedbackSurvey::USAGE_DURATIONS.map { |key, value| [ t(".usage_durations.#{key}"), value ] },
+          { prompt: t(".select_duration") }, class: "select h-12 w-full text-base" %>
   </div>
 
-  <div class="card bg-base-100 shadow-md">
-    <div class="card-body p-3 sm:p-4">
-      <%= form_with(model: @feedback_survey, url: feedback_path, class: "space-y-4", data: { turbo: false }) do |form| %>
-        <% if @feedback_survey.errors.any? %>
-          <div class="alert alert-error mb-4">
-            <div class="flex gap-2">
-              <%= heroicon "exclamation-triangle", variant: "mini", class: "w-5 h-5 flex-shrink-0" %>
-              <div class="flex-1">
-                <h3 class="font-semibold text-sm mb-1"><%= t(".errors_title") %></h3>
-                <ul class="text-sm space-y-1">
-                  <%# One friendly message per field with errors %>
-                  <% %i[ usage_duration ease_of_use recommendation_likelihood shared_with_doctor ].intersection(@feedback_survey.errors.attribute_names).each do |attribute| %>
-                    <li>• <%= t(".missing.#{attribute}") %></li>
-                  <% end %>
-                </ul>
-              </div>
-            </div>
-          </div>
-        <% end %>
-
-        <div class="bg-base-200/50 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2"><%= t(".usage_duration") %></h3>
-          <%= form.select :usage_duration,
-              options_for_select(FeedbackSurvey::USAGE_DURATIONS.map { |key, value| [ t(".usage_durations.#{key}"), value ] }),
-              { prompt: t(".select_duration") },
-              { class: "select select-bordered select-sm w-full #{'select-error' if @feedback_survey.errors[:usage_duration].any?}" } %>
-          <% if @feedback_survey.errors[:usage_duration].any? %>
-            <label class="label">
-              <span class="label-text-alt text-error"><%= @feedback_survey.errors[:usage_duration].first %></span>
-            </label>
-          <% end %>
-        </div>
-
-        <div class="bg-primary/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-primary"><%= t(".platform_usage") %></h3>
-          <p class="text-xs text-base-content/60 mb-2"><%= t(".check_all") %></p>
-          <div class="grid grid-cols-2 gap-2">
-            <% FeedbackSurvey::VERSIONS.each do |version| %>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <%= form.check_box :versions, { multiple: true, class: "checkbox checkbox-sm checkbox-primary", include_hidden: false }, version, nil %>
-                <span class="text-sm"><%= version %></span>
-              </label>
-            <% end %>
-          </div>
-        </div>
-
-        <div class="bg-secondary/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-secondary"><%= t(".useful_features") %></h3>
-          <p class="text-xs text-base-content/60 mb-2"><%= t(".check_all") %></p>
-          <div class="space-y-2">
-            <% FeedbackSurvey::FEATURES.each do |key, feature| %>
-              <label class="flex items-start gap-2 cursor-pointer">
-                <%= form.check_box :most_useful_features, { multiple: true, class: "checkbox checkbox-sm checkbox-secondary mt-0.5", include_hidden: false }, feature, nil %>
-                <span class="text-sm"><%= t(".features.#{key}") %></span>
-              </label>
-            <% end %>
-          </div>
-        </div>
-
-        <div class="bg-base-200/50 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2"><%= t(".additional_features") %></h3>
-          <%= form.text_area :additional_features,
-              class: "textarea textarea-bordered textarea-sm w-full",
-              rows: 3,
-              placeholder: t(".additional_features_placeholder") %>
-        </div>
-
-        <div class="bg-accent/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-accent"><%= t(".ease_of_use") %></h3>
-          <div class="flex items-center justify-between">
-            <div class="rating rating-md">
-              <% (1..5).each do |rating| %>
-                <%= form.radio_button :ease_of_use, rating, class: "mask mask-star-2 bg-accent #{'input-error' if @feedback_survey.errors[:ease_of_use].any?}" %>
-              <% end %>
-            </div>
-            <span class="text-xs text-base-content/60"><%= t(".ease_of_use_scale") %></span>
-          </div>
-          <% if @feedback_survey.errors[:ease_of_use].any? %>
-            <label class="label pt-0">
-              <span class="label-text-alt text-error"><%= @feedback_survey.errors[:ease_of_use].first %></span>
-            </label>
-          <% end %>
-        </div>
-
-        <div class="bg-info/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-info"><%= t(".doctor_sharing") %></h3>
-          <p class="text-xs text-base-content/60 mb-2"><%= t(".doctor_sharing_question") %></p>
-          <div class="flex flex-wrap gap-3">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <%= form.radio_button :shared_with_doctor, true, class: "radio radio-sm radio-info #{'input-error' if @feedback_survey.errors[:shared_with_doctor].any?}" %>
-              <span class="text-sm"><%= t(".shared_yes") %></span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <%= form.radio_button :shared_with_doctor, false, class: "radio radio-sm radio-info #{'input-error' if @feedback_survey.errors[:shared_with_doctor].any?}" %>
-              <span class="text-sm"><%= t(".shared_no") %></span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <%= form.radio_button :shared_with_doctor, nil, class: "radio radio-sm radio-info #{'input-error' if @feedback_survey.errors[:shared_with_doctor].any?}" %>
-              <span class="text-sm"><%= t(".shared_unaware") %></span>
-            </label>
-          </div>
-          <% if @feedback_survey.errors[:shared_with_doctor].any? %>
-            <label class="label pt-0">
-              <span class="label-text-alt text-error"><%= @feedback_survey.errors[:shared_with_doctor].first %></span>
-            </label>
-          <% end %>
-        </div>
-
-        <div class="bg-base-200/50 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2"><%= t(".impact") %></h3>
-          <%= form.text_area :impact,
-              class: "textarea textarea-bordered textarea-sm w-full",
-              rows: 3,
-              placeholder: t(".impact_placeholder") %>
-        </div>
-
-        <div class="bg-warning/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-warning"><%= t(".one_change") %></h3>
-          <%= form.text_area :change_suggestion,
-              class: "textarea textarea-bordered textarea-sm w-full",
-              rows: 2,
-              placeholder: t(".one_change_placeholder") %>
-        </div>
-
-        <div class="bg-secondary/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-secondary"><%= t(".recommendation") %></h3>
-          <div class="flex items-center justify-between">
-            <div class="rating rating-md">
-              <% (1..5).each do |rating| %>
-                <%= form.radio_button :recommendation_likelihood, rating, class: "mask mask-star-2 bg-secondary #{'input-error' if @feedback_survey.errors[:recommendation_likelihood].any?}" %>
-              <% end %>
-            </div>
-            <span class="text-xs text-base-content/60"><%= t(".recommendation_scale") %></span>
-          </div>
-          <% if @feedback_survey.errors[:recommendation_likelihood].any? %>
-            <label class="label pt-0">
-              <span class="label-text-alt text-error"><%= @feedback_survey.errors[:recommendation_likelihood].first %></span>
-            </label>
-          <% end %>
-        </div>
-
-        <div class="bg-base-200/50 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2"><%= t(".suggestions") %></h3>
-          <%= form.text_area :promotion_suggestions,
-              class: "textarea textarea-bordered textarea-sm w-full",
-              rows: 3,
-              placeholder: t(".suggestions_placeholder") %>
-        </div>
-
-        <div class="bg-primary/5 rounded-lg p-3">
-          <h3 class="text-sm font-semibold mb-2 text-primary"><%= t(".mobile_apps") %></h3>
-          <p class="text-xs text-base-content/60 mb-2"><%= t(".mobile_apps_hint") %></p>
-          <%= form.select :mobile_interest,
-              options_for_select(FeedbackSurvey::MOBILE_INTERESTS.map { |interest| [ t(".mobile_interests.#{interest}"), interest ] }),
-              { prompt: t(".select_preference") },
-              { class: "select select-bordered select-sm w-full" } %>
-        </div>
-
-        <div class="form-control mt-4">
-          <%= form.submit t(".submit"), class: "btn btn-primary w-full" %>
-        </div>
+  <fieldset class="panel p-4">
+    <legend class="contents text-lg font-bold"><%= t(".ease_of_use") %></legend>
+    <div class="mt-3 grid grid-cols-5 gap-2">
+      <% (1..5).each do |rating| %>
+        <label class="chip chip-level">
+          <%= form.radio_button :ease_of_use, rating, class: "sr-only" %>
+          <%= rating %>
+        </label>
       <% end %>
     </div>
+    <p class="mt-2 text-sm text-base-content/70"><%= t(".ease_of_use_scale") %></p>
+  </fieldset>
+
+  <fieldset class="panel p-4">
+    <legend class="contents text-lg font-bold"><%= t(".recommendation") %></legend>
+    <div class="mt-3 grid grid-cols-5 gap-2">
+      <% (1..5).each do |rating| %>
+        <label class="chip chip-level">
+          <%= form.radio_button :recommendation_likelihood, rating, class: "sr-only" %>
+          <%= rating %>
+        </label>
+      <% end %>
+    </div>
+    <p class="mt-2 text-sm text-base-content/70"><%= t(".recommendation_scale") %></p>
+  </fieldset>
+
+  <fieldset class="panel p-4">
+    <legend class="contents text-lg font-bold"><%= t(".doctor_sharing_question") %></legend>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <% { true => t(".shared_yes"), false => t(".shared_no"), nil => t(".shared_unaware") }.each do |answer, label| %>
+        <label class="chip">
+          <%= form.radio_button :shared_with_doctor, answer, class: "sr-only" %>
+          <%= label %>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset class="panel p-4">
+    <legend class="contents text-lg font-bold"><%= t(".platform_usage") %></legend>
+    <p class="text-base-content/70"><%= t(".check_all") %></p>
+    <div class="mt-2 divide-y divide-base-content/10">
+      <% FeedbackSurvey::VERSIONS.each do |version| %>
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 py-1">
+          <%= form.check_box :versions, { multiple: true, class: "checkbox checkbox-primary", include_hidden: false }, version, nil %>
+          <span><%= version %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset class="panel p-4">
+    <legend class="contents text-lg font-bold"><%= t(".useful_features") %></legend>
+    <p class="text-base-content/70"><%= t(".check_all") %></p>
+    <div class="mt-2 divide-y divide-base-content/10">
+      <% FeedbackSurvey::FEATURES.each do |key, feature| %>
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 py-1">
+          <%= form.check_box :most_useful_features, { multiple: true, class: "checkbox checkbox-primary", include_hidden: false }, feature, nil %>
+          <span><%= t(".features.#{key}") %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div class="panel p-4">
+    <%= form.label :additional_features, t(".additional_features"), class: "mb-2 block text-lg font-bold" %>
+    <%= form.text_area :additional_features, rows: 3, class: "textarea w-full text-base", placeholder: t(".additional_features_placeholder") %>
   </div>
-</div>
+
+  <div class="panel p-4">
+    <%= form.label :impact, t(".impact"), class: "mb-2 block text-lg font-bold" %>
+    <%= form.text_area :impact, rows: 3, class: "textarea w-full text-base", placeholder: t(".impact_placeholder") %>
+  </div>
+
+  <div class="panel p-4">
+    <%= form.label :change_suggestion, t(".one_change"), class: "mb-2 block text-lg font-bold" %>
+    <%= form.text_area :change_suggestion, rows: 2, class: "textarea w-full text-base", placeholder: t(".one_change_placeholder") %>
+  </div>
+
+  <div class="panel p-4">
+    <%= form.label :promotion_suggestions, t(".suggestions"), class: "mb-2 block text-lg font-bold" %>
+    <%= form.text_area :promotion_suggestions, rows: 3, class: "textarea w-full text-base", placeholder: t(".suggestions_placeholder") %>
+  </div>
+
+  <%= form.submit t(".submit"), class: "btn btn-primary h-14 text-lg" %>
+<% end %>

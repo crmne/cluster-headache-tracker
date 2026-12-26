@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>">
+<html <%= tag.attributes lang: I18n.locale, data: { theme: current_appearance } %>>
 
 <head>
   <title><%= page_title %></title>
@@ -7,8 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <%= theme_color_tags %>
   <meta name="description" content="<%= page_meta_description %>">
   <meta name="robots" content="<%= page_robots_directive %>">
   <meta name="author" content="Carmine Paolino">
@@ -17,7 +16,10 @@
   <!-- OpenGraph Meta Tags -->
   <meta property="og:title" content="<%= page_title %>">
   <meta property="og:description" content="<%= page_meta_description %>">
-  <meta property="og:image" content="<%= image_url('logo.png') %>">
+  <meta property="og:image" content="<%= image_url('share-card.jpg') %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluster Headache Tracker: Log attacks. Spot patterns. Show your doctor. Beside three screens of the app">
   <meta property="og:url" content="<%= canonical_url %>">
   <meta property="og:type" content="<%= page_og_type %>">
   <meta property="og:site_name" content="Cluster Headache Tracker">
@@ -27,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= page_title %>">
   <meta name="twitter:description" content="<%= page_meta_description %>">
-  <meta name="twitter:image" content="<%= image_url('logo.png') %>">
+  <meta name="twitter:image" content="<%= image_url('share-card.jpg') %>">
 
   <%= tag :link, rel: 'canonical', href: canonical_url %>
   <%= public_page_language_alternate_tags %>
@@ -59,8 +61,11 @@
   <% end %>
 </head>
 
-<body class="min-h-screen bg-base-200 flex flex-col print:min-h-0 print:h-auto print:overflow-visible print:bg-white" data-locale="<%= I18n.locale %>" data-hour-cycle="<%= current_hour_cycle %>" <%= bridge_body_attributes %>>
+<body class="min-h-screen bg-base-200 flex flex-col print:min-h-0 print:h-auto print:overflow-visible print:bg-white" data-locale="<%= I18n.locale %>" data-hour-cycle="<%= current_hour_cycle %>" data-appearance="<%= current_appearance %>" <%= bridge_body_attributes %>>
   <%= javascript_translations_tag %>
+  <% if !user_signed_in? && PushSubscription.available? %>
+    <div data-controller="reminders-forgetting" hidden></div>
+  <% end %>
   <%= render 'navbar' %>
   <%= render bridge_component_supported?("toast") ? "bridge/flash_messages" : "flash_messages" %>
   <%
@@ -78,29 +83,35 @@
   %>
   <main class="w-full <%= main_spacing_class %> flex-grow print:flex-none print:h-auto print:overflow-visible print:pt-0 print:pb-0">
     <%= render "language_hint" %>
-    <% if full_width_static_page? || current_page?(feedback_path) %>
+    <% if full_width_static_page? %>
     <%= yield %>
     <% else %>
-    <div class="container mx-auto mt-4 px-4 <%= native_app_with_tabs? ? '' : (user_signed_in? && !static_page? && !native_app_form_page? ? 'pb-safe pb-24' : 'pb-4') %> print:m-0 print:w-full print:p-0 print:max-w-none print:h-auto print:overflow-visible">
+    <div class="<%= content_for?(:narrow) ? "w-full max-w-[44rem]" : "container" %> mx-auto mt-4 px-4 <%= native_app_with_tabs? ? '' : (user_signed_in? && !static_page? && !native_app_form_page? ? 'pb-safe pb-24' : 'pb-4') %> print:m-0 print:w-full print:p-0 print:max-w-none print:h-auto print:overflow-visible">
       <% if current_user %>
         <%= turbo_stream_from current_user, "application" %>
-        <%= render "headache_logs/ongoing_headaches" unless content_for?(:hide_ongoing_headaches) %>
+        <%= render "headache_logs/ongoing_headaches", current_user: current_user unless content_for?(:hide_ongoing_headaches) %>
         <%# Every page lands the app's widgets on the latest status, including right after an attack starts or ends. %>
         <%= render "bridge/widget_status", status: current_user.widget_status if hotwire_native_app? %>
+      <% end %>
+      <% if user_signed_in? && !static_page? && !hotwire_native_app? && content_for?(:navbar) && !content_for?(:focused) %>
+        <p id="page_title" class="mb-5 hidden text-3xl font-bold lg:block print:hidden"><%= content_for(:navbar) %></p>
       <% end %>
       <%= yield %>
     </div>
     <% end %>
   </main>
   <%= render "bridge/widget_status", status: nil if hotwire_native_app? && !current_user %>
-  <% unless hotwire_native_app? %>
-    <% if user_signed_in? && !static_page? && !native_app_form_page? && !native_app_with_tabs? %>
-      <%= render 'bottom_navbar' %>
+  <%# Screens about one thing, like the attack in progress, leave out the tabs %>
+  <% unless content_for?(:focused) %>
+    <% unless hotwire_native_app? %>
+      <% if user_signed_in? && !static_page? && !native_app_form_page? && !native_app_with_tabs? %>
+        <%= render 'bottom_navbar' %>
+      <% else %>
+        <%= render 'footer' %>
+      <% end %>
     <% else %>
-      <%= render 'footer' %>
+      <%= render 'bottom_navbar' if user_signed_in? && !native_app_form_page? && !native_app_with_tabs? %>
     <% end %>
-  <% else %>
-    <%= render 'bottom_navbar' if user_signed_in? && !native_app_form_page? && !native_app_with_tabs? %>
   <% end %>
   <%= render "keyboard_shortcuts" if user_signed_in? && !hotwire_native_app? %>
 </body>

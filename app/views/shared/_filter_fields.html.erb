@@ -1,0 +1,33 @@
+<%# locals: (url:, user:) %>
+<%= form_with url: url, method: :get, class: "flex flex-col gap-4", data: { turbo_frame: "_top" } do |form| %>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :start_time, t("shared.filter_form.start"), class: "mb-1 block font-semibold" %>
+      <%= form.date_field :start_time, value: params[:start_time], class: "input h-12 w-full text-base" %>
+    </div>
+    <div>
+      <%= form.label :end_time, t("shared.filter_form.end"), class: "mb-1 block font-semibold" %>
+      <%= form.date_field :end_time, value: params[:end_time], class: "input h-12 w-full text-base" %>
+    </div>
+    <div>
+      <%= form.label :triggers, t("shared.filter_form.triggers"), class: "mb-1 block font-semibold" %>
+      <%= form.text_field :triggers, value: params[:triggers], class: "input h-12 w-full text-base", placeholder: t("shared.filter_form.triggers_placeholder") %>
+    </div>
+    <div>
+      <%= form.label :medication, t("shared.filter_form.medication"), class: "mb-1 block font-semibold" %>
+      <%= form.text_field :medication, value: params[:medication], class: "input h-12 w-full text-base", placeholder: t("shared.filter_form.medication_placeholder"), list: "filter_medications" %>
+      <% if user %>
+        <datalist id="filter_medications">
+          <% user.medications.alphabetically.each do |medication| %>
+            <option value="<%= medication.name %>">
+          <% end %>
+        </datalist>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-2">
+    <%= link_to t("shared.filter_form.clear"), url, class: "btn btn-ghost min-h-12 text-base" %>
+    <%= form.submit t("shared.filter_form.apply"), name: nil, class: "btn btn-primary min-h-12 text-base" %>
+  </div>
+<% end %>

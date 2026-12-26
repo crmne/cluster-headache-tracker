@@ -29,7 +29,7 @@ class TranslatedPagesTest < ActionDispatch::IntegrationTest
     get "/es/cluster-headache-app"
 
     assert_response :success
-    assert_select "h1", "App para la cefalea en racimos que registra las crisis al instante"
+    assert_select "h1", "App para la cefalea en racimos que registra los ataques al instante"
   end
 
   test "translated pages use translated title and meta description" do

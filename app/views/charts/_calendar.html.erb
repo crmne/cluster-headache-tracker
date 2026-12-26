@@ -1,0 +1,43 @@
+<%# locals: (charts:, cycles:) %>
+<section id="attack_calendar" class="panel p-4 print:break-inside-avoid" aria-labelledby="attack_calendar_heading">
+  <h2 id="attack_calendar_heading" class="mb-3 text-lg font-bold"><%= t("cycles.heatmap.title") %></h2>
+  <% if charts.days <= 42 %>
+    <div role="img" aria-label="<%= t("charts.calendar.description", count: charts.attack_days, days: charts.days) %>" class="grid grid-cols-7 gap-1.5 text-center text-sm">
+      <% (charts.to.beginning_of_week..charts.to.end_of_week).each do |day| %>
+        <span class="text-xs text-base-content/70"><%= l(day, format: "%a") %></span>
+      <% end %>
+      <% (charts.from.beginning_of_week..charts.to).each do |day| %>
+        <% count = cycles.attack_counts_by_day[day] %>
+        <span class="rounded-lg py-1.5 <%= attack_calendar_cell_class(count) %> <%= "font-bold" if count.positive? %> <%= "outline-2 outline-base-content" if day == cycles.today %>"
+              title="<%= attack_calendar_cell_title(day, count) %>" data-date="<%= day.iso8601 %>" data-attacks="<%= count %>"><%= day.day %></span>
+      <% end %>
+    </div>
+  <% else %>
+    <%# rtl on the scroller starts it scrolled to the most recent weeks on narrow screens %>
+    <div class="overflow-x-auto" dir="rtl">
+      <div dir="ltr" role="img" aria-label="<%= t("cycles.heatmap.label", count: cycles.total_attack_days) %>" class="inline-flex gap-[3px] py-1">
+        <% attack_calendar_weeks(cycles).each do |week| %>
+          <div class="flex flex-col gap-[3px]">
+            <div class="h-4 w-3 whitespace-nowrap text-[10px] leading-4 text-base-content/70"><%= attack_calendar_month_label(week) %></div>
+            <% week.each do |day| %>
+              <% if day %>
+                <% count = cycles.attack_counts_by_day[day] %>
+                <div class="size-3 rounded-sm <%= attack_calendar_cell_class(count) %>" title="<%= attack_calendar_cell_title(day, count) %>"
+                     data-date="<%= day.iso8601 %>" data-attacks="<%= count %>"></div>
+              <% else %>
+                <div class="size-3"></div>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <div class="mt-3 flex items-center justify-end gap-1 text-xs text-base-content/70">
+    <span class="mr-1"><%= t("cycles.heatmap.fewer") %></span>
+    <% [ 0, 1, 2, 3, 5 ].each do |count| %>
+      <span class="size-3 rounded-sm <%= attack_calendar_cell_class(count) %>"></span>
+    <% end %>
+    <span class="ml-1"><%= t("cycles.heatmap.more") %></span>
+  </div>
+</section>

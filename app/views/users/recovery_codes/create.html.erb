@@ -1,0 +1,9 @@
+<% content_for :title, t("users.recovery_codes.show.title") %>
+
+<div class="mx-auto w-full max-w-md py-4 sm:py-12">
+  <%= render "shared/account_heading", heading: t(".heading") %>
+
+  <p id="recovery_code" class="panel select-all p-6 text-center font-mono text-3xl font-bold break-words"><%= @recovery_code %></p>
+  <p class="mt-4 px-1 text-lg text-base-content/70"><%= t(".explanation", username: current_user.username) %></p>
+  <%= link_to t(".done"), headache_logs_path, class: "btn btn-primary mt-6 h-14 w-full text-lg" %>
+</div>

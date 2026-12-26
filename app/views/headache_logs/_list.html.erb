@@ -1,0 +1,25 @@
+<%# locals: (headache_logs:, shadows:) %>
+<div id="headache_logs" class="flex flex-col gap-6">
+  <% if headache_logs.any? || shadows.any? %>
+    <% logs_by_week(headache_logs, shadows).each do |monday, entries| %>
+      <section aria-labelledby="<%= "week_#{monday.iso8601}" %>">
+        <header class="mb-2 flex items-baseline justify-between px-1">
+          <h2 id="<%= "week_#{monday.iso8601}" %>" class="font-bold"><%= week_label(monday) %></h2>
+          <p class="text-sm text-base-content/70"><%= t("headache_logs.weeks.attacks", count: entries.grep(HeadacheLog).size) %></p>
+        </header>
+        <ul class="panel divide-y divide-base-content/10 overflow-hidden">
+          <% entries.each do |entry| %>
+            <li><%= entry.is_a?(Shadow) ? render(entry) : render("headache_logs/row", headache_log: entry) %></li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+  <% elsif filtering_logs? %>
+    <div class="panel p-6 text-center">
+      <p class="text-lg"><%= t("headache_logs.logs_grid.no_matches") %></p>
+      <%= link_to t("headache_logs.logs_grid.clear_filters"), headache_logs_path, class: "btn btn-primary mt-4" %>
+    </div>
+  <% else %>
+    <%= render "headache_logs/first_run" %>
+  <% end %>
+</div>

@@ -1,0 +1,38 @@
+<% content_for :title, t(".title") %>
+<% content_for :focused, "true" %>
+<% content_for :navbar, t(".title") %>
+
+<div class="max-w-xl mx-auto py-4 flex flex-col gap-6">
+  <header class="text-center">
+    <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
+    <p class="mt-2 text-xl font-semibold"><%= duration_label(@headache_log.duration_in_minutes) if @headache_log.end_time %></p>
+    <p class="text-lg text-base-content/70">
+      <%= t(".summary", start: format_time(@headache_log.start_time), end: format_time(@headache_log.end_time || @headache_log.start_time), intensity: @headache_log.intensity) %>
+      <%= link_to t(".change"), edit_headache_log_path(@headache_log), class: "link link-primary whitespace-nowrap" %>
+    </p>
+  </header>
+
+  <% if @headache_log.doses_awaiting_review.any? %>
+    <section class="panel p-4 flex flex-col gap-3" aria-labelledby="wrap_up_medications">
+      <h2 id="wrap_up_medications" class="text-lg font-bold"><%= t(".did_it_help") %></h2>
+      <% @headache_log.doses_awaiting_review.each do |dose| %>
+        <%= render "medication_doses/review", dose: dose %>
+      <% end %>
+    </section>
+  <% end %>
+
+  <%= form_with model: @headache_log, url: headache_log_wrap_up_path(@headache_log), class: "flex flex-col gap-6" do |form| %>
+    <%= render "headache_logs/side_field", form: form %>
+    <%= render "headache_logs/trigger_field", form: form, heading: t(".any_trigger") %>
+
+    <div class="panel p-4">
+      <%= form.label :notes, t(".notes"), class: "mb-2 block text-lg font-bold" %>
+      <%= form.text_area :notes, rows: 3, class: "textarea w-full text-base" %>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <%= form.button t(".done"), type: "submit", class: "btn btn-primary h-16 text-xl rounded-box" %>
+      <%= link_to t(".later"), headache_logs_path, class: "btn btn-ghost btn-lg" %>
+    </div>
+  <% end %>
+</div>

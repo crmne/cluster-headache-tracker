@@ -1,0 +1,19 @@
+<section class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" aria-labelledby="apps_heading">
+  <div>
+    <h2 id="apps_heading" class="text-3xl font-bold text-balance sm:text-4xl"><%= t(".title") %></h2>
+    <p class="mt-4 text-lg text-base-content/70"><%= t(".body") %></p>
+    <p class="mt-4 text-lg text-base-content/70"><%= t(".open_source") %></p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <%= link_to "https://github.com/crmne/cluster-headache-tracker", class: "btn btn-outlined h-12", target: "_blank", rel: "noopener noreferrer" do %>
+        <%= icon "github", class: "size-5", fill: "currentColor" %>
+        <%= t(".github") %>
+        <% if @github_stars.positive? %><span class="font-normal text-base-content/70"><%= number_with_delimiter @github_stars %> ★</span><% end %>
+      <% end %>
+      <%= link_to "https://github.com/sponsors/crmne", class: "btn btn-outlined h-12", target: "_blank", rel: "noopener noreferrer" do %>
+        <%= heroicon "heart", variant: "mini", class: "size-5" %>
+        <%= t(".sponsor") %>
+      <% end %>
+    </div>
+  </div>
+  <%= render "app_links" %>
+</section>

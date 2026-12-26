@@ -32,6 +32,7 @@ class DemoAccount
       clear_history
       create_medications
       create_attacks
+      create_shadows
       create_preventive_doses
       create_ongoing_attack if ongoing_attack
     end
@@ -62,6 +63,7 @@ class DemoAccount
 
     def clear_history
       user.headache_logs.destroy_all
+      user.shadows.delete_all
       user.medication_doses.delete_all
       user.medications.destroy_all
       user.share_tokens.destroy_all
@@ -106,6 +108,7 @@ class DemoAccount
         start_time: start_time,
         end_time: start_time + minutes.minutes,
         intensity: intensity,
+        side: "right",
         triggers: trigger_for(at),
         notes: I18n.t("headache_log_samples.notes.#{NOTES.sample(random: random)}", locale: :en)
       )
@@ -115,10 +118,9 @@ class DemoAccount
     def trigger_for(hour)
       key = if hour.between?(0, 5) then "sleep_disruption"
       elsif random.rand < 0.3 then "alcohol"
-      else "none_noted"
       end
 
-      I18n.t("headache_log_samples.triggers.#{key}", locale: :en)
+      I18n.t("headache_log_samples.triggers.#{key}", locale: :en) if key
     end
 
     def treat(log, intensity:, minutes:)
@@ -130,6 +132,14 @@ class DemoAccount
         log.medication_doses.create!(user: user, medication: @sumatriptan, amount: 6,
           taken_at: log.start_time + 10.minutes, minutes_to_relief: 12,
           effectiveness: random.rand < 0.85 ? "helped" : "no_effect")
+      end
+    end
+
+    def create_shadows
+      [ 25, 21, 13, 8, 3, 1 ].each do |days_ago|
+        date = Date.current - days_ago
+
+        user.shadows.create!(noticed_at: Time.zone.local(date.year, date.month, date.day, random.rand(9..20), random.rand(60)))
       end
     end
 

@@ -28,8 +28,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
     resource.health_data_consent ||= false if action_name == "create"
   end
 
+  # A forgotten password can only be replaced with a recovery code, so it's
+  # offered while the username and password are still at hand.
   def after_sign_up_path_for(resource)
-    headache_logs_path(locale: nil)
+    recovery_code_path(locale: nil)
   end
 
   def after_inactive_sign_up_path_for(resource)

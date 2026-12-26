@@ -1,0 +1,42 @@
+<%# locals: (headache_logs:) %>
+<ol id="headache_log_entries" class="panel divide-y divide-base-content/10 overflow-hidden print:overflow-visible print:rounded-none print:border-0 print:text-xs">
+  <% headache_logs.each do |log| %>
+    <li class="grid break-inside-avoid grid-cols-[auto_1fr] gap-x-4 gap-y-2 p-4 md:grid-cols-[auto_12rem_1fr_1.2fr] print:grid-cols-[auto_9rem_1fr_1.2fr] print:px-0 print:py-2">
+      <%= pain_badge log.intensity, size: "size-12 text-xl print:size-8 print:text-sm" %>
+
+      <div>
+        <p class="font-bold"><%= l(log.start_time, format: :long_date) %></p>
+        <% if log.end_time %>
+          <p><%= t("headache_logs.show.from_to", start: format_time(log.start_time), end: format_time(log.end_time)) %></p>
+        <% else %>
+          <p><%= t("current_attacks.ongoing.since", time: format_time(log.start_time)) %></p>
+        <% end %>
+        <p class="text-base-content/70">
+          <%= [ (log.end_time ? duration_label(log.duration_in_minutes) : t("headache_logs.row.#{log.forgotten? ? "still_open" : "in_progress"}")),
+                (t("headache_logs.show.sides.#{log.side}") if log.side) ].compact.join(", ") %>
+        </p>
+      </div>
+
+      <div class="max-md:col-start-2 max-md:empty:hidden print:col-start-auto"><% if log.medication_doses.any? %>
+          <ul class="flex flex-col gap-2">
+            <% log.medication_doses.sort_by(&:taken_at).each do |dose| %>
+              <li>
+                <p class="font-semibold"><span class="mr-1.5"><%= medication_dot dose.medication %></span><%= dose.medication.name %></p>
+                <p class="text-base-content/70"><%= [ format_time(dose.taken_at), dose.amount_label, dose.duration_label, dose_outcome(dose) ].compact.join(" · ") %></p>
+              </li>
+            <% end %>
+          </ul>
+        <% elsif log.medicated? %>
+          <p class="font-semibold"><%= log.medication_list.to_sentence.upcase_first %></p>
+        <% end %></div>
+
+      <div class="max-md:col-start-2 max-md:empty:hidden print:col-start-auto"><% if log.trigger_list.any? %>
+          <p><span class="text-base-content/70"><%= t(".triggers") %></span> <%= log.trigger_list.to_sentence %></p>
+        <% end %><% if log.barometric_pressure %>
+          <p><span class="text-base-content/70"><%= t(".pressure") %></span> <%= barometric_pressure_reading(log) %></p>
+        <% end %><% if log.notes.present? %>
+          <p class="whitespace-pre-line break-words"><%= log.notes %></p>
+        <% end %></div>
+    </li>
+  <% end %>
+</ol>

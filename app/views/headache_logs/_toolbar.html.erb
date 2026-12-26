@@ -1,0 +1,31 @@
+<div class="flex flex-wrap items-center gap-2 print:hidden">
+  <nav class="flex grow rounded-field bg-base-300 p-1" aria-label="<%= t(".label") %>">
+    <% { headache_logs_path => t(".attacks"), timeline_path => t(".everything") }.each do |path, label| %>
+      <%= link_to label, path,
+            class: "flex min-h-11 grow items-center justify-center rounded-lg px-1 font-semibold #{current_page?(path) ? "bg-base-100 shadow-sm" : "text-base-content/70 hover:text-base-content"}",
+            aria: { current: ("page" if current_page?(path)) } %>
+    <% end %>
+  </nav>
+
+  <% if current_page?(headache_logs_path) %>
+    <button type="button" class="btn btn-square min-h-13 w-13 relative <%= filtering_logs? ? "btn-primary" : "bg-base-100" %>"
+            title="<%= t("shared.filter_form.title") %>" aria-label="<%= t("shared.filter_form.title") %>" aria-haspopup="dialog" onclick="filters.showModal()">
+      <%= heroicon "funnel", class: "size-6" %>
+    </button>
+    <%= render "headache_logs/filters", url: headache_logs_path, summary: @summary %>
+  <% end %>
+
+  <%= link_to share_link_path, class: "btn btn-square min-h-13 w-13 bg-base-100", title: t(".share"), aria: { label: t(".share") } do %>
+    <%= heroicon "share", class: "size-6" %>
+  <% end %>
+</div>
+
+
+<% if current_page?(headache_logs_path) && filtering_logs? %>
+  <p class="flex flex-wrap items-center gap-x-3 px-1">
+    <%= t(".filtered") %>
+    <%= link_to t("headache_logs.logs_grid.clear_filters"), headache_logs_path, class: "link link-primary font-semibold" %>
+  </p>
+<% end %>
+
+<%= render "medications/navigation" if native_app_with_tabs? && !native_app_with_medications_tab? %>

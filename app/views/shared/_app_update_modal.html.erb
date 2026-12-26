@@ -1,92 +1,52 @@
-<%
-  should_show = show_mobile_app_update_modal?
-  snapshot = current_mobile_release_snapshot
-  required_update = mobile_app_update_required?
-  platform_name = current_mobile_app_platform_name
-%>
+<% if show_mobile_app_update_modal? %>
+  <%
+    snapshot = current_mobile_release_snapshot
+    required = mobile_app_update_required?
+  %>
 
-<% if should_show && snapshot %>
   <dialog id="appUpdateModal"
           class="modal"
+          aria-labelledby="app_update_heading"
           data-controller="app-update"
           data-app-update-latest-version-value="<%= snapshot.latest_version %>"
           data-app-update-platform-value="<%= snapshot.platform %>"
-          data-app-update-required-value="<%= required_update %>">
-    <div class="modal-box max-w-md">
-      <div class="text-center mb-4">
-        <div class="inline-flex items-center justify-center w-16 h-16 bg-primary/20 rounded-full mb-4">
-          <%= heroicon "arrow-down-tray", variant: "solid", class: "w-8 h-8 text-primary" %>
-        </div>
-        <h3 class="text-xl font-bold mb-1">
-          <% if required_update %>
-            <%= t("layout.app_update_modal.required_title") %>
-          <% else %>
-            <%= t("layout.app_update_modal.available_title", platform: platform_name) %>
-          <% end %>
+          data-app-update-required-value="<%= required %>">
+    <div class="modal-box flex max-w-md flex-col gap-4">
+      <header>
+        <h3 id="app_update_heading" class="text-xl font-bold outline-none" tabindex="-1" autofocus>
+          <%= required ? t("layout.app_update_modal.required_title") : t("layout.app_update_modal.available_title", platform: current_mobile_app_platform_name) %>
         </h3>
-        <p class="text-sm text-base-content/70"><%= t("layout.app_update_modal.version", version: snapshot.latest_version) %></p>
-      </div>
+        <p class="text-base-content/70"><%= t("layout.app_update_modal.version", version: snapshot.latest_version) %></p>
+      </header>
 
-      <div class="space-y-3 mb-4">
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 bg-success/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <%= heroicon "device-phone-mobile", variant: "mini", class: "w-4 h-4 text-success" %>
-          </div>
-          <div>
-            <% if required_update %>
-              <h4 class="font-semibold"><%= t("layout.app_update_modal.unsupported_title") %></h4>
-              <p class="text-xs text-base-content/70"><%= t("layout.app_update_modal.unsupported_body", platform: platform_name) %></p>
-            <% else %>
-              <h4 class="font-semibold"><%= t("layout.app_update_modal.newer_shell_title") %></h4>
-              <p class="text-xs text-base-content/70"><%= t("layout.app_update_modal.newer_shell_body") %></p>
-            <% end %>
-          </div>
+      <% if required %>
+        <p><%= t("layout.app_update_modal.unsupported_body", platform: current_mobile_app_platform_name) %></p>
+      <% end %>
+
+      <% if mobile_app_update_installs_beside? %>
+        <div class="rounded-box bg-base-200 p-4">
+          <p class="font-bold"><%= t("layout.app_update_modal.beside_title") %></p>
+          <p class="mt-1"><%= t("layout.app_update_modal.beside_body") %></p>
+          <%= link_to t("layout.app_update_modal.beside_password"), recovery_code_path, class: "link mt-2 inline-block" %>
         </div>
-      </div>
+      <% end %>
 
-      <div class="alert alert-info mb-4">
-        <%= heroicon "information-circle", variant: "outline", class: "stroke-current shrink-0 w-6 h-6" %>
-        <div>
-          <% if required_update %>
-            <p class="font-semibold"><%= t("layout.app_update_modal.update_before_continuing") %></p>
-            <p class="text-xs"><%= t("layout.app_update_modal.behind_minimum") %></p>
-          <% else %>
-            <p class="font-semibold"><%= t("layout.app_update_modal.separate_title") %></p>
-            <p class="text-xs"><%= t("layout.app_update_modal.separate_body") %></p>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="modal-action flex-col gap-2">
-        <% if update_url = mobile_app_update_url %>
-          <%= link_to update_url, class: "btn btn-primary w-full" do %>
-            <%= heroicon "arrow-down-tray", variant: "mini", class: "w-4 h-4" %>
-            <% if required_update %>
-              <%= t("layout.app_update_modal.update_now") %>
-            <% else %>
-              <%= t("layout.app_update_modal.open_update") %>
-            <% end %>
-          <% end %>
-        <% end %>
+      <div class="flex flex-col gap-2">
+        <%= link_to required ? t("layout.app_update_modal.update_now") : t("layout.app_update_modal.open_update"), mobile_app_update_url, class: "btn btn-primary min-h-12 w-full" %>
 
         <% if snapshot.release_notes_url.present? && !mobile_app_from_store? %>
-          <%= link_to snapshot.release_notes_url, class: "btn btn-secondary btn-sm w-full", target: "_blank", rel: "noopener noreferrer" do %>
-            <%= heroicon "newspaper", variant: "mini", class: "w-4 h-4" %>
-            <%= t("layout.app_update_modal.release_notes") %>
-          <% end %>
+          <%= link_to t("layout.app_update_modal.release_notes"), snapshot.release_notes_url, class: "btn btn-outlined min-h-12 w-full", target: "_blank", rel: "noopener noreferrer" %>
         <% end %>
 
-        <% unless required_update %>
-          <form method="dialog" class="w-full">
-            <button class="btn btn-ghost btn-sm w-full" data-action="click->app-update#dismiss">
-              <%= t("layout.app_update_modal.remind_later") %>
-            </button>
+        <% unless required %>
+          <form method="dialog">
+            <button class="btn btn-ghost min-h-12 w-full" data-action="click->app-update#dismiss"><%= t("layout.app_update_modal.remind_later") %></button>
           </form>
         <% end %>
       </div>
     </div>
 
-    <% unless required_update %>
+    <% unless required %>
       <form method="dialog" class="modal-backdrop">
         <button data-action="click->app-update#dismiss"><%= t("layout.modal.close") %></button>
       </form>

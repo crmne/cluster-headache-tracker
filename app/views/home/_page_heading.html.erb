@@ -1,0 +1,8 @@
+<%# locals: (heading:, intro:, eyebrow: nil) %>
+<header class="print:hidden">
+  <% if eyebrow %>
+    <p class="font-bold text-primary-ink"><%= eyebrow %></p>
+  <% end %>
+  <h1 class="mt-1 text-[2.1rem] font-bold leading-tight hyphens-auto text-balance sm:hyphens-none sm:text-5xl"><%= heading %></h1>
+  <p class="mt-4 text-xl text-base-content/70"><%= intro %></p>
+</header>

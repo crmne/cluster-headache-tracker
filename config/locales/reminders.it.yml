@@ -1,0 +1,25 @@
+it:
+  reminders:
+    allow_here: "Mostrali qui"
+    blocked: "Il browser blocca le notifiche di questo sito. Consentile nelle impostazioni e riprova."
+    check_in:
+      explanation: "La sera, solo durante un ciclo e solo se quel giorno non hai registrato attacchi."
+      label: "Attacchi oggi?"
+      push_body: "Tocca per annotare quello che manca."
+      push_title: "Com'è andata oggi?"
+    connecting: "Attivazione dei promemoria in corso. Può richiedere fino a un minuto."
+    elsewhere: "I tuoi promemoria non compaiono ancora su questo dispositivo."
+    failed: "Questo browser non è riuscito ad attivare i promemoria. Riprova o usa un altro browser."
+    heading: "Promemoria"
+    preventives:
+      explanation: "Una volta al giorno, a meno che tu non l'abbia già registrato. Solo per i preventivi con una frequenza in Farmaci."
+      label: "Prendi il preventivo"
+      push_body: "L'hai già preso oggi?"
+      push_title: "Il tuo promemoria"
+    turned_off: "Disattivato"
+    unsupported: "Questo browser non può mostrare promemoria. Su iPhone o iPad, aggiungi l'app alla schermata Home e aprila da lì."
+  users:
+    reminders:
+      update:
+        failed: "Non è stato possibile salvare il promemoria."
+        updated: "Promemoria salvato."

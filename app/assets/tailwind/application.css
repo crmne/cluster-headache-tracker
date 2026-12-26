@@ -56,6 +56,19 @@
 }
 
 
+/* Dark for people who picked it in Account, and for those who picked nothing on a dark device */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 /* DM Sans (SIL Open Font License, app/assets/fonts/dm-sans-OFL.txt), served by us rather
    than Google Fonts so no page sends its visitors' IP addresses to Google. */
 @font-face {
@@ -134,6 +147,129 @@
   }
 }
 
+/* Colors for text, as utilities so they win over the components they're used in */
+@utility text-primary-ink { color: #4338ca; @variant dark { color: #a5b4fc; } }
+@utility text-success-ink { color: #0b6b4a; @variant dark { color: #7fe3bc; } }
+@utility text-warning-ink { color: #6b3e00; @variant dark { color: #fbcb74; } }
+@utility text-error-ink { color: #b42318; @variant dark { color: #fda4a4; } }
+
+@layer components {
+  .panel {
+    background-color: var(--color-base-100);
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    border-radius: 1.25rem;
+  }
+
+  .panel.border-warning {
+    border-color: var(--color-warning);
+  }
+
+  /* Pain levels: a tint and an ink that keep 4.5:1 in light and dark */
+  .pain {
+    background-color: var(--pain-tint);
+    color: var(--pain-ink);
+  }
+
+  .pain-mild { --pain-tint: #d3f1e3; --pain-ink: #08603f; @variant dark { --pain-tint: #12382c; --pain-ink: #7fe3bc; } }
+  .pain-moderate { --pain-tint: #fce8c0; --pain-ink: #744000; @variant dark { --pain-tint: #3f2c0b; --pain-ink: #fbcb74; } }
+  .pain-strong { --pain-tint: #fad5ba; --pain-ink: #862c04; @variant dark { --pain-tint: #47230f; --pain-ink: #fdb48a; } }
+  .pain-severe { --pain-tint: #f9c9c9; --pain-ink: #8c1212; @variant dark { --pain-tint: #4a1720; --pain-ink: #fda4a4; } }
+
+  .attack-notice {
+    background-color: #fdf0d5;
+    border-color: #f0c36d;
+    color: #6b3e00;
+
+    @variant dark {
+      background-color: #2e2412;
+      border-color: #6b4e17;
+      color: #fbcb74;
+    }
+  }
+}
+
+/* Darker than the theme's red, so its white label reads at a glance. Outside
+   the layers, since daisyUI's own button colors would win over it. */
+.btn-end {
+  --btn-color: #c62828;
+  --btn-fg: #ffffff;
+}
+
+/* Time of day in bars of one, two or four hours */
+.time-of-day [data-hours-each] {
+  display: none;
+}
+
+.time-of-day:has([value="1"]:checked) [data-hours-each="1"],
+.time-of-day:has([value="2"]:checked) [data-hours-each="2"],
+.time-of-day:has([value="4"]:checked) [data-hours-each="4"] {
+  display: block;
+}
+
+/* Buttons in the page's own color, outlined clearly enough to find at night */
+.btn-outlined {
+  --btn-color: var(--color-base-100);
+  --btn-fg: var(--color-base-content);
+  border-color: color-mix(in oklab, var(--color-base-content) 35%, transparent);
+}
+
+/* A choice among a few: a radio button, checkbox or button inside a pill */
+.chip {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 35%, transparent);
+  border-radius: 9999px;
+  background-color: var(--color-base-100);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:is(:has(:checked), [aria-pressed="true"], [aria-current="true"]) {
+  border-color: var(--color-primary);
+  background-color: color-mix(in oklab, var(--color-primary) 12%, var(--color-base-100));
+  color: var(--color-primary);
+}
+
+.chip:is(:focus-visible, :has(:focus-visible)) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Square, so they don't pass for radio buttons in our round theme */
+.checkbox {
+  border-radius: 0.4rem;
+}
+
+/* The ten pain levels */
+.chip-level {
+  min-height: 3.25rem;
+  padding: 0;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.chip-level:has(:checked) {
+  border-color: var(--color-base-content);
+  background-color: var(--color-base-content);
+  color: var(--color-base-100);
+}
+
+.chip:not(.chip-level):is(:has(:checked), [aria-pressed="true"], [aria-current="true"]) {
+  @variant dark {
+    background-color: color-mix(in oklab, var(--color-primary) 28%, var(--color-base-100));
+    color: #c7d2fe;
+  }
+}
+
+.btn-pain-mild { --btn-color: #10b981; --btn-fg: #04261a; }
+.btn-pain-moderate { --btn-color: #f59e0b; --btn-fg: #331f00; }
+.btn-pain-strong { --btn-color: #f26b6b; --btn-fg: #2e0505; }
+
 /* Flash message animations */
 @layer components {
   #flash-messages > div {
@@ -199,26 +335,17 @@
     overflow: visible !important;
   }
 
-  /* Chart specific sizing for print */
-  .h-\[300px\] {
-    height: 150px !important;
+  /* Charts keep the heights their bars are measured against */
+  .chart-plot {
+    height: 9rem !important;
   }
 
-  canvas {
-    max-width: 100% !important;
-    height: 150px !important;
+  .chart-share {
+    height: 0.625rem !important;
   }
 
-  /* Let pie charts size naturally */
-  #triggerChartContainer.h-\[300px\],
-  #medicationChartContainer.h-\[300px\] {
-    height: auto !important;
-  }
-
-  #triggerChart,
-  #medicationChart {
-    height: auto !important;
-    max-height: 250px !important;
+  .chart-share > div {
+    height: 100% !important;
   }
 
   /* Card sizing for print */
@@ -236,7 +363,7 @@
     gap: 0.5rem !important;
   }
 
-  /* Maintain grid layout for pie charts */
+  /* Charts side by side */
   .print\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }

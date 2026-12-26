@@ -13,7 +13,7 @@ de:
       remove_confirm: "Dieses Foto entfernen?"
       limits: "Bis zu %{limit} Fotos pro Attacke, je höchstens %{size} MB (JPEG, PNG, HEIC oder WebP)."
       full: "Diese Attacke hat bereits %{limit} Fotos. Entferne eines, um ein neues hinzuzufügen."
-      privacy: "Fotos werden verschlüsselt gespeichert und sind nur für dich sichtbar. Sie sind nie in geteilten Links enthalten."
+      privacy: "Fotos werden verschlüsselt gespeichert und sind nur für Sie sichtbar. Sie sind nie in geteilten Links enthalten."
     show:
       title: "Foto"
       alt: "Foto der Attacke vom %{date}"

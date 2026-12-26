@@ -1,0 +1,16 @@
+<%# locals: (summary:) %>
+<%# Says what people reported, never that a medication works: many attacks end on their own. %>
+<p class="flex flex-wrap items-baseline justify-between gap-x-3">
+  <span class="font-semibold"><%= summary.medication.name %></span>
+  <span class="tabular-nums">
+    <% if summary.rated_count.positive? %>
+      <%= t("medications.insights.helped", helped: summary.helped_count, count: summary.rated_count) %>
+    <% elsif summary.adherence %>
+      <%= t("medications.insights.as_scheduled", percentage: summary.adherence) %>
+    <% else %>
+      <span class="text-base-content/70"><%= t("medications.insights.not_rated") %></span>
+    <% end %>
+  </span>
+</p>
+<%= render "charts/share", share: summary.success_rate || summary.adherence, color: summary.medication.display_color %>
+<p class="mt-1 text-sm text-base-content/70"><%= treatment_details(summary) %></p>

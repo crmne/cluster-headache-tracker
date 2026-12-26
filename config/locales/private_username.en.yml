@@ -1,0 +1,22 @@
+en:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              identifying: "can't be an email address. Choose one that doesn't say who you are."
+  private_username:
+    sign_up_hint: "Pick something that doesn't say who you are. It can't be an email address."
+  users:
+    private_usernames:
+      show:
+        explanation: "Your username is an email address. Your diary holds health data, so it shouldn't be connected to anything that says who you are."
+        heading: "Choose a new username"
+        hint: "Not your name, email address or phone number."
+        new_username: "New username"
+        submit: "Save and continue"
+        title: "Choose a new username"
+        unchanged: "From now on, sign in with the new one. Your password, logs and share links stay the same."
+      update:
+        updated: "Your username is now %{username}. Use it the next time you sign in."

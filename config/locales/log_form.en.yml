@@ -1,0 +1,159 @@
+en:
+  activerecord:
+    attributes:
+      headache_log:
+        side: "Side"
+  date:
+    formats:
+      weekday_and_day: "%A, %B %-d"
+  headache_logs:
+    form:
+      delete: "Delete attack"
+      ended: "Ended"
+      notes: "Notes"
+      notes_placeholder: "Anything else worth remembering"
+      now: "Now"
+      save: "Save"
+      save_attack: "Save attack"
+      started: "Started"
+      still_going: "Leave this empty if it’s still going."
+      triggers: "Triggers"
+      worst_pain: "Worst pain"
+    show:
+      sides:
+        both: "both sides"
+        left: "left side"
+        right: "right side"
+    side_field:
+      both: "Both"
+      left: "Left"
+      question: "Which side?"
+      right: "Right"
+    trigger_field:
+      something_else: "Something else"
+      usual: [ "Alcohol", "Sleep", "Strong smells", "Heat" ]
+  medication_doses:
+    fields:
+      amount: "Amount"
+      duration_minutes: "Duration (minutes)"
+      flow_rate: "Flow rate (L/min)"
+      minutes_to_relief: "Minutes until relief"
+      now: "Now"
+      save: "Save"
+      taken_at: "Taken at"
+    form:
+      an_hour_ago: "An hour ago"
+      did_it_help: "Did it help?"
+      later: "You can answer this later."
+      save_dose: "Save dose"
+      what: "What did you take?"
+      when: "When"
+    new:
+      title: "Log a dose"
+    picker:
+      another: "Another"
+      title: "Taken"
+  pdf_reports:
+    sides:
+      both: "both %{count}"
+      heading: "Side of the head"
+      left: "left %{count}"
+      right: "right %{count}"
+      short:
+        both: "both sides"
+        left: "left"
+        right: "right"
+  share_links:
+    show:
+      copied: "Copied"
+      coverage: "%{from} to %{to}, %{attacks}"
+      create_link: "Create a link"
+      custom_dates: "Other dates"
+      from: "From"
+      link: "Link"
+      link_explanation: "Shows everything you’ve logged and stays up to date, whatever dates are picked above. It stops after 30 days, and you can turn it off at any time. Photos are never included."
+      pdf_explanation: "To email or bring along"
+      periods:
+        last_3_months: "Last 3 months"
+        this_cycle: "This cycle"
+        this_year: "This year"
+      print: "Print"
+      report: "Report"
+      share: "Share"
+      share_text: "My cluster headache attacks and charts"
+      share_title: "My attacks"
+      stops_on: "Stops working on %{date}"
+      title: "Share with your doctor"
+      to: "To"
+      turn_off: "Turn off"
+      use_dates: "Use these dates"
+      what_to_include: "What to include"
+  timelines:
+    attack:
+      doses_during:
+        one: "1 dose during this attack"
+        other: "%{count} doses during this attack"
+    show:
+      days: "%{from} to %{to}"
+      earlier: "Earlier"
+      empty: "Nothing logged yet. Attacks and doses will appear here."
+      no_attack: "No attack logged"
+      no_attack_so_far: "No attack logged so far"
+      title: "Everything"
+      today: "Today"
+      yesterday: "Yesterday"
+  users:
+    settings:
+      delete_account:
+        confirmation: "Delete your account and all of your data? This can't be undone."
+        explanation: "Deletes your account and everything in it right away: logs, photos, medications, doses, share links and feedback. This can't be undone, so export your logs on the website first if you want to keep them."
+        submit: "Delete account"
+        title: "Delete account"
+        wrong_password: "That password isn't right, so nothing was deleted."
+      import:
+        choose: "Choose a CSV file"
+        columns: "Any CSV file with these columns works:"
+        import: "Import"
+        other_files: "Importing from something else?"
+        our_files: "Files you exported here work too. Import your attacks first, then your doses."
+      password:
+        at_least: "At least %{count} characters"
+        new_password: "New password"
+        repeat_password: "Repeat the new password"
+        save: "Save password"
+      show:
+        about: "About"
+        appearance: "Appearance"
+        appearances:
+          automatic: "Same as device"
+          dark: "Dark"
+          light: "Light"
+        automatic: "Automatic"
+        automatic_language: "Automatic uses the language of your phone or browser."
+        automatic_time: "Automatic follows the language."
+        contact: "Contact us"
+        create_one: "Create one"
+        current_password: "Current password"
+        display: "Display"
+        export_attacks: "Export attacks"
+        export_doses: "Export doses"
+        export_shadows: "Export shadows"
+        help: "Help and questions"
+        import: "Import"
+        imprint: "Imprint"
+        language: "Language"
+        password: "Password"
+        privacy_policy: "Privacy policy"
+        recovery_code: "Recovery code"
+        recovery_code_created: "Created"
+        sign_out: "Sign out"
+        time: "Time"
+        title: "Account"
+        twelve_hour: "12-hour"
+        twenty_four_hour: "24-hour"
+        username: "Username"
+        you: "You"
+        your_data: "Your data"
+      username:
+        new_username: "New username"
+        save: "Save username"

@@ -1,0 +1,12 @@
+<%# locals: (kind:) %>
+<% current = current_user.reminder_at(kind) %>
+<%= render "users/settings/setting", label: t("reminders.#{kind}.label"), value: current ? reminder_time_label(current) : t("reminders.turned_off") do %>
+  <p class="mb-3 text-base-content/70"><%= t("reminders.#{kind}.explanation") %></p>
+  <div class="flex flex-wrap gap-2">
+    <%= button_to t("reminders.turned_off"), settings_reminder_path(kind), method: :patch, form_class: "contents", class: "chip", aria: { pressed: current.nil? } %>
+    <% Reminder.times_for(kind).each do |time| %>
+      <%= button_to reminder_time_label(time), settings_reminder_path(kind), method: :patch, params: { time_of_day: time },
+            form: { class: "contents", data: { action: "submit->reminders#allow" } }, class: "chip", aria: { pressed: current == time } %>
+    <% end %>
+  </div>
+<% end %>

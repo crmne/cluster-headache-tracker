@@ -1,0 +1,17 @@
+de:
+  shadows:
+    create:
+      created: "Schatten notiert. Er zählt nicht als Attacke."
+    destroy:
+      deleted: "Schatten gelöscht."
+    edit:
+      confirm: "Diesen Schatten löschen?"
+      delete: "Schatten löschen"
+      explanation: "Leichter Schmerz, aus dem keine Attacke wurde. Schatten zählen nicht in Ihren Durchschnitten und Diagrammen."
+      save: "Speichern"
+      title: "Schatten"
+      when: "Wann"
+    shadow:
+      name: "Schatten"
+    update:
+      updated: "Schatten gespeichert."

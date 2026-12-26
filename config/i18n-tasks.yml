@@ -28,6 +28,7 @@ ignore_unused:
   - "open_graph_locale"
   - "js.*"
   - "seo.*"
+  - "changelog_entries.*"
   - "activerecord.*"
   - "activemodel.*"
   - "helpers.*"

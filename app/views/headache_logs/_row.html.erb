@@ -1,0 +1,4 @@
+<%# locals: (headache_log:) %>
+<%= link_to headache_log_path(headache_log), id: dom_id(headache_log), class: "flex items-start gap-3 p-3 hover:bg-base-200 focus-visible:bg-base-200" do %>
+  <%= render "headache_logs/attack", headache_log: headache_log %>
+<% end %>

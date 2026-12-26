@@ -1,81 +1,35 @@
-<%# app/views/devise/registrations/new.html.erb %>
 <% content_for :title, t("auth.registrations.new.title") %>
 
-<div class="flex items-center justify-center min-h-[70vh]">
-  <div class="card bg-base-100 shadow-md hover:shadow-lg transition-all duration-200 w-full max-w-md mx-4">
-    <div class="card-body">
-      <div class="text-center mb-6">
-        <h2 class="text-2xl font-bold"><%= t("auth.registrations.new.title") %></h2>
-        <p class="text-base-content/60"><%= t("auth.registrations.new.subtitle") %></p>
-      </div>
+<div class="mx-auto w-full max-w-md py-4 sm:py-12">
+  <%= render "shared/account_heading", heading: t("auth.registrations.new.title") %>
 
-      <div class="alert alert-warning shadow-lg mb-6">
-        <div>
-          <%= heroicon "shield-check", class: "h-6 w-6 shrink-0 stroke-current" %>
-          <div>
-            <h3 class="font-bold"><%= t("auth.registrations.new.privacy_title") %></h3>
-            <div class="text-sm">
-              <%= t("auth.registrations.new.no_email_html") %><br>
-              <%= t("auth.registrations.new.remember_password_html") %>
-            </div>
-          </div>
-        </div>
-      </div>
+  <%= form_for resource, as: resource_name, url: registration_path(resource_name), html: { class: "panel flex flex-col gap-4 p-5" }, data: { turbo: false } do |form| %>
+    <%= render "shared/errors", record: resource %>
 
-      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false }) do |f| %>
-        <%= render "devise/shared/error_messages", resource: resource %>
-
-        <div class="space-y-4">
-          <div class="form-control">
-            <%= f.label :username, class: "label" do %>
-              <span class="label-text font-semibold flex items-center gap-2">
-                <%= heroicon "user", variant: "mini", class: "w-4 h-4" %>
-                <%= t("auth.shared.username") %>
-              </span>
-            <% end %>
-            <%= f.text_field :username, class: "input input-bordered w-full", required: true %>
-          </div>
-
-          <div class="form-control">
-            <%= f.label :password, class: "label" do %>
-              <span class="label-text font-semibold flex items-center gap-2">
-                <%= heroicon "key", variant: "mini", class: "w-4 h-4" %>
-                <%= t("auth.shared.password") %>
-              </span>
-              <% if @minimum_password_length %>
-                <span class="label-text-alt opacity-70"><%= t("auth.shared.minimum_password_length", count: @minimum_password_length) %></span>
-              <% end %>
-            <% end %>
-            <%= f.password_field :password, class: "input input-bordered w-full", required: true %>
-          </div>
-
-          <div class="form-control">
-            <%= f.label :password_confirmation, class: "label" do %>
-              <span class="label-text font-semibold flex items-center gap-2">
-                <%= heroicon "key", variant: "mini", class: "w-4 h-4" %>
-                <%= t("auth.shared.password_confirmation") %>
-              </span>
-            <% end %>
-            <%= f.password_field :password_confirmation, class: "input input-bordered w-full", required: true %>
-          </div>
-
-          <div class="pt-2">
-            <%= render "users/health_data_consents/agreement", form: f %>
-          </div>
-
-          <%= f.submit t("auth.registrations.new.submit"), class: "btn btn-primary w-full mt-6" %>
-        </div>
-      <% end %>
-
-      <p class="text-xs text-base-content/60 text-center mt-4">
-        <%= t("auth.registrations.new.disclaimer_html", privacy_policy: link_to(t("auth.registrations.new.privacy_policy"), privacy_policy_path, class: "link")) %>
-      </p>
-
-      <div class="divider mt-6"><%= t("auth.registrations.new.already_have_account") %></div>
-
-      <div class="text-center">
-        <%= link_to t("auth.shared.sign_in"), new_session_path(resource_name), class: "btn btn-outline btn-wide" %>
-      </div>
+    <div>
+      <%= form.label :username, t("auth.shared.username"), class: "mb-1 block font-semibold" %>
+      <%= form.text_field :username, class: "input h-12 w-full text-base", required: true, autocomplete: "username", autocapitalize: "none", spellcheck: false, aria: { describedby: "username_hint" } %>
+      <p id="username_hint" class="mt-1 text-sm text-base-content/70"><%= t("private_username.sign_up_hint") %></p>
     </div>
-  </div>
+    <div data-controller="password">
+      <%= form.label :password, t("auth.shared.password"), class: "mb-1 block font-semibold" %>
+      <%= form.password_field :password, class: "input h-12 w-full text-base", required: true, minlength: @minimum_password_length, autocomplete: "new-password", aria: { describedby: "password_hint" }, data: { password_target: "field" } %>
+      <p id="password_hint" class="mt-1 text-sm text-base-content/70"><%= t("auth.registrations.new.password_hint", count: @minimum_password_length || User.password_length.min) %></p>
+      <label class="mt-1 inline-flex min-h-11 cursor-pointer items-center gap-3">
+        <input type="checkbox" class="checkbox checkbox-primary" data-action="password#toggle">
+        <%= t("auth.registrations.new.show_password") %>
+      </label>
+    </div>
+
+    <%= render "users/health_data_consents/agreement", form: form %>
+    <%= form.submit t("auth.registrations.new.submit"), class: "btn btn-primary h-14 text-lg" %>
+  <% end %>
+
+  <p class="mt-5 text-center text-lg">
+    <%= t("auth.registrations.new.already_have_account") %>
+    <%= link_to t("auth.shared.sign_in"), new_session_path(resource_name), class: "link font-semibold text-primary-ink" %>
+  </p>
+  <p class="mt-5 text-center text-sm text-base-content/70">
+    <%= t("auth.registrations.new.disclaimer_html", privacy_policy: link_to(t("auth.registrations.new.privacy_policy"), privacy_policy_path, class: "link")) %>
+  </p>
 </div>

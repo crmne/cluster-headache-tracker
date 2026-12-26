@@ -4,10 +4,11 @@ class HeadacheLog::Report
 
   MedicationUsage = Data.define(:name, :attacks, :average_duration)
 
-  attr_reader :headache_logs, :patient_name, :prepared_for, :filters
+  attr_reader :headache_logs, :shadow_count, :patient_name, :prepared_for, :filters
 
-  def initialize(headache_logs, patient_name: nil, prepared_for: nil, filters: {})
+  def initialize(headache_logs, shadow_count: 0, patient_name: nil, prepared_for: nil, filters: {})
     @headache_logs = headache_logs.reorder(:start_time).to_a
+    @shadow_count = shadow_count
     @patient_name = clean(patient_name)
     @prepared_for = clean(prepared_for)
     @filters = filters.to_h.symbolize_keys.slice(*FILTERS).compact_blank
@@ -48,6 +49,10 @@ class HeadacheLog::Report
     headache_logs.map(&:intensity).max
   end
 
+  def sides
+    headache_logs.filter_map(&:side).tally.sort_by { |_, count| -count }.to_h
+  end
+
   def average_duration
     average_duration_of(headache_logs)
   end
@@ -84,9 +89,7 @@ class HeadacheLog::Report
     end
 
     def filter_date(key)
-      if filters[key]
-        Date.parse(filters[key])
-      end
+      HeadacheLog.filter_date(filters[key])
     end
 
     def average_duration_of(logs)

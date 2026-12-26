@@ -16,6 +16,14 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", text: /Cluster Headache Tracker/
   end
 
+  test "shared links show the share card" do
+    get root_url
+
+    assert_select "meta[property='og:image'][content*='/assets/share-card']"
+    assert_select "meta[property='og:image:alt']"
+    assert_select "meta[name='twitter:image'][content*='/assets/share-card']"
+  end
+
   test "www host redirects to apex canonical host" do
     host! "www.clusterheadachetracker.com"
 
@@ -23,6 +31,17 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :moved_permanently
     assert_equal "https://clusterheadachetracker.com/not-a-real-page?utm_source=search", response.location
+  end
+
+  test "www host redirects paths as they came in" do
+    host! "www.clusterheadachetracker.com"
+
+    [ "/", "/cluster-headache-tracker.apk", "/a%20b", "/..%5C..%5Cwindows%5Cwin.ini", "/(X(A))/a:%E2%80%9D%E2%80%A8", "/faq?q=%7C" ].each do |path|
+      get path
+
+      assert_response :moved_permanently, path
+      assert_equal "https://clusterheadachetracker.com#{path}", response.location
+    end
   end
 
   test "public static pages are reachable" do
@@ -52,7 +71,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", text: "Cluster Headache Tracker & Diary | Free, Doctor-Ready Reports"
     assert_select "h1", text: /Wrestling with cluster headaches\?/
-    assert_select "a[href='#{cluster_headache_diary_path}']", text: /Cluster Headache Diary|Diary/
+    assert_select "a[href='#{cluster_headache_diary_path}']", text: /Cluster headache diary|Diary/
   end
 
   test "home page is translated under language prefixes" do
@@ -96,12 +115,13 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", count: 1
     assert_select "h1", text: "Sample cluster headache report"
-    assert_select "h2", text: "Sample Cluster Headache Report"
+    assert_select "h2", text: "Cluster headache report"
     assert_select "h2", text: "Analysis"
-    assert_select "h2", text: "Detailed Log Entries"
-    assert_select "canvas#intensityChart"
-    assert_select "table tbody tr", minimum: 10
+    assert_select "h2", text: "All attacks"
+    assert_select "#pain_chart"
+    assert_select "#headache_log_entries li", minimum: 10
+    assert_select "#medications_chart", text: /Oxygen.*8.*Sumatriptan.*2/m
     assert_select "#cycles_table tbody tr", count: 1
-    assert_select "#attack_days .stat-value", text: "10"
+    assert_select "#attack_days_fact dd", text: /\A10 of/
   end
 end

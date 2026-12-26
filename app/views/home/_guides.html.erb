@@ -1,0 +1,9 @@
+<section aria-labelledby="guides_heading">
+  <h2 id="guides_heading" class="text-3xl font-bold text-balance sm:text-4xl"><%= t(".title") %></h2>
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    <% { diary: cluster_headache_diary_path, template: cluster_headache_diary_template_path, neurology_visits: headache_diary_for_neurologist_path,
+         oxygen: cluster_headache_oxygen_documentation_path, sample_report: sample_report_path, neurologists: neurologist_path }.each do |guide, path| %>
+      <%= render "guide_link", path: path, title: t(".#{guide}.title"), body: t(".#{guide}.body") %>
+    <% end %>
+  </div>
+</section>

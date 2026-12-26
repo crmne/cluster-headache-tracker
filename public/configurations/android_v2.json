@@ -39,7 +39,7 @@
       ],
       "properties": {
         "context": "modal",
-        "uri": "hotwire://fragment/web/modal",
+        "uri": "hotwire://fragment/web",
         "presentation": "default",
         "pull_to_refresh_enabled": false
       }
@@ -58,7 +58,7 @@
       ],
       "properties": {
         "context": "modal",
-        "uri": "hotwire://fragment/web/modal",
+        "uri": "hotwire://fragment/web",
         "presentation": "default",
         "pull_to_refresh_enabled": false
       }

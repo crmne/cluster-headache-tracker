@@ -10,6 +10,11 @@ module LocalizationHelper
     l(time, format: :"#{format}_#{current_time_format}")
   end
 
+  # "December 22", with the year when it isn't this one
+  def day_label(date)
+    l(date, format: date.year == Current.today.year ? :day_and_month : :long_date)
+  end
+
   def current_time_format
     Current.user&.time_format_or_default || User.default_time_format_for(I18n.locale)
   end

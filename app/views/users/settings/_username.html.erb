@@ -1,0 +1,12 @@
+<%= form_with model: current_user, scope: :user, url: settings_username_path, method: :patch, class: "flex max-w-sm flex-col gap-3" do |form| %>
+  <%= render "shared/errors", record: current_user if controller_name == "usernames" %>
+  <div>
+    <%= form.label :username, t(".new_username"), class: "mb-1 block font-semibold" %>
+    <%= form.text_field :username, class: "input h-12 w-full text-base", required: true, autocomplete: "username", autocapitalize: "none" %>
+  </div>
+  <div>
+    <%= form.label :current_password, t("users.settings.show.current_password"), for: "username_current_password", class: "mb-1 block font-semibold" %>
+    <%= form.password_field :current_password, id: "username_current_password", class: "input h-12 w-full text-base", required: true, autocomplete: "current-password" %>
+  </div>
+  <%= form.submit t(".save"), class: "btn btn-primary h-12" %>
+<% end %>

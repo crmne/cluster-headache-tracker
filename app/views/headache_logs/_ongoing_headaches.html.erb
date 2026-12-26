@@ -1,81 +1,29 @@
-<%
-  # Support both instance variable and local variable
-  ongoing_headaches = @ongoing_headaches || current_user.headache_logs.where(end_time: nil).order(start_time: :desc)
-%>
+<%# locals: (current_user:) %>
 <%= turbo_frame_tag "ongoing_headaches" do %>
-  <%# Warning for multiple ongoing headaches %>
-  <% if ongoing_headaches.size > 1 %>
-  <div class="alert alert-warning shadow-lg mb-4 print:hidden">
-    <div>
-      <%= heroicon "exclamation-triangle", class: "h-6 w-6 shrink-0 stroke-current" %>
-      <div>
-        <h3 class="font-bold"><%= t(".multiple_title") %></h3>
-        <div class="text-sm">
-          <%= t(".multiple_description", count: ongoing_headaches.size) %>
-          <div class="mt-2 flex flex-wrap gap-2">
-            <% ongoing_headaches.each do |log| %>
-              <%= link_to edit_headache_log_path(log), class: "btn btn-sm", data: { turbo_frame: "_top" } do %>
-                <%= heroicon "pencil-square", variant: "mini", class: "w-4 h-4 mr-1" %>
-                <%= format_time(log.start_time, :day_and_time) %>
-              <% end %>
-            <% end %>
-          </div>
+  <% if attack = current_user.current_attack %>
+    <section id="ongoing_headache_alert" class="panel attack-notice p-4 mb-4 print:hidden" aria-labelledby="ongoing_headache_heading">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 id="ongoing_headache_heading" class="text-lg font-bold"><%= t("current_attacks.ongoing.heading") %></h2>
+          <p><%= t(".started", time: format_time(attack.start_time), intensity: attack.current_pain) %></p>
         </div>
+        <p class="text-3xl font-bold tabular-nums"
+           data-controller="timer"
+           data-timer-format-value="clock"
+           data-timer-start-value="<%= attack.start_time.strftime("%Y-%m-%dT%H:%M:%S") %>">
+          <span data-timer-target="clock">0:00</span>
+        </p>
       </div>
-    </div>
-  </div>
-<% end %>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <%= link_to t(".open"), current_attack_path, class: "btn h-auto min-h-14 text-lg", data: { turbo_frame: "_top" } %>
+        <%= button_to t("current_attacks.ongoing.end"), current_attack_path, method: :delete,
+              form: { class: "w-full", data: { turbo_frame: "_top" } },
+              class: "btn btn-end w-full h-auto min-h-14 text-lg leading-tight whitespace-normal", id: "end_ongoing_headache" %>
+      </div>
+    </section>
+  <% end %>
 
-<%# Info for single ongoing headache %>
-<% if ongoing_headaches.size == 1 %>
-  <% ongoing_log = ongoing_headaches.first %>
-  <div role="alert" id="ongoing_headache_alert" class="alert alert-warning alert-vertical lg:alert-horizontal lg:grid-cols-[auto_1fr_auto] shadow-lg mb-4 print:hidden">
-    <div class="flex items-center justify-center lg:justify-start gap-2 w-full lg:w-auto">
-      <%= heroicon "clock", class: "h-6 w-6 shrink-0" %>
-      <h3 class="font-bold"><%= t(".title") %></h3>
-    </div>
-    <div data-controller="timer"
-         data-timer-start-value="<%= ongoing_log.start_time.strftime('%Y-%m-%dT%H:%M:%S') %>"
-         class="w-full">
-      <div class="grid auto-cols-max grid-flow-col gap-2 sm:gap-5 text-center justify-center">
-        <div class="flex flex-col" data-timer-target="daysContainer">
-          <span class="countdown font-mono text-lg sm:text-xl">
-            <span data-timer-target="days" style="--value:0;"></span>
-          </span>
-          <span class="text-xs"><%= t(".days") %></span>
-        </div>
-        <div class="flex flex-col" data-timer-target="hoursContainer">
-          <span class="countdown font-mono text-lg sm:text-xl">
-            <span data-timer-target="hours" style="--value:0;"></span>
-          </span>
-          <span class="text-xs"><%= t(".hours") %></span>
-        </div>
-        <div class="flex flex-col" data-timer-target="minutesContainer">
-          <span class="countdown font-mono text-lg sm:text-xl">
-            <span data-timer-target="minutes" style="--value:0;"></span>
-          </span>
-          <span class="text-xs"><%= t(".minutes") %></span>
-        </div>
-        <div class="flex flex-col" data-timer-target="secondsContainer">
-          <span class="countdown font-mono text-lg sm:text-xl">
-            <span data-timer-target="seconds" style="--value:0;"></span>
-          </span>
-          <span class="text-xs"><%= t(".seconds") %></span>
-        </div>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 gap-2 w-full lg:w-auto">
-      <%= link_to edit_headache_log_path(ongoing_log), class: "btn btn-lg lg:btn-md w-full h-auto min-h-14 lg:min-h-10", data: { turbo_frame: "_top" } do %>
-        <%= heroicon "pencil-square", variant: "mini", class: "w-4 h-4" %>
-        <%= t(".edit") %>
-      <% end %>
-      <%= button_to current_attack_path, method: :delete,
-            form: { class: "w-full", data: { turbo_frame: "_top" } },
-            class: "btn btn-lg lg:btn-md btn-error w-full h-auto min-h-14 lg:min-h-10 px-3 py-2 leading-tight whitespace-normal lg:whitespace-nowrap", id: "end_ongoing_headache" do %>
-        <%= heroicon "stop-circle", variant: "mini", class: "w-4 h-4" %>
-        <%= t("current_attacks.ongoing.end") %>
-      <% end %>
-    </div>
-  </div>
-<% end %>
+  <% if forgotten = current_user.forgotten_attack %>
+    <%= render "headache_logs/forgotten", headache_log: forgotten %>
+  <% end %>
 <% end %>

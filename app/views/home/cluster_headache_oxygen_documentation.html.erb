@@ -1,114 +1,65 @@
 <% content_for :title, "Cluster Headache Oxygen Documentation" %>
 <% content_for :meta_description, "Track cluster headache attack frequency, duration, oxygen use, and treatment response for clinician and insurance conversations without making treatment promises." %>
 
-<section class="py-16 bg-base-200 sm:py-20">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8 text-center">
-    <p class="font-semibold text-primary mb-3"><%= t(".eyebrow") %></p>
-    <h1 class="text-4xl font-bold sm:text-5xl"><%= t(".heading") %></h1>
-    <p class="mt-6 text-lg text-base-content/70">
-      <%= t(".intro") %>
-    </p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-      <%= link_to user_signed_in? ? headache_logs_path : new_user_registration_path, class: "btn btn-primary btn-lg" do %>
-        <%= heroicon "arrow-right", variant: "mini", class: "w-5 h-5" %>
-        <%= t(".start_tracking") %>
+<article class="mx-auto flex max-w-3xl flex-col gap-10 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-14">
+  <%= render "page_heading", eyebrow: t(".eyebrow"), heading: t(".heading"), intro: t(".intro") %>
+
+  <div class="-mt-3 flex flex-wrap gap-3 print:hidden">
+    <%= render "start_button" %>
+    <%= link_to t("home.seo_cta.view_sample_report"), sample_report_path, class: "btn btn-outlined h-14 px-6 text-lg" %>
+  </div>
+
+  <%= render "medical_disclaimer" %>
+
+  <section aria-labelledby="what_to_document_heading">
+    <h2 id="what_to_document_heading" class="text-2xl font-bold sm:text-3xl"><%= t(".what_to_document.heading") %></h2>
+    <p class="mt-3 text-lg"><%= t(".what_to_document.body") %></p>
+    <div class="mt-4"><%= render "points", points: %i[ attacks_per_period attack_length oxygen_timing attacks_return clinician_notes ].map { |point| t(".what_to_document.#{point}") } %></div>
+  </section>
+
+  <section class="text-lg" aria-labelledby="how_it_helps_heading">
+    <h2 id="how_it_helps_heading" class="text-2xl font-bold sm:text-3xl"><%= t(".how_it_helps.heading") %></h2>
+    <p class="mt-3"><%= t(".how_it_helps.body") %></p>
+  </section>
+
+  <section aria-labelledby="examples_heading">
+    <h2 id="examples_heading" class="text-2xl font-bold sm:text-3xl"><%= t(".examples.heading") %></h2>
+    <ul class="panel mt-4 divide-y divide-base-content/10 overflow-hidden">
+      <% [ [ Time.zone.local(2026, 1, 15, 2, 10), 45, 8, t(".examples.oxygen_minutes", count: 15), t(".examples.first_response") ],
+           [ Time.zone.local(2026, 1, 16, 1, 42), 52, 9, t(".examples.oxygen_minutes", count: 20), t(".examples.second_response") ],
+           [ Time.zone.local(2026, 1, 18, 22, 18), 38, 7, t(".examples.sumatriptan"), t(".examples.third_response") ] ].each do |start, minutes, intensity, treatment, response| %>
+        <li class="flex items-start gap-3 p-4">
+          <%= pain_badge intensity %>
+          <div class="min-w-0 grow">
+            <div class="flex flex-wrap justify-between gap-x-3">
+              <p class="font-semibold"><%= format_time start, :attack_row %></p>
+              <p class="text-base-content/70"><%= duration_label minutes %></p>
+            </div>
+            <p><%= treatment %></p>
+            <p class="text-base-content/70"><%= response %></p>
+          </div>
+        </li>
       <% end %>
-      <%= link_to sample_report_path, class: "btn btn-outline btn-lg" do %>
-        <%= heroicon "document-chart-bar", variant: "mini", class: "w-5 h-5" %>
-        <%= t(".view_sample_report") %>
-      <% end %>
-    </div>
-  </div>
-</section>
+    </ul>
+  </section>
 
-<section class="py-12 bg-base-100">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8">
-    <%= render "medical_disclaimer" %>
-  </div>
-</section>
+  <%= render "references", references: [
+    {
+      name: "Mayo Clinic - Cluster headache diagnosis and treatment",
+      url: "https://www.mayoclinic.org/diseases-conditions/cluster-headache/diagnosis-treatment/drc-20352084",
+      description: t(".references.mayo_clinic")
+    },
+    {
+      name: "American Migraine Foundation - Cluster Headache Treatment Options",
+      url: "https://americanmigrainefoundation.org/resource-library/cluster-headache-treatment-options/",
+      description: t(".references.american_migraine_foundation")
+    },
+    {
+      name: "Medical News Today - Oxygen for headaches",
+      url: "https://www.medicalnewstoday.com/articles/oxygen-for-headaches",
+      description: t(".references.medical_news_today")
+    }
+  ] %>
 
-<section class="py-16 bg-base-200">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8">
-    <div class="prose prose-lg mx-auto">
-      <h2><%= t(".what_to_document.heading") %></h2>
-      <p>
-        <%= t(".what_to_document.body") %>
-      </p>
-
-      <ul>
-        <li><%= t(".what_to_document.attacks_per_period") %></li>
-        <li><%= t(".what_to_document.attack_length") %></li>
-        <li><%= t(".what_to_document.oxygen_timing") %></li>
-        <li><%= t(".what_to_document.attacks_return") %></li>
-        <li><%= t(".what_to_document.clinician_notes") %></li>
-      </ul>
-
-      <h2><%= t(".how_it_helps.heading") %></h2>
-      <p>
-        <%= t(".how_it_helps.body") %>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="py-16 bg-base-100">
-  <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8">
-    <h2 class="text-2xl font-bold mb-6"><%= t(".examples.heading") %></h2>
-    <div class="overflow-x-auto">
-      <table class="table bg-base-100">
-        <thead>
-          <tr class="bg-base-200">
-            <th><%= t(".examples.attack") %></th>
-            <th><%= t(".examples.duration") %></th>
-            <th><%= t(".examples.intensity") %></th>
-            <th><%= t(".examples.logged_treatment") %></th>
-            <th><%= t(".examples.response_note") %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><%= format_time Time.zone.local(2026, 1, 15, 2, 10), :day_and_time %></td>
-            <td><%= t(".examples.minutes", count: 45) %></td>
-            <td><span class="badge badge-error">8/10</span></td>
-            <td><%= t(".examples.oxygen_minutes", count: 15) %></td>
-            <td><%= t(".examples.first_response") %></td>
-          </tr>
-          <tr>
-            <td><%= format_time Time.zone.local(2026, 1, 16, 1, 42), :day_and_time %></td>
-            <td><%= t(".examples.minutes", count: 52) %></td>
-            <td><span class="badge badge-error">9/10</span></td>
-            <td><%= t(".examples.oxygen_minutes", count: 20) %></td>
-            <td><%= t(".examples.second_response") %></td>
-          </tr>
-          <tr>
-            <td><%= format_time Time.zone.local(2026, 1, 18, 22, 18), :day_and_time %></td>
-            <td><%= t(".examples.minutes", count: 38) %></td>
-            <td><span class="badge badge-warning">7/10</span></td>
-            <td><%= t(".examples.sumatriptan") %></td>
-            <td><%= t(".examples.third_response") %></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<%= render "references", references: [
-  {
-    name: "Mayo Clinic - Cluster headache diagnosis and treatment",
-    url: "https://www.mayoclinic.org/diseases-conditions/cluster-headache/diagnosis-treatment/drc-20352084",
-    description: t(".references.mayo_clinic")
-  },
-  {
-    name: "American Migraine Foundation - Cluster Headache Treatment Options",
-    url: "https://americanmigrainefoundation.org/resource-library/cluster-headache-treatment-options/",
-    description: t(".references.american_migraine_foundation")
-  },
-  {
-    name: "Medical News Today - Oxygen for headaches",
-    url: "https://www.medicalnewstoday.com/articles/oxygen-for-headaches",
-    description: t(".references.medical_news_today")
-  }
-] %>
-
-<%= render "seo_cta", headline: t(".cta_headline") %>
+  <%= render "seo_cta", headline: t(".cta_headline") %>
+</article>

@@ -1,5 +1,6 @@
 class CurrentAttacksController < ApplicationController
   before_action :authenticate_user!
+  allow_with_identifying_username
 
   def show
     respond_to do |format|
@@ -17,8 +18,8 @@ class CurrentAttacksController < ApplicationController
   end
 
   def destroy
-    if current_user.end_current_attack
-      redirect_back_or_to current_attack_url, notice: t(".ended"), status: :see_other
+    if attack = current_user.end_current_attack
+      redirect_to headache_log_wrap_up_url(attack), status: :see_other
     else
       redirect_to current_attack_url, alert: t(".nothing_ongoing"), status: :see_other
     end

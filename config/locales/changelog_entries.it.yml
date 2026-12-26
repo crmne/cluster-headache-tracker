@@ -1,0 +1,19 @@
+it:
+  changelog_entries:
+    2026-12-redesign:
+      introduction: "Tutto quello che hai registrato è ancora qui."
+      points:
+        moved:
+          body: "Il feedback ora è in Account."
+          title: "I farmaci hanno una scheda tutta loro"
+        pain:
+          body: "Tocca il nuovo livello durante l'attacco."
+          title: "Quando il dolore cambia"
+        shadows:
+          body: "Un tocco, nella stessa schermata. Le ombre non contano mai come attacchi."
+          title: "Annota un'ombra"
+        start:
+          body: "Tocca quanto è forte e il tempo parte. Il resto può aspettare che sia finito."
+          title: "Inizia un attacco con +"
+      share_text: "Uso questa app gratuita per tenere traccia della mia cefalea a grappolo."
+      title: "L'app ha un nuovo aspetto"

@@ -1,0 +1,19 @@
+en:
+  changelog_entries:
+    2026-12-redesign:
+      introduction: "Everything you’ve logged is still here."
+      points:
+        moved:
+          body: "Feedback is in Account now."
+          title: "Medications has its own tab"
+        pain:
+          body: "Tap the new level during the attack."
+          title: "When the pain changes"
+        shadows:
+          body: "One tap, on the same screen. Shadows never count as attacks."
+          title: "Note a shadow"
+        start:
+          body: "Tap how bad it is, and the timer runs. The rest can wait until it’s over."
+          title: "Start an attack with +"
+      share_text: "I use this free app to track my cluster headaches."
+      title: "The app has a new look"

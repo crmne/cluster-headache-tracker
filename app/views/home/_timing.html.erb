@@ -1,0 +1,15 @@
+<section class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" aria-labelledby="timing_heading">
+  <div>
+    <h2 id="timing_heading" class="text-3xl font-bold text-balance sm:text-4xl"><%= t(".title") %></h2>
+    <p class="mt-4 text-lg text-base-content/70"><%= t(".body") %></p>
+  </div>
+  <figure class="min-w-0">
+    <div class="panel p-4 sm:p-6">
+      <h3 class="text-lg font-bold"><%= t("charts.time_of_day.heading") %></h3>
+      <% busiest = @sample_charts.busiest_hours %>
+      <p class="mt-1 text-base-content/70"><%= t("charts.time_of_day.busiest", count: busiest.count, total: @sample_charts.attacks, start: hour_label(busiest.start_hour), end: hour_label(busiest.end_hour)) %></p>
+      <div class="mt-3"><%= render "charts/columns", heading: t("charts.time_of_day.heading"), bars: time_of_day_bars(@sample_charts, 2) %></div>
+    </div>
+    <figcaption class="mt-2 px-1 text-sm text-base-content/70"><%= t("home.index.made_up") %></figcaption>
+  </figure>
+</section>
